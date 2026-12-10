@@ -1,0 +1,14 @@
+﻿Link_ID,From,To,Candidate_Cardinality,Caveat,Evidence,Status
+R01,Study/BioProject,BioSample / biological specimen,many-to-many possible across submitted studies,SRA metadata hierarchy does not prove physical isolate uniqueness,W03,DOCUMENTED SOURCE CLASSES / cardinality site TBD
+R02,Biological specimen,Biological isolate,one-to-many possible,"Source may conflate sample/isolate/strain, real relationship source-dependent",BA03,PROPOSED
+R03,Biological isolate,Sequence asset,one-to-many possible,"multiple runs, assemblies, variant sets",D05;W03,PROPOSED
+R04,Biological isolate,AST test event,one-to-many possible,tests may be repeated across time/platform/drug,W01,PROPOSED
+R05,AST test event,AST measurement,one-to-many possible,multiple agents; MIC vs disk channel,W01,PROPOSED
+R06,AST measurement,Reported interpretation,zero-to-many possible,missing/incompatible/changed criteria; do not auto-rederive,W05;W06,PROPOSED
+R07,Sequence asset,Genomic analysis run,zero-to-many possible,different callers and database versions,W09;W10,PROPOSED
+R08,Genomic analysis run,Genomic finding,zero-to-many possible,findings cannot be considered measured phenotype,W09,PROPOSED
+R09,Research case,AST + genomic + review references,many-to-many references,"case is a view/question, not a physical isolate or test event",D00;BA03,M1 CONCEPT
+R10,Review opinion,Research case/evidence bundle,one-to-many revisions possible,human interpretation changes must be attributable,BA02,M1 CONCEPT
+R11,Research report,Source release + transformation + opinions,many-to-many,output sharing rights may prohibit copying raw rows,D08;BA02,M1 CONCEPT
+R12,Prediction result,Genome/features + target label definition,"one or more, technical TBD",M2 blocked; do not mix with AST measurement,D05,M2 BLOCKED
+R13,Surveillance interval,Site/cohort denominator + AST categories,conditional and longitudinal,"Track B needs sampling frame, repeats and comparable periods",W12;D05,TRACK B DEFERRED

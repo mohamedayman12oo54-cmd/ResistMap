@@ -1,0 +1,6 @@
+﻿Stage,Owner_Approval,Approval_Boundary,Scientific_Signoff,Actual_User_Research,Progress_Notes
+BA-01,APPROVED,Discovery Handoff & Analysis Framing,Not implied,Not implied,Owner instructed BA02
+BA-02,CONDITIONAL APPROVED,Desk stakeholder authority and elicitation plan,Pending,Not executed,Owner instructed BA03
+BA-03,CONDITIONAL APPROVED,"Desk-derived As-Is tools/workflow, not observed institution",Pending,Not executed,Owner instructed BA04
+BA-04,DRAFT AWAITING OWNER,Business Information & Data Context only,Pending,Not executed,BA05 NOT started
+BA-05..BA-11,NOT STARTED,No authorization,Pending,Not implied,Stop at BA04 gate

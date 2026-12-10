@@ -1,0 +1,3 @@
+# BA-04 Release Notes — v0.1
+
+**2026-11-05:** Created desk-derived research packet for Business Information & Data Context, following explicit BA-03 conditional approval. Added candidate information object model (23), candidate field dictionary (56), relationship caveats (13), information owners (11), quality investigation controls (16), source-use/reporting gates (9), inherited issue continuity (32) and new information issues (17). No participant interviews, source data rerun, engineer/domain signoff, source-rights clearance or implementation activity was performed. No previously owner-approved discovery decision was replaced. BA-04 awaits owner approval. BA-05 has not started.
