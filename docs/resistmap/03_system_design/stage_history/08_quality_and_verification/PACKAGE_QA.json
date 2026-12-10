@@ -1,0 +1,36 @@
+{
+  "package_id": "RM-SD-FINAL-001",
+  "release_date": "2026-11-09",
+  "release_status": "FINAL_DOCUMENTARY_PENDING_PRODUCT_OWNER_SD09_ACCEPTANCE",
+  "software_implementation_ready": false,
+  "technical_or_scientific_approval_claimed": false,
+  "acceptance_tests_executed": 0,
+  "original_archives_preserved": 11,
+  "original_stage_archives": 8,
+  "counts_verified": {
+    "requirements": 66,
+    "authority_gates": 12,
+    "ba_acceptance_unexecuted": 32,
+    "ba_change_proposals_unapplied": 39,
+    "inherited_issues_mixed_status": 151,
+    "new_data_issue_candidates_unmerged": 22,
+    "new_requirement_delta_candidates_unapplied": 21,
+    "drivers": 13,
+    "sd07_qs_unexecuted": 16,
+    "sd08_findings": 20,
+    "sd08_open_risks": 12
+  },
+  "open_direct_QS_link_gap": "AD-10 / AF-12",
+  "all_source_requirement_implementation_authorization_NO": true,
+  "all_source_gates_implementation_authorization_NO": true,
+  "content_files_sha256_verified": 71,
+  "zip_crc_all": true,
+  "limitations": [
+    "No independent scientific/biological validation",
+    "No real researcher user study or O0 baseline",
+    "No actual licensing or legal clearance",
+    "No actual implementation or executed acceptance/security tests",
+    "No formal Final BA Cross-Stage Audit",
+    "O0/I1/M1 unselected; M2 blocked, Track B deferred"
+  ]
+}
