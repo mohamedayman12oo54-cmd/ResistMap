@@ -221,3 +221,19 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ResistMap workstation state and restricted artifacts
+.env.*
+!.env.example
+*.pgpass
+*.dump
+*.backup
+*.joblib
+*.pkl
+*.pickle
+/backend/.local/
+/backend/.postgresql/
+/backend/test-results/
+/backend/model-artifacts/
+/data/raw/
+/data/private/

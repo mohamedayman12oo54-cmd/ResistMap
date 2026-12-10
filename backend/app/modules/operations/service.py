@@ -1,0 +1,59 @@
+from uuid import UUID, uuid4
+
+from sqlalchemy import text
+from sqlalchemy.exc import SQLAlchemyError
+
+from app.core.database import DatabaseTargetError, REVISION
+from app.core.logging import logger
+
+CORE_COLUMNS = {
+    "users": {"id", "username", "password_hash", "role", "is_active", "created_at"},
+    "sessions": {"id", "user_id", "token_hash", "created_at", "expires_at", "revoked_at"},
+    "audit_events": {
+        "id", "actor_id", "action", "resource_type", "resource_id",
+        "outcome", "request_id", "metadata", "created_at",
+    },
+}
+
+
+def core_ready(database):
+    try:
+        with database.transaction() as session:
+            revisions = session.execute(text("SELECT version_num FROM public.alembic_version")).scalars().all()
+            if revisions != [REVISION]:
+                return False
+            columns = session.execute(text(
+                "SELECT cols.table_name, cols.column_name FROM information_schema.columns cols "
+                "JOIN information_schema.tables tbl USING (table_catalog, table_schema, table_name) "
+                "WHERE cols.table_schema = 'public' AND tbl.table_type = 'BASE TABLE' "
+                "AND cols.table_name IN ('users','sessions','audit_events')"
+            )).all()
+            return set(columns) == {
+                (table, column) for table, names in CORE_COLUMNS.items() for column in names
+            }
+    except (SQLAlchemyError, DatabaseTargetError):
+        return False
+
+
+def write_audit(session, *, action, outcome, actor_id=None, resource_id=None, request_id=None):
+    # Deliberately no arbitrary metadata. Add reviewed action codes and DTOs with their use cases.
+    if action not in {"foundation_verify"} or outcome not in {"success", "denied", "failed"}:
+        raise ValueError("Unknown audit action or outcome")
+    session.execute(text(
+        "INSERT INTO public.audit_events "
+        "(id, actor_id, action, resource_type, resource_id, outcome, request_id, metadata) "
+        "VALUES (:id, :actor, :action, 'foundation', :resource, :outcome, :request, '{}'::jsonb)"
+    ), {
+        "id": uuid4(), "action": action, "outcome": outcome,
+        "actor": UUID(str(actor_id)) if actor_id is not None else None,
+        "resource": str(UUID(str(resource_id))) if resource_id is not None else None,
+        "request": str(UUID(str(request_id))) if request_id is not None else None,
+    })
+
+
+def audit_denial(database, *, action, request_id=None):
+    try:
+        with database.transaction() as session:
+            write_audit(session, action=action, outcome="denied", request_id=request_id)
+    except (SQLAlchemyError, DatabaseTargetError, ValueError):
+        logger.warning('{"event":"denial_audit_unavailable"}')
