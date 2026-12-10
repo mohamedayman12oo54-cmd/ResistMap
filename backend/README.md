@@ -33,6 +33,15 @@ The cluster uses the trusted PostgreSQL 18 native binaries from Program Files. I
 
 The guard verifies the registered data path, owner identity, PostgreSQL system identifier, actual server address and port, and the loopback listener's PID and executable before administrative actions. Initialization refuses to overwrite an existing directory. Provisioning can be repeated and preserves database contents. If initialization fails after creating its directory, inspect the failure and retain the directory for review before attempting recovery. The command targets port 5434 explicitly. Resolve any conflict on that port before starting ResistMap.
 
+For a running dedicated cluster initialized with the original WP-01 configuration, apply the R1 logging policy once:
+
+```powershell
+& $run -B -m app.cli.cluster harden-logging
+& $run -B -m app.cli.cluster verify
+```
+
+The command verifies the live cluster and recognized configuration, replaces its configuration atomically, and reloads it. New clusters receive the policy during initialization. PostgreSQL keeps lifecycle and other LOG-level diagnostics with terse messages and parameter logging disabled. Ordinary SQL errors stay out of the server log because PostgreSQL can include input values in the primary error message. The application logs the request ID, status, and safe code for mapped dependency errors. The disposable test suite inspects a bounded server-log interval between synthetic diagnostic markers.
+
 Each of `resistmap_dev` and the disposable `resistmap_test` has distinct migration, runtime, import, and backup credentials. The migration role owns the database and foundation objects. Runtime can read access state and the migration marker, manage session rows within its grants, and append audit events. Runtime has no DDL, role escalation, audit history updates, or audit deletion. The offline import identity has no current table privileges. Backup has read access to the four installed tables. PUBLIC database and schema grants are revoked.
 
 Provisioning generates the runtime database credentials and independent 32-byte CSRF keys and stores them in per-profile files under the restricted `runtime\` directory. `.env.example` documents the required fields. Keep credentials files and logs local. Use the guarded migration command instead of running Alembic directly.

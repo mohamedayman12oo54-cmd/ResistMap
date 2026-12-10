@@ -12,6 +12,8 @@ import socket
 import stat
 import subprocess
 import sys
+from tempfile import NamedTemporaryFile
+from time import monotonic, sleep
 
 import psycopg
 from psycopg import sql
@@ -22,7 +24,7 @@ from app.core.database import verify_target
 ADMIN = "rm_cluster_admin"
 ROLES = ("migration", "runtime", "import", "backup")
 HBA = "host all all 127.0.0.1/32 scram-sha-256\n"
-CONFIG = f"""listen_addresses = '{HOST}'
+LEGACY_CONFIG = f"""listen_addresses = '{HOST}'
 port = {DB_PORT}
 password_encryption = 'scram-sha-256'
 ssl = off
@@ -32,9 +34,25 @@ log_parameter_max_length_on_error = 0
 max_connections = 24
 shared_buffers = '64MB'
 """
+CONFIG = LEGACY_CONFIG + """log_min_messages = 'log'
+log_error_verbosity = 'terse'
+log_parameter_max_length = 0
+"""
+LOG_POLICY = {
+    "log_min_messages": "log",
+    "log_error_verbosity": "terse",
+    "log_statement": "none",
+    "log_min_error_statement": "panic",
+    "log_parameter_max_length": "0",
+    "log_parameter_max_length_on_error": "0",
+}
 
 
 class ClusterError(Exception):
+    pass
+
+
+class LoggingPolicyError(ClusterError):
     pass
 
 
@@ -132,14 +150,14 @@ class Cluster:
             raise ClusterError("Could not read PostgreSQL control identity")
         return match[1]
 
-    def local_identity(self):
+    def local_identity(self, *, expected_config=CONFIG):
         manifest = json.loads(self.manifest.read_text())
         if (
             manifest["system_identifier"] != self.disk_identifier()
             or manifest["owner_sid"] != self.sid
             or Path(manifest["data"]).resolve() != self.data.resolve()
             or manifest["port"] != DB_PORT
-            or (self.data / "postgresql.conf").read_text() != CONFIG
+            or (self.data / "postgresql.conf").read_text() != expected_config
             or (self.data / "pg_hba.conf").read_text() != HBA
             or any(
                 line.strip() and not line.lstrip().startswith("#")
@@ -200,7 +218,10 @@ class Cluster:
         )
 
     def verify_live(self):
-        system_identifier = self.local_identity()
+        return self._verify_live(expected_config=CONFIG, require_logging=True)
+
+    def _verify_live(self, *, expected_config, require_logging):
+        system_identifier = self.local_identity(expected_config=expected_config)
         state = (self.data / "postmaster.pid").read_text().splitlines()
         pid = int(state[0])
         if (
@@ -211,22 +232,60 @@ class Cluster:
             raise ClusterError("Listener does not belong exclusively to the dedicated loopback process")
         with self.connect("postgres", ADMIN) as connection:
             verify_target(connection, database="postgres", role=ADMIN, system_identifier=system_identifier)
-            directory, address, auth, version = connection.execute(
+            directory, address, auth, version, config_path, hba_path = connection.execute(
                 "SELECT current_setting('data_directory'), current_setting('listen_addresses'), "
-                "current_setting('password_encryption'), current_setting('server_version')"
+                "current_setting('password_encryption'), current_setting('server_version'), "
+                "current_setting('config_file'), current_setting('hba_file')"
             ).fetchone()
             rules = connection.execute(
                 "SELECT type, address, netmask, auth_method, error FROM pg_catalog.pg_hba_file_rules"
             ).fetchall()
             if (
                 Path(directory).resolve() != self.data.resolve()
+                or Path(config_path).resolve() != self.data / "postgresql.conf"
+                or Path(hba_path).resolve() != self.data / "pg_hba.conf"
                 or address != HOST or auth != "scram-sha-256"
                 or not version.startswith("18.")
                 or rules != [("host", HOST, "255.255.255.255", "scram-sha-256", None)]
             ):
                 raise ClusterError("Live server isolation is incompatible")
+            if require_logging:
+                effective = dict(connection.execute(
+                    "SELECT name, setting FROM pg_catalog.pg_settings WHERE name = ANY(%s)",
+                    (list(LOG_POLICY),),
+                ).fetchall())
+                if effective != LOG_POLICY:
+                    raise LoggingPolicyError("The dedicated server log policy is not effective")
         print(f"Verified PostgreSQL {version} at {HOST}:{DB_PORT}, dedicated PID {pid}, SCRAM")
         return system_identifier
+
+    def harden_logging(self):
+        path = self.data / "postgresql.conf"
+        previous = path.read_text()
+        if previous not in {CONFIG, LEGACY_CONFIG}:
+            raise ClusterError("Unrecognized cluster configuration; no change made")
+        identity = self._verify_live(expected_config=previous, require_logging=False)
+        if previous == LEGACY_CONFIG:
+            # Publish a complete config atomically within the restricted directory.
+            with NamedTemporaryFile(mode="w", encoding="ascii", dir=self.data, delete=False) as stream:
+                temporary = Path(stream.name)
+                stream.write(CONFIG)
+            try:
+                temporary.replace(path)
+            finally:
+                temporary.unlink(missing_ok=True)
+        self.native("pg_ctl", "-D", self.data, "reload")
+        deadline = monotonic() + 10
+        while True:
+            try:
+                if self.verify_live() != identity:
+                    raise ClusterError("Dedicated cluster identity changed during reload")
+                print("Verified dedicated PostgreSQL server log policy after reload")
+                return
+            except LoggingPolicyError:
+                if monotonic() >= deadline:
+                    raise
+                sleep(0.25)
 
     def start(self):
         self.local_identity()
@@ -345,7 +404,7 @@ class Cluster:
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("action", choices=("init", "start", "verify", "provision", "migrate", "stop"))
+    parser.add_argument("action", choices=("init", "start", "verify", "provision", "migrate", "stop", "harden-logging"))
     parser.add_argument("--profile", choices=tuple(DATABASES), default="dev")
     args = parser.parse_args()
     try:
@@ -353,7 +412,7 @@ def main():
         action = {
             "init": cluster.initialize, "start": cluster.start, "verify": cluster.verify_live,
             "provision": cluster.provision, "migrate": lambda: cluster.migrate(args.profile),
-            "stop": cluster.stop,
+            "stop": cluster.stop, "harden-logging": cluster.harden_logging,
         }
         action[args.action]()
     except ClusterError as error:
