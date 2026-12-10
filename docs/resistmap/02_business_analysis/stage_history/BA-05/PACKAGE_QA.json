@@ -1,0 +1,25 @@
+{
+  "version": "v0.1",
+  "date": "2026-11-05",
+  "rules": 67,
+  "rules_by_layer": {
+    "EXTERNAL": 8,
+    "PROJECT": 8,
+    "CANDIDATE": 34,
+    "INSTITUTIONAL_POLICY": 17
+  },
+  "decision_families": 12,
+  "decision_table_rows": 34,
+  "decision_tables": 12,
+  "inherited_open_items": 49,
+  "new_open_items": 18,
+  "all_open_items": 67,
+  "source_records": 23,
+  "manifest_payload_count": 22,
+  "manifest_verified": true,
+  "no_ba06_started": true,
+  "all_source_issue_values_preserved": true,
+  "institutional_policies_not_approved": true,
+  "M2_blocked": true,
+  "track_B_deferred": true
+}

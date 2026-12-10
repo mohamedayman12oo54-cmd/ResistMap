@@ -1,0 +1,68 @@
+﻿Rule_ID,Evidence_Source_IDs,Related_Decisions,Epistemic_Status,Approval_Owner,Next_Evidence
+EXT-01,W01;W02;W07,DEC-03;DEC-04,DOCUMENTED_EXTERNAL_ONLY,Original source; laboratory,Check exact source and field definitions
+EXT-02,W01,DEC-02;DEC-04,DOCUMENTED_EXTERNAL_ONLY,Data source steward; AI/Data,Inspect source row granularity and join evidence
+EXT-03,W03,DEC-04,DOCUMENTED_EXTERNAL_ONLY,Qualified microbiologist; source laboratory,Record original standard and effective edition
+EXT-04,W04,DEC-04,DOCUMENTED_EXTERNAL_ONLY,Qualified microbiologist; laboratory,Verify actual edition associated with historical lab result
+EXT-05,W03,DEC-04;DEC-11,DOCUMENTED_EXTERNAL_ONLY,Qualified microbiologist; epidemiology reviewer,Review published wording and period
+EXT-06,W07;W08,DEC-05;DEC-10,DOCUMENTED_EXTERNAL_ONLY,AI/Data and microbiology SME,Review tool manual and biological literature
+EXT-07,W01;W02,DEC-03;DEC-11,DOCUMENTED_EXTERNAL_ONLY,Original laboratory/data steward,Use exact NCBI source note
+EXT-08,W09;W10,DEC-11,DOCUMENTED_EXTERNAL_ONLY,Epidemiology/public-health reviewer,Check planned Track B population rules
+OWN-01,P00;D00,DEC-08;DEC-10,OWNER_APPROVED_SCOPE_ONLY,Product Owner,Check approved Discovery baseline
+OWN-02,D00;BA01,DEC-09,OWNER_APPROVED_SCOPE_ONLY,Product Owner,Confirm DCR-001 and Discovery approval
+OWN-03,D00;D08,DEC-09,OWNER_APPROVED_SCOPE_ONLY,Product Owner,Check PD-08 research plan
+OWN-04,D00;D05;D08,DEC-10,OWNER_APPROVED_SCOPE_ONLY,Product Owner; AI/Data; microbiologist,Obtain actual review and robust tests
+OWN-05,D00;BA04;W09,DEC-11,OWNER_APPROVED_SCOPE_ONLY,Product Owner; epidemiology SME,Get denominators and validated surveillance cohort
+OWN-06,D00;D08;BA01,DEC-09,OWNER_APPROVED_SCOPE_ONLY,Product Owner,Trace stage approvals and gates
+OWN-07,D00;BA02;BA04-R,DEC-01;DEC-07,OWNER_APPROVED_SCOPE_ONLY,Source rights holder; institution; legal,Obtain actual clearance for exact operation
+OWN-08,BA01;BA02;BA03;BA04,DEC-06;DEC-09,OWNER_APPROVED_SCOPE_ONLY,Product Owner,Obtain field evidence and appropriate authority
+CND-01,BA03;BA04;D00,DEC-03;DEC-08,PROPOSED_NOT_APPROVED,Source laboratory; qualified microbiologist,"Qualified role walkthrough, actual permitted case, explicit owner/policy signoff"
+CND-02,BA03;BA04;D00,DEC-08,PROPOSED_NOT_APPROVED,Laboratory reporting authority,"Qualified role walkthrough, actual permitted case, explicit owner/policy signoff"
+CND-03,BA03;BA04;D00,DEC-01;DEC-07,PROPOSED_NOT_APPROVED,Data steward; researcher,"Qualified role walkthrough, actual permitted case, explicit owner/policy signoff"
+CND-04,BA03;BA04;D00,DEC-02,PROPOSED_NOT_APPROVED,AI/Data; source steward,"Qualified role walkthrough, actual permitted case, explicit owner/policy signoff"
+CND-05,BA03;BA04;D00,DEC-02,PROPOSED_NOT_APPROVED,AI/Data; source curator,"Qualified role walkthrough, actual permitted case, explicit owner/policy signoff"
+CND-06,BA03;BA04;D00,DEC-03;DEC-04,PROPOSED_NOT_APPROVED,Qualified microbiologist,"Qualified role walkthrough, actual permitted case, explicit owner/policy signoff"
+CND-07,BA03;BA04;D00,DEC-03,PROPOSED_NOT_APPROVED,Bioinformatics SME,"Qualified role walkthrough, actual permitted case, explicit owner/policy signoff"
+CND-08,BA03;BA04;D00,DEC-04,PROPOSED_NOT_APPROVED,Laboratory AST SME,"Qualified role walkthrough, actual permitted case, explicit owner/policy signoff"
+CND-09,BA03;BA04;D00,DEC-04,PROPOSED_NOT_APPROVED,Microbiologist; source lab,"Qualified role walkthrough, actual permitted case, explicit owner/policy signoff"
+CND-10,BA03;BA04;D00,DEC-04,PROPOSED_NOT_APPROVED,Qualified microbiologist,"Qualified role walkthrough, actual permitted case, explicit owner/policy signoff"
+CND-11,BA03;BA04;D00,DEC-02;DEC-04,PROPOSED_NOT_APPROVED,AI/Data + microbiologist,"Qualified role walkthrough, actual permitted case, explicit owner/policy signoff"
+CND-12,BA03;BA04;D00,DEC-05,PROPOSED_NOT_APPROVED,Qualified microbiologist,"Qualified role walkthrough, actual permitted case, explicit owner/policy signoff"
+CND-13,BA03;BA04;D00,DEC-03;DEC-05,PROPOSED_NOT_APPROVED,AI/Data + microbiologist,"Qualified role walkthrough, actual permitted case, explicit owner/policy signoff"
+CND-14,BA03;BA04;D00,DEC-05;DEC-06,PROPOSED_NOT_APPROVED,Research user + qualified reviewer,"Qualified role walkthrough, actual permitted case, explicit owner/policy signoff"
+CND-15,BA03;BA04;D00,DEC-06,PROPOSED_NOT_APPROVED,PI; research governance,"Qualified role walkthrough, actual permitted case, explicit owner/policy signoff"
+CND-16,BA03;BA04;D00,DEC-06,PROPOSED_NOT_APPROVED,Qualified reviewer; institution,"Qualified role walkthrough, actual permitted case, explicit owner/policy signoff"
+CND-17,BA03;BA04;D00,DEC-01;DEC-07,PROPOSED_NOT_APPROVED,Rights holder; legal,"Qualified role walkthrough, actual permitted case, explicit owner/policy signoff"
+CND-18,BA03;BA04;D00,DEC-07,PROPOSED_NOT_APPROVED,Researcher; user testing,"Qualified role walkthrough, actual permitted case, explicit owner/policy signoff"
+CND-19,BA03;BA04;D00,DEC-08,PROPOSED_NOT_APPROVED,Source laboratory; steward,"Qualified role walkthrough, actual permitted case, explicit owner/policy signoff"
+CND-20,BA03;BA04;D00,DEC-08,PROPOSED_NOT_APPROVED,Source curator; research governance,"Qualified role walkthrough, actual permitted case, explicit owner/policy signoff"
+CND-21,BA03;BA04;D00,DEC-06,PROPOSED_NOT_APPROVED,PI; research governance; microbiologist,"Qualified role walkthrough, actual permitted case, explicit owner/policy signoff"
+CND-22,BA03;BA04;D00,DEC-06;DEC-07,PROPOSED_NOT_APPROVED,Qualified microbiologist; lab,"Qualified role walkthrough, actual permitted case, explicit owner/policy signoff"
+CND-23,BA03;BA04;D00,DEC-01,PROPOSED_NOT_APPROVED,PI; data steward; Product Owner,"Qualified role walkthrough, actual permitted case, explicit owner/policy signoff"
+CND-24,BA03;BA04;D00,DEC-02;DEC-11,PROPOSED_NOT_APPROVED,AI/Data,"Qualified role walkthrough, actual permitted case, explicit owner/policy signoff"
+CND-25,BA03;BA04;D00,DEC-03;DEC-05,PROPOSED_NOT_APPROVED,AI/Data; source steward,"Qualified role walkthrough, actual permitted case, explicit owner/policy signoff"
+CND-26,BA03;BA04;D00,DEC-02;DEC-11,PROPOSED_NOT_APPROVED,Source steward; AI/Data,"Qualified role walkthrough, actual permitted case, explicit owner/policy signoff"
+CND-27,BA03;BA04;D00,DEC-11,PROPOSED_NOT_APPROVED,Epidemiology SME,"Qualified role walkthrough, actual permitted case, explicit owner/policy signoff"
+CND-28,BA03;BA04;D00,DEC-09;DEC-10,PROPOSED_NOT_APPROVED,Product Owner; research PI,"Qualified role walkthrough, actual permitted case, explicit owner/policy signoff"
+CND-29,BA03;BA04;D00,DEC-04;DEC-06,PROPOSED_NOT_APPROVED,Researcher; QA; qualified reviewer,"Qualified role walkthrough, actual permitted case, explicit owner/policy signoff"
+CND-30,BA03;BA04;D00,DEC-07,PROPOSED_NOT_APPROVED,Product Owner; medical/legal,"Qualified role walkthrough, actual permitted case, explicit owner/policy signoff"
+CND-31,BA03;BA04;D00,DEC-01;DEC-07,PROPOSED_NOT_APPROVED,Data controller; legal; ethics,"Qualified role walkthrough, actual permitted case, explicit owner/policy signoff"
+CND-32,BA03;BA04;D00,DEC-01;DEC-02;DEC-04,PROPOSED_NOT_APPROVED,Responsible scope-specific authority,"Qualified role walkthrough, actual permitted case, explicit owner/policy signoff"
+CND-33,BA03;BA04;D00,DEC-06;DEC-08,PROPOSED_NOT_APPROVED,Lab owner; researcher,"Qualified role walkthrough, actual permitted case, explicit owner/policy signoff"
+CND-34,BA03;BA04;D00,DEC-04,PROPOSED_NOT_APPROVED,Qualified microbiologist,"Qualified role walkthrough, actual permitted case, explicit owner/policy signoff"
+POL-01,BA02;BA04;D00,DEC-01;DEC-06,TBD_NOT_ESTABLISHED,Actual PI / research institution,"Institution research SOP, named accountable owner"
+POL-02,BA02;BA04;D00,DEC-01,TBD_NOT_ESTABLISHED,Qualified microbiologist + PI + AI/Data,Approved case protocol and examples
+POL-03,BA02;BA04;D00,DEC-02,TBD_NOT_ESTABLISHED,Source steward + AI/Data + microbiologist,Crosswalk audit and source-owner resolution
+POL-04,BA02;BA04;D00,DEC-02;DEC-04,TBD_NOT_ESTABLISHED,Source laboratory + AI/Data,Documented dated study rule
+POL-05,BA02;BA04;D00,DEC-04,TBD_NOT_ESTABLISHED,Qualified microbiologist + source laboratory,Written scoped lab/clinical methodology
+POL-06,BA02;BA04;D00,DEC-04,TBD_NOT_ESTABLISHED,Qualified microbiologist + lab reporting authority,Reviewed policy and signed examples
+POL-07,BA02;BA04;D00,DEC-05,TBD_NOT_ESTABLISHED,Qualified AMR reviewer + AI/Data,Adjudicated reference cases
+POL-08,BA02;BA04;D00,DEC-06,TBD_NOT_ESTABLISHED,PI / institution / professional governance,Named role delegation + competence scope
+POL-09,BA02;BA04;D00,DEC-06,TBD_NOT_ESTABLISHED,PI + institutional research governance,Written escalation and resolution/abstain policy
+POL-10,BA02;BA04;D00,DEC-08,TBD_NOT_ESTABLISHED,Laboratory director/quality governance,Actual lab SOP and signed corrections
+POL-11,BA02;BA04;D00,DEC-01;DEC-07,TBD_NOT_ESTABLISHED,Rights holder + institutional steward + counsel,Permission/contract by file + operation
+POL-12,BA02;BA04;D00,DEC-07,TBD_NOT_ESTABLISHED,Data controller + security + institution,Role matrix and approved controls
+POL-13,BA02;BA04;D00,DEC-07;DEC-08,TBD_NOT_ESTABLISHED,Institution + privacy/legal,Jurisdiction/contract-specific policy
+POL-14,BA02;BA04;D00,DEC-06;DEC-07,TBD_NOT_ESTABLISHED,PI + institution + qualified microbiologist,"Report policy, concrete use case, signoff chain"
+POL-15,BA02;BA04;D00,DEC-08,TBD_NOT_ESTABLISHED,Scientific governance + data steward,Update/change policy and examples
+POL-16,BA02;BA04;D00,DEC-07;DEC-09,TBD_NOT_ESTABLISHED,Counsel/regulatory authority + institution,Intended-use/function legal opinion
+POL-17,BA02;BA04;D00,DEC-11,TBD_NOT_ESTABLISHED,Epidemiology and public health governance,Authorized surveillance protocol

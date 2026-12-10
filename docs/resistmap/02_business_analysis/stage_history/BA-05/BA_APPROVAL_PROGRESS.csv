@@ -1,0 +1,12 @@
+﻿Step_ID,Status,Approval_Evidence,Scope_Restrictions
+BA-01,APPROVED,Explicit owner instruction in conversation,No implied scientific/legal/technical approvals
+BA-02,APPROVED_CONDITIONAL,Explicit owner instruction in conversation,No implied scientific/legal/technical approvals
+BA-03,APPROVED_CONDITIONAL,Explicit owner instruction in conversation,No implied scientific/legal/technical approvals
+BA-04,APPROVED_CONDITIONAL,Explicit owner instruction in conversation,No implied scientific/legal/technical approvals
+BA-05,PENDING_OWNER_APPROVAL,None; awaiting owner,No implied scientific/legal/technical approvals
+BA-06,NOT_STARTED,None,Not initiated
+BA-07,NOT_STARTED,None,Not initiated
+BA-08,NOT_STARTED,None,Not initiated
+BA-09,NOT_STARTED,None,Not initiated
+BA-10,NOT_STARTED,None,Not initiated
+BA-11,NOT_STARTED,None,Not initiated
