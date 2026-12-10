@@ -1,0 +1,13 @@
+{
+  "package": "ResistMap_Business_Analysis_Kickoff_v0.1",
+  "date": "2026-11-05",
+  "status": "BA-01 prepared for owner review, BA-02 not started",
+  "approved_discovery_zip_sha256": "d51175610f3d5fd580f888269322ceee051ea81e134f14c40f91f86e79fcf18b",
+  "source_index_rows": 18,
+  "source_zip_paths_checked": 15,
+  "open_issue_count": 12,
+  "BA_roadmap_gates": 11,
+  "owner_gate_approval": "PENDING",
+  "scientific_reproduction_performed": false,
+  "external_permissions_acquired": false
+}

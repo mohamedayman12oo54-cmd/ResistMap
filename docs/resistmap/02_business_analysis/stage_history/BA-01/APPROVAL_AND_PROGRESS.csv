@@ -1,0 +1,15 @@
+﻿Gate,Status_2026-11-05,Next_Gate_Allowed,Owner_Condition
+Discovery v1.0-RC1,APPROVED_DOCUMENTARY_BASELINE,BA-01 authorized separately,Does not validate implementation
+BA-01,DRAFT_READY_FOR_OWNER_REVIEW,No,Owner approval required
+BA-02,NOT_STARTED,No,Requires explicit owner go-ahead after preceding gate
+BA-03,NOT_STARTED,No,Requires explicit owner go-ahead after preceding gate
+BA-04,NOT_STARTED,No,Requires explicit owner go-ahead after preceding gate
+BA-05,NOT_STARTED,No,Requires explicit owner go-ahead after preceding gate
+BA-06,NOT_STARTED,No,Requires explicit owner go-ahead after preceding gate
+BA-07,NOT_STARTED,No,Requires explicit owner go-ahead after preceding gate
+BA-08,NOT_STARTED,No,Requires explicit owner go-ahead after preceding gate
+BA-09,NOT_STARTED,No,Requires explicit owner go-ahead after preceding gate
+BA-10,NOT_STARTED,No,Requires explicit owner go-ahead after preceding gate
+BA-11,NOT_STARTED,No,Requires explicit owner go-ahead after preceding gate
+Final BA Audit,NOT_STARTED,No,Requires completion and owner approval of relevant BA gates
+System Design,NOT_STARTED,No,Requires final BA baseline approval + explicit separate instruction
