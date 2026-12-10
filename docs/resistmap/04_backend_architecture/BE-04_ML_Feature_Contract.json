@@ -1,0 +1,240 @@
+{
+  "status": "candidate_not_runtime_verified",
+  "model_kind": "phenotypic_ast",
+  "target_antibiotic": "ceftazidime",
+  "estimator_candidate": "Logistic Regression",
+  "feature_columns": [
+    "ast__amikacin",
+    "ast__amoxicillin",
+    "ast__amoxicillin/clavulanic acid",
+    "ast__ampicillin",
+    "ast__azithromycin",
+    "ast__aztreonam",
+    "ast__cefalotin",
+    "ast__cefazolin",
+    "ast__cefepime",
+    "ast__cefotaxime",
+    "ast__cefoxitin",
+    "ast__ceftriaxone",
+    "ast__cefuroxime",
+    "ast__chloramphenicol",
+    "ast__ciprofloxacin",
+    "ast__ertapenem",
+    "ast__gentamicin",
+    "ast__imipenem",
+    "ast__levofloxacin",
+    "ast__meropenem",
+    "ast__nalidixic acid",
+    "ast__nitrofurantoin",
+    "ast__norfloxacin",
+    "ast__piperacillin/tazobactam",
+    "ast__streptomycin",
+    "ast__sulfamethoxazole",
+    "ast__tetracycline",
+    "ast__tigecycline",
+    "ast__tobramycin",
+    "ast__trimethoprim",
+    "ast__trimethoprim/sulfamethoxazole"
+  ],
+  "feature_nonmissing_counts": {
+    "ast__amikacin": 1578,
+    "ast__amoxicillin": 960,
+    "ast__amoxicillin/clavulanic acid": 2524,
+    "ast__ampicillin": 3486,
+    "ast__azithromycin": 145,
+    "ast__aztreonam": 741,
+    "ast__cefalotin": 474,
+    "ast__cefazolin": 120,
+    "ast__cefepime": 707,
+    "ast__cefotaxime": 4850,
+    "ast__cefoxitin": 515,
+    "ast__ceftriaxone": 340,
+    "ast__cefuroxime": 3697,
+    "ast__chloramphenicol": 217,
+    "ast__ciprofloxacin": 5364,
+    "ast__ertapenem": 544,
+    "ast__gentamicin": 5369,
+    "ast__imipenem": 1040,
+    "ast__levofloxacin": 176,
+    "ast__meropenem": 4117,
+    "ast__nalidixic acid": 687,
+    "ast__nitrofurantoin": 248,
+    "ast__norfloxacin": 159,
+    "ast__piperacillin/tazobactam": 5164,
+    "ast__streptomycin": 145,
+    "ast__sulfamethoxazole": 149,
+    "ast__tetracycline": 319,
+    "ast__tigecycline": 3327,
+    "ast__tobramycin": 948,
+    "ast__trimethoprim": 633,
+    "ast__trimethoprim/sulfamethoxazole": 3002
+  },
+  "observed_categories": {
+    "ast__amikacin": [
+      "I",
+      "R",
+      "S"
+    ],
+    "ast__amoxicillin": [
+      "R",
+      "S"
+    ],
+    "ast__amoxicillin/clavulanic acid": [
+      "I",
+      "R",
+      "S"
+    ],
+    "ast__ampicillin": [
+      "I",
+      "R",
+      "S"
+    ],
+    "ast__azithromycin": [
+      "R",
+      "S"
+    ],
+    "ast__aztreonam": [
+      "I",
+      "R",
+      "S"
+    ],
+    "ast__cefalotin": [
+      "I",
+      "R",
+      "S"
+    ],
+    "ast__cefazolin": [
+      "I",
+      "R",
+      "S"
+    ],
+    "ast__cefepime": [
+      "I",
+      "R",
+      "S"
+    ],
+    "ast__cefotaxime": [
+      "I",
+      "R",
+      "S"
+    ],
+    "ast__cefoxitin": [
+      "I",
+      "R",
+      "S"
+    ],
+    "ast__ceftriaxone": [
+      "I",
+      "R",
+      "S"
+    ],
+    "ast__cefuroxime": [
+      "I",
+      "R",
+      "S"
+    ],
+    "ast__chloramphenicol": [
+      "I",
+      "R",
+      "S"
+    ],
+    "ast__ciprofloxacin": [
+      "I",
+      "R",
+      "S"
+    ],
+    "ast__ertapenem": [
+      "I",
+      "R",
+      "S"
+    ],
+    "ast__gentamicin": [
+      "I",
+      "R",
+      "S"
+    ],
+    "ast__imipenem": [
+      "I",
+      "R",
+      "S"
+    ],
+    "ast__levofloxacin": [
+      "I",
+      "R",
+      "S"
+    ],
+    "ast__meropenem": [
+      "I",
+      "R",
+      "S"
+    ],
+    "ast__nalidixic acid": [
+      "I",
+      "R",
+      "S"
+    ],
+    "ast__nitrofurantoin": [
+      "I",
+      "R",
+      "S"
+    ],
+    "ast__norfloxacin": [
+      "I",
+      "R",
+      "S"
+    ],
+    "ast__piperacillin/tazobactam": [
+      "I",
+      "R",
+      "S"
+    ],
+    "ast__streptomycin": [
+      "R",
+      "S"
+    ],
+    "ast__sulfamethoxazole": [
+      "R",
+      "S"
+    ],
+    "ast__tetracycline": [
+      "R",
+      "S"
+    ],
+    "ast__tigecycline": [
+      "I",
+      "R",
+      "S"
+    ],
+    "ast__tobramycin": [
+      "I",
+      "R",
+      "S"
+    ],
+    "ast__trimethoprim": [
+      "I",
+      "R",
+      "S"
+    ],
+    "ast__trimethoprim/sulfamethoxazole": [
+      "I",
+      "R",
+      "S"
+    ]
+  },
+  "accepted_input_categories": [
+    "S",
+    "I",
+    "R",
+    null
+  ],
+  "missing_value_internal": "missing",
+  "minimum_nonmissing_engineering_floor": 1,
+  "scientific_minimum_coverage": "unresolved; inference disabled until approved",
+  "artifact_sha256": "8f82e3f98cf7dda8047b4da0838ece5c05733258b51b7843f7d9c33276c817c3",
+  "dataset_sha256": "b83c8e4756d7a09b788a7dde17c103772bb63c727f59c2cf99d5cbf16dfaf8c1",
+  "source": "02_Model_Selection.ipynb full-data refit uses columns with >=50 nonmissing results; order is original CSV header order; compare with trusted loaded bundle before enabling",
+  "fallback": "forbidden",
+  "runtime_manifest": "pending",
+  "source_referenced_input": "disabled until verified linkage and mapping; initial gated adapter accepts only user_asserted input",
+  "scores": "nullable raw scores only, not calibrated confidence"
+}
