@@ -1,0 +1,17 @@
+fact,value,interpretation_limit
+Input genome metadata rows,62385,Genome metadata rows; NOT independent isolates
+Input AMR rows,195795,Genome–drug observation rows; NOT an ML training matrix
+Unique AMR genome IDs,12788,Distinct in AMR export
+Metadata duplicate Genome ID groups,1370,Unsafe text identifier collisions
+AMR rows no exact metadata ID,21991,ID join incomplete
+AMR unique IDs no exact metadata ID,1282,Do not automatically repair by trimming zeros
+Exact name+SRA crosswalk alignments,6983,String agreement; biological identity and SRA sequence not verified
+Crosswalk exceptions name/ID,913,Disagreement or ambiguous ID cardinality
+AMR rows with no phenotype,100617,No S/I/R label by inference
+AMR rows with no measurement,73533,Label-only possible
+AMR rows with slash-formatted values,10166,Do not float-cast or strip ratio
+AMR rows starting double equals,1370,Original text requires parser review
+Genome–drug pairs with distinct reported phenotype labels,239,"Conflicts may reflect different methods/standard/time, not lab error"
+Egypt metadata rows,143,Not representative
+Egypt AMR rows linked by text Genome ID,0,Only within these exact files
+Genome sequence/AMR-gene feature tables,0,Not delivered in this ZIP
