@@ -1,0 +1,22 @@
+Requirement_ID,Review_Topic,Suggested_Delta_Not_Approved,Status
+BR-04,Eligibility,"Separate lawful use, source linkage, and comparability gates",PROPOSED_DO_NOT_APPLY
+SR-02,Linkage clarity,Make original full identifier recovery and collision disclosure explicit,PROPOSED_DO_NOT_APPLY
+SR-03,AST fidelity,Retain compound measurement raw text and standard/version uncertainty,PROPOSED_DO_NOT_APPLY
+FR-03,Provenance references,"Explicit release/time/source field, checksum/source row reference",PROPOSED_DO_NOT_APPLY
+FR-05,Isolate crosswalk,Prohibit numeric Genome ID joins; source-backed text IDs and SRA candidate evidence,PROPOSED_DO_NOT_APPLY
+FR-06,Linkage uncertainty,Display collision and many-to-many ambiguity; no default confident match,PROPOSED_DO_NOT_APPLY
+FR-07,AST observation,Retain original repeated tests/unknown test event ID and conflicts,PROPOSED_DO_NOT_APPLY
+FR-08,MIC precision,Preserve == and slash-formatted combination drug measurements as uninterpreted text,PROPOSED_DO_NOT_APPLY
+FR-09,Test context,Avoid historic reclassification without standard/year/method,PROPOSED_DO_NOT_APPLY
+FR-10,No reinterpretation,Explicit handling of unknown standard and mixed-standard labels,PROPOSED_DO_NOT_APPLY
+FR-11,Genomic findings,"Dataset has no genes/sequences; capability is input-dependent, not supported by CSV alone",PROPOSED_DO_NOT_APPLY
+FR-12,Missing evidence,Three types: missing category; missing measurement; missing genotype,PROPOSED_DO_NOT_APPLY
+FR-22,Release context,Unknown May31 year/release and provider version must be surfaced,PROPOSED_DO_NOT_APPLY
+FR-23,Critical metadata,"Source ID collisions, missing accession, status deprecated/plasmid",PROPOSED_DO_NOT_APPLY
+FR-24,Dates,Collection Date vs upload/modified date vs AST event date absent,PROPOSED_DO_NOT_APPLY
+QR-01,Scientific faithfulness,"Multiple AST labels are unresolved observations, not asserted lab errors",PROPOSED_DO_NOT_APPLY
+QR-03,Identity integrity,Collision detection and zero-truncation rejection must be evaluated,PROPOSED_DO_NOT_APPLY
+QR-04,Uncertainty,No forced S/I/R mapping from numeric MIC alone,PROPOSED_DO_NOT_APPLY
+QR-12,Source interoperability,"Safe identifier roundtrip across CSV, Excel and provider API",PROPOSED_DO_NOT_APPLY
+TR-02,Data onboarding,Release manifest + text ID parsing + source rights/clinical-field screening,PROPOSED_DO_NOT_APPLY
+TR-05,Version changes,"Exact provider re-export, lineage diff, and destructive join regression tests",PROPOSED_DO_NOT_APPLY

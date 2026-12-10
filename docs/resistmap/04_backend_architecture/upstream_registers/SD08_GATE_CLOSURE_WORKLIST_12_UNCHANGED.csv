@@ -1,0 +1,13 @@
+﻿Gate_ID,Source_Gate_Status_UNCHANGED,Source_Implementation_Authorization_UNCHANGED,Owner_Candidate_Not_Appointed,Closure_Evidence_Required_Proposed,SD08_Evaluation,SD09_Documentation_Allowed,Implementation_Allowed
+GATE-01,NOT_SIGNED,NO,Product Owner plus microbiology/legal,Approved nonclinical intended-use and communications text,UNRESOLVED_EXTERNAL_AUTHORITY,YES_WITH_EXPLICIT_HOLD,NO
+GATE-02,NOT_CONFIRMED,NO,"Actual rights holder, data steward, legal/institution","Source and purpose-specific processing, hosting, retention and recipient permissions",UNRESOLVED_EXTERNAL_AUTHORITY,YES_WITH_EXPLICIT_HOLD,NO
+GATE-03,NOT_EXECUTED,NO,"AI/Data plus source steward, qualified bioinformatician","Authoritative full-string ID re-export, collision review and verified cohort linkage",UNRESOLVED_EXTERNAL_AUTHORITY,YES_WITH_EXPLICIT_HOLD,NO
+GATE-04,NOT_APPROVED,NO,Qualified microbiologist and original laboratory,Source AST/MIC interpretation/comparability rubric with method and standards,UNRESOLVED_EXTERNAL_AUTHORITY,YES_WITH_EXPLICIT_HOLD,NO
+GATE-05,NOT_CONFIRMED,NO,Institution / qualified scientific supervisor,"Real identity, responsibilities and scientific signoff limits",UNRESOLVED_EXTERNAL_AUTHORITY,YES_WITH_EXPLICIT_HOLD,NO
+GATE-06,NOT_SET,NO,"Product Owner, users, QA, specialist reviewers","Baseline, acceptance thresholds, independent adjudication plan",UNRESOLVED_EXTERNAL_AUTHORITY,YES_WITH_EXPLICIT_HOLD,NO
+GATE-07,NOT_EXECUTED,NO,Research participants and PI/Product research,Observed permitted real research-task walkthroughs,UNRESOLVED_EXTERNAL_AUTHORITY,YES_WITH_EXPLICIT_HOLD,NO
+GATE-08,NOT_EXECUTED,NO,Product Owner with researchers/experts,Matched-case fair O0/I1/M1 option study with costs and non-conclusion,UNRESOLVED_EXTERNAL_AUTHORITY,YES_WITH_EXPLICIT_HOLD,NO
+GATE-09,EXCLUDED_PENDING_APPROVAL,NO,Product Owner plus qualified scientific governance,Documented preservation of M2 block and Track B defer; any scope change formally gated,UNRESOLVED_EXTERNAL_AUTHORITY,YES_WITH_EXPLICIT_HOLD,NO
+GATE-10,NOT_CONFIRMED,NO,Source/institution change owners,"Source revision, correction notification and version responsibilities",UNRESOLVED_EXTERNAL_AUTHORITY,YES_WITH_EXPLICIT_HOLD,NO
+GATE-11,NOT_CONFIRMED,NO,"Product Owner, sponsor, maintainer, operations",Support budget/owner/cost/recovery feasibility for selected option,UNRESOLVED_EXTERNAL_AUTHORITY,YES_WITH_EXPLICIT_HOLD,NO
+GATE-12,PENDING_39_PROPOSALS,NO,"Product Owner, BA, affected specialists",39 change proposals adjudicated and traceability versioned,UNRESOLVED_EXTERNAL_AUTHORITY,YES_WITH_EXPLICIT_HOLD,NO
