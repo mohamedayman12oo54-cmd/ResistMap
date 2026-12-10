@@ -1,0 +1,7 @@
+phase_directory,source_archive,archive_sha256,source_files,verified_manifest_entries,commit_message
+docs/resistmap/01_product_discovery,ResistMap_Product_Discovery_Documentation_v2.0-1.zip,da51bcb48c55c0f242f8ac17e0a3c4f6fb1dd5574f9a94285ec1405537fb6fb0,9,8,docs(discovery): add approved product discovery baseline v2.0
+docs/resistmap/02_business_analysis,ResistMap_Business_Analysis_Documentation_v2.0-1.zip,c6a4e5f2741cd1e0ae8372026106e23fd6faf8ba93e37c18e9369b38e8011014,16,15,docs(analysis): add business analysis baseline v2.0
+docs/resistmap/03_system_design,ResistMap_System_Design_Documentation_v2.0-1.zip,e9626ff6acf95ac1d9d9b189368a2937879ae8c2ca817b910e0840599511b273,13,12,docs(design): add system design baseline v2.0
+docs/resistmap/04_backend_architecture,ResistMap_Backend_Architecture.zip,c33feccb74e7075072c3fbd0977bd50a55b2868e71ba9cc296fd169cd885e441,53,52,docs(architecture): add backend architecture baseline v1.0.0
+docs/resistmap/05_backend_implementation_plan,Backend_Implementation_Plan.zip,cdd7c3bb52a695c030fe58cfa6bea442fed1642cd11f40a02e884860553d4400,63,62,docs(implementation): add backend implementation plan v1.0.0
+docs/resistmap/06_agentic_workflow/historical_v0.1.0,ResistMap_Agentic_Workflow.zip,0515b1f0b7384b809bdb1915c3e2c00d44ae485dff0817696541f8939883248b,8,7,docs(workflow): record approved single-agent workflow and documentation index
