@@ -1,0 +1,33 @@
+{
+  "status": "PROPOSED_NOT_APPLIED",
+  "base": "BE-04_OpenAPI_Candidate.json",
+  "base_version": "0.4.0",
+  "target_version_candidate": "0.5.0",
+  "changes": [
+    {
+      "id": "DELTA-01",
+      "scope": "all operations accepting request bodies; ingress may reject any oversized body",
+      "change": "document HTTP 413 with Error schema and PAYLOAD_TOO_LARGE enum; app-enforced body byte count including chunked requests; upstream may return non-JSON rejection",
+      "reason": "64 KiB transport ceiling"
+    },
+    {
+      "id": "DELTA-02",
+      "scope": "GET /health/ready",
+      "change": "document 503 DEPENDENCY_UNAVAILABLE using existing Error schema, only status/opaque request id in public body, no DB details",
+      "reason": "readiness dependency failure; retain existing error shape"
+    },
+    {
+      "id": "DELTA-03",
+      "scope": "login/logout/me and authenticated writes",
+      "change": "document absolute 8h server expiry, cookie Path=/api/v1, host-only, HttpOnly, SameSite=Lax; Secure except loopback HTTP; exact Origin and session-bound CSRF header; logout clear matching path; 429 Retry-After",
+      "reason": "operational clarification without session schema changes"
+    },
+    {
+      "id": "DELTA-04",
+      "scope": "all responses and browser integration",
+      "change": "document Cache-Control no-store, X-Content-Type-Options nosniff, allowlisted CORS only if required and expose ETag/X-Request-ID/Retry-After; no public docs in remote mode",
+      "reason": "browser boundary hardening"
+    }
+  ],
+  "approval_rule": "Do not silently modify accepted producer contract; apply only after BE-DEC-005 approval and review at BE-06; validate resulting OpenAPI and FE contract; no new operations."
+}
