@@ -2,10 +2,11 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
+from sqlalchemy.exc import DBAPIError, TimeoutError
 from starlette.exceptions import HTTPException
 
 from app.core.config import Settings, load_settings
-from app.core.database import Database
+from app.core.database import Database, DatabaseTargetError, is_dependency_failure
 from app.core.errors import ErrorCode, failure
 from app.core.request_context import RequestBoundary
 from app.modules.operations.router import router
@@ -28,6 +29,17 @@ def create_app(settings: Settings | None = None):
     )
     app.add_middleware(RequestBoundary, settings=settings)
     app.include_router(router, prefix="/api/v1")
+
+    @app.exception_handler(DBAPIError)
+    @app.exception_handler(TimeoutError)
+    @app.exception_handler(DatabaseTargetError)
+    async def database_error(request: Request, error):
+        request_id = request.state.request_id
+        if is_dependency_failure(error):
+            request.state.database_error_code = ErrorCode.DEPENDENCY_UNAVAILABLE
+            return failure(503, ErrorCode.DEPENDENCY_UNAVAILABLE, "Core dependency unavailable", request_id)
+        request.state.database_error_code = ErrorCode.INTERNAL_ERROR
+        return failure(500, ErrorCode.INTERNAL_ERROR, "Unexpected application failure", request_id)
 
     @app.exception_handler(RequestValidationError)
     async def validation_error(request: Request, _error):

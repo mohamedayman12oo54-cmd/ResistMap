@@ -1,5 +1,6 @@
 from contextlib import contextmanager
 import secrets
+from uuid import uuid4
 
 import pytest
 from sqlalchemy.engine import make_url
@@ -38,3 +39,26 @@ def dedicated_test():
             yield connection
 
     return settings, connect
+
+
+@pytest.fixture
+def user_and_session(dedicated_test):
+    _, connect = dedicated_test
+    user, session = uuid4(), uuid4()
+    with connect("migration") as connection:
+        connection.execute(
+            "INSERT INTO public.users (id, username, password_hash, role) VALUES (%s, %s, %s, 'researcher')",
+            (user, f"synthetic-{user.hex}", "synthetic-inactive-login-canary"),
+        )
+        connection.execute(
+            "INSERT INTO public.sessions (id, user_id, token_hash, expires_at) "
+            "VALUES (%s, %s, %s, now() + interval '1 hour')",
+            (session, user, secrets.token_hex(32)),
+        )
+    try:
+        yield user, session
+    finally:
+        with connect("migration") as connection:
+            connection.execute("DELETE FROM public.audit_events WHERE actor_id = %s", (user,))
+            connection.execute("DELETE FROM public.sessions WHERE id = %s", (session,))
+            connection.execute("DELETE FROM public.users WHERE id = %s", (user,))
