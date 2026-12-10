@@ -1,0 +1,8 @@
+﻿Stage,Current_Status,Authority_Source,Scope_Caveat
+Product Discovery PD-01..PD-08,Approved/conditional,Owner-approved documentary baseline RC1,Actual validation/technical/legal approvals remain open
+BA-01,APPROVED,Explicit owner instruction in current conversation,Foundational framing; no empirical user evidence
+BA-02,CONDITIONALLY_APPROVED,Explicit owner instruction starting BA03,"Elicitation desk plan; no interviews, SOP or institution signoff"
+BA-03,READY_FOR_OWNER_REVIEW,This v0.1 BA03 package,Documented provider workflows and hypotheses only
+BA-04,NOT_STARTED,Owner prohibited proceeding until separate approval,Do not begin information/data context
+BA-05..BA-11,NOT_STARTED,Roadmap only,No rules/requirements/handoff approved
+System Design / implementation,NOT_STARTED,No authorization,M1 not build approved; M2/Track B restricted

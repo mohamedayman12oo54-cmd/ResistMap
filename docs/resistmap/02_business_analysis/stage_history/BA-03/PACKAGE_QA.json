@@ -1,0 +1,37 @@
+{
+  "package": "ResistMap BA-03 Current-State & Existing Workflows v0.1",
+  "created_local_date": "2026-11-05",
+  "status": "PENDING_PRODUCT_OWNER_REVIEW",
+  "ba02_status": "CONDITIONALLY_APPROVED_BY_OWNER",
+  "ba04_status": "NOT_STARTED",
+  "desk_sources_external": 17,
+  "documented_provider_steps": 27,
+  "composite_research_steps": 10,
+  "exception_scenarios": 24,
+  "metrics_planned_not_measured": 10,
+  "inherited_issues_unresolved": 20,
+  "new_issue_questions": 12,
+  "site_observations": 0,
+  "actual_interviews": 0,
+  "actual_external_approvals": 0,
+  "external_model_trainings": 0,
+  "validated_product_comparisons": 0,
+  "files_in_sha256_manifest": 19,
+  "known_constraints": [
+    "Research composite is not an observed As-Is",
+    "No clinical use or treatment recommendation",
+    "Rights not cleared",
+    "O0 comparator retained",
+    "M1 provisional",
+    "M2 blocked",
+    "Track B deferred",
+    "No BA04 without separate authorization"
+  ],
+  "manifest_exclusions": [
+    "SHA256_MANIFEST.csv (self-reference)",
+    "PACKAGE_QA.json (generated QA summary)"
+  ],
+  "package_integrity_rechecked": "2026-11-05; archive byte-for-byte equal to each source file after repackaging",
+  "human_readable_arabic_summary": true,
+  "total_package_files": 21
+}
