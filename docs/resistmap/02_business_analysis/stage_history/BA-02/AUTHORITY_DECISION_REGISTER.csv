@@ -1,0 +1,17 @@
+﻿Decision_ID,Question,Possible_Evidence_Source,Actual_Authority_To_Confirm,Current_Status,Evidence_To_Close
+DA-01,Research case eligibility,"Researcher, PI",Actual PI and relevant data steward,OPEN,Verified study policy and case inclusion
+DA-02,Same isolate genome and AST comparability,"Bioinformatician, source lab",AI/Data plus qualified microbiologist,OPEN SCIENCE,"Signed, versioned comparable case rubric"
+DA-03,Change original AST observation,Lab AST scientist,Actual lab SOP and reporting authority,BLOCKED,Site policy + authorized correction audit
+DA-04,AST/MIC method category interpretation,Source lab/methods,Qualified microbiologist + AI/Data,BLOCKED,Versioned site/standard-scoped semantics
+DA-05,Research discordance and unresolved outcome,Researcher,Qualified AMR reviewer on applicable scope,BLOCKED,Reviewed case dispositions and limits
+DA-06,Genomic feature and QC eligibility,AI/Data analyst,Qualified genomics/science reviewer,OPEN,Approved quality/audit protocol
+DA-07,View/export/share source records,Data steward,Rights holder; institution controller; legal where needed,BLOCKED,Exact file/uses permission
+DA-08,"Contact, interview or record participants",Product researcher,"Product Owner, participant, applicable institution/ethics",NOT AUTHORIZED,Separate permission + valid consent
+DA-09,Issue clinical reporting/treatment advice,N/A,Clinical/reporting authority via separate program,OUT-OF-SCOPE,"Would require owner change, domain/legal clearance"
+DA-10,Approve research endpoint/rubric,Researcher + review team,Authorized lead + domain/method reviewer + owner,OPEN,Prespecified and reviewed study protocol
+DA-11,Prioritize O0 vs M1 vs M2 product direction,BA/product research,Product Owner; science/rights for dependencies,M1 PROVISIONAL; M2 BLOCKED,Direct comparative and scientific/rights evidence
+DA-12,Pay for / institutionally adopt,PI/sponsor,Actual budget/procurement + institutional owners,UNKNOWN,Authorized purchasing and budget evidence
+DA-13,Public-health early warning/escalation,Surveillance analyst,Named authorized public-health organization,DEFERRED,Population/signal validation plus local mandate
+DA-14,M2 organism/drug/labels/model,AI/Data engineers,AI/Data specialists + qualified biology + owner scope,BLOCKED,Independent technical/domain validation
+DA-15,Begin BA-03 or next phase,Product Owner,Product Owner instruction only,BA-03 NOT STARTED,Future explicit owner approval
+DA-16,Sign or release an institution report,Reporting scientist,Designated lab/institution signatory,UNKNOWN,Signed SOP and real mandate

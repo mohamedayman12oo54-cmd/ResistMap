@@ -1,0 +1,26 @@
+﻿Role_ID,Role_Name,Boundary,Potential_Contribution,Evidence_Status,Must_Not_Infer,Source,Evidence_to_Validate,Future_Authority_Type
+T-01,Mohamed Aymen,Internal / proposal team,Software Engineer: dashboard/UX,TEAM-DOC,No technical/clinical authority inferred,"Proposal pp1,6",Actual remit/signoff,Product Owner / contributor
+T-02,Mostafa Mohamed Attia,Internal / proposal team,Software Engineer: pipeline/backend,TEAM-DOC,No data licensing/AST authority inferred,"Proposal pp1,6",Actual remit/signoff,Product Owner / contributor
+T-03,Mohamed Ragab Sayed,Internal / proposal team,AI Engineer: prediction/evaluation,TEAM-DOC,Scientific interpretation signoff not presumed,"Proposal pp1,6",AI/Data review remit,Product Owner / qualified reviewer
+T-04,Mohamed Elmetwally,Internal / proposal team,AI Engineer: surveillance/explainability,TEAM-DOC,No public-health action authority,"Proposal pp1,6",Technical remit/claims,Product Owner / qualified reviewer
+T-05,Product Owner (identity unspecified),Internal / product governance,Product scope & stage decisions,DECISION-ROLE,Cannot grant rights/scientific/clinical approvals,BA-01 / user approval,Specific contact/approval logistics,Product Owner
+S-01,AMR genomic researcher,First-slice operator,Recent paired genome–AST case; O0 tools,ROLE-HYP,Cannot infer lab report correction/clinical signoff,PD-03 U01,Actual user and workflow,Authorized participant
+S-02,Bioinformatics analyst,First-slice operator / technical evidence,Accession QC; source/genome/AST linkage,ROLE-HYP,Pipeline evidence != biomedical rule authority,PD-03 U02,Task ownership and review,Authorized participant
+S-03,Qualified microbiologist / AMR reviewer,Essential domain adjudicator,Science interpretation and indeterminate case review,ROLE-HYP; SIGNOFF BLOCKED,Cannot infer appointed expert / lab signatory,PD-03 U03 / WHO NRL guidance,"Credentials, scope, signoff",Qualified reviewer
+S-04,AST laboratory scientist,Source evidence provider,Measurement source/AST method/context,ROLE-HYP,May not change official lab results without SOP,PD-03 U04 / NCBI AST docs,Real lab method/corrections,Lab SOP owner
+S-05,Sequencing/reference laboratory expert,Technical/quality source,Genome quality/ref checks,ROLE-HYP; EXT-REF,No local mandate from WHO generic role,PD-03 U05 / WHO GLASS,Institution mandate,Lab quality owner
+S-06,PI / research lead,Potential study policy / sponsor,"Research question, SOP, case eligibility",ROLE-HYP,Not verified buyer or purchasing authority,PD-03 U09,Actual study authority,Institution PI/lead
+S-07,Dataset rights holder,Data permission authority,File-level use and redistribution rights,ROLE-HYP,Publicly available != licensed for hosted use,PD-07 / BA01-I05,Source rights and grants,Rights holder
+S-08,Institutional steward / controller,Institutional data control,"Access, sharing, data stewardship",ROLE-HYP,Needs named institution and mandate,PD-07 / BA01-I07,Actual legal entity / policies,Data steward/controller
+S-09,Ethics / IRB research governance,Ethics approval perspective,Participant research clearance if applicable,ROLE-HYP,No ethics clearance issued,BA-01 Charter,Applicability and approval,Ethics/institution
+S-10,Privacy / legal adviser,"Rights, privacy & intended-use review",Actual jurisdiction/use assessment,ROLE-HYP,BA is not a legal decision-maker,PD-07,Written legal opinion when needed,Legal counsel
+S-11,Lab quality / SOP owner,Formal policy authority,Who reports/changes AST,ROLE-HYP,No local SOP reviewed,PD-03 U10,Current signed SOP,Institution policy owner
+S-12,IT / LIMS / security owner,Conditional adoption control,Data flow and integration permission,ROLE-HYP,No deployment approval,PD-03 U10,Real-site IT approval,Institution IT
+S-13,Finance / procurement / budget owner,Economic authority,"Cost, purchasing mandate",ROLE-HYP,PI or user != actual buyer,PD-07,Proven purchasing procedure,Budget owner
+S-14,Independent methods reviewer,Scientific measurement / study rubric,Scientific evaluation and adjudication,ROLE-HYP,No prespecified metric signed,PD-08,Qualified independent rubric approval,Research lead
+S-15,Surveillance analyst,Track B only,Trend/denominator/case-mix review,ROLE-HYP; DEFERRED,Cannot inherit Track A rules,PD-03 U06,Real site and surveillance purpose,Future Track B owner
+S-16,National Reference Laboratory personnel,Track B generic external,"QA, lab support, confirmation",EXT-REF; DEFERRED,WHO generic functions != ResistMap partner,WHO NRL guidance,Country/site mandate,Authorized NRL
+S-17,National Coordinating Centre focal point,Track B generic external,National AMR reporting coordination,EXT-REF; DEFERRED,No ResistMap/host participation inferred,WHO GLASS,Actual site/national authorization,Authorized NCC
+S-18,IPC / public-health response staff,Outside initial slice,Authorized downstream action,ROLE-HYP; OUT-OF-SCOPE,No AI outbreak action,PD-03 U08,Local policy if ever relevant,Institution authority
+S-19,Treating clinician,Explicit clinical exclusion,Patient care,ROLE-HYP; OUT-OF-SCOPE,No treatment advice by ResistMap,"Proposal pp1,3",Separate regulated clinical program,Clinical authority
+S-20,Student / academic trainee,Secondary candidate,Education/learning task,ROLE-HYP,Teaching task != product demand,PD-03 A3,Separate user research if justified,Product Owner
