@@ -1,0 +1,173 @@
+[
+  {
+    "task_id": "T-02.02",
+    "before": {
+      "subtasks": [
+        "Implement exact Origin on writes incl login; session-bound HMAC CSRF on authenticated writes; strict validation and no-store/nosniff",
+        "Enforce body 64KiB including streamed/chunked, query 4KiB, host checks, exact optional CORS, single worker and bounded rate limiter",
+        "Set Retry-After, generic sanitized error contract; document query-overlimit status for consumer review (400 recommended, not silent contract change)"
+      ],
+      "acceptance": [
+        "403 on rejected origin/CSRF; oversized body 413, strict invalid DTO 422; no mutation",
+        "Rate cap gives 429 Retry-After, memory bounded; do not trust unapproved proxy headers"
+      ]
+    },
+    "after": {
+      "subtasks": [
+        "Implement exact Origin on writes incl login; session-bound HMAC CSRF on authenticated writes; strict validation and no-store/nosniff",
+        "Enforce body 64KiB including streamed/chunked, query 4KiB, host checks, exact optional CORS, single worker and bounded rate limiter",
+        "Set Retry-After, generic sanitized error contract; enforce raw query >4096 bytes → sanitized 400 before parsing, body >65536 bytes → 413, invalid DTO → 422; record actual ingress behavior and consumer review, no silent contract change"
+      ],
+      "acceptance": [
+        "403 on rejected origin/CSRF; oversized query 400 before parsing, oversized body 413, strict invalid DTO 422; no mutation or raw data leakage",
+        "Rate cap gives 429 Retry-After, memory bounded; do not trust unapproved proxy headers"
+      ]
+    }
+  },
+  {
+    "task_id": "T-14.02",
+    "before": {
+      "subtasks": [
+        "Run audit access, canary secret and failed audit write tests",
+        "Reconcile 39 P0 operations against implemented routes, 24 core tables against migration chain; no P1 completion claim",
+        "Confirm WP12/WP13/WP14 accepted before G1"
+      ]
+    },
+    "after": {
+      "subtasks": [
+        "Run audit access, canary secret and failed audit write tests",
+        "Reconcile 39 P0 operations against implemented routes, 24 core tables against migration chain; no P1 completion claim",
+        "Verify local WP14 exit evidence; RG-04/G1 join requires WP12/WP13/WP14 all accepted before WP15, enforced by T-15.01 predecessors (not an extra predecessor of WP14)"
+      ]
+    }
+  },
+  {
+    "task_id": "T-15.01",
+    "before": {
+      "subtasks": [
+        "Use approved semantic OpenAPI 3.1 validator, compare producer-generated contract including methods/DTOs/security/error behavior; record discrepancies",
+        "Run real PostgreSQL migrations, constraints, grants, full unit/integration/contract/E2E and concurrency revocation tests",
+        "Validate 42-operation mapping including guarded P1 vs implemented P0; no fabricated 200"
+      ]
+    },
+    "after": {
+      "subtasks": [
+        "Use approved semantic OpenAPI 3.1 validator, compare producer-generated contract including methods/DTOs/security/error behavior; record discrepancies; verify 400 query >4096 bytes, 413 body >65536 bytes, 422 invalid DTO and no side effects; record ingress 413 may lack JSON; consumer mismatch blocks integrated label",
+        "Run real PostgreSQL migrations, constraints, grants, full unit/integration/contract/E2E and concurrency revocation tests",
+        "Validate 42-operation mapping including guarded P1 vs implemented P0; no fabricated 200"
+      ]
+    }
+  },
+  {
+    "task_id": "T-15.02",
+    "before": {
+      "files": [
+        "tests/integration/test_failure_modes.py",
+        "tests/support/fake_runner.py",
+        "tests/integration/test_http_guards.py",
+        "docs/evidence/security_results.md"
+      ],
+      "subtasks": [
+        "Inject DB outage, pool/lock timeout, audit failure, denied source and oversized/chunked body; verify sanitize/rollback",
+        "Core disabled behavior tested without optional tables; exercise test-only fake runner hang/crash/output-cap and post-run revalidation if candidate seam exists",
+        "If no real production runner seam, record OPS-19/20 and API-17/18 not demonstrated; do not claim pass from dummy-only harness; escalate gate disposition without weakening approved release criteria"
+      ],
+      "acceptance": [
+        "Core isolation and denial evidence recorded; applicable failure scenarios actually run",
+        "No real joblib, fake predictions or optional tables in core; unresolved required gate prevents full release"
+      ]
+    },
+    "after": {
+      "files": [
+        "tests/integration/test_failure_modes.py",
+        "tests/support/fake_runner.py",
+        "tests/integration/test_http_guards.py",
+        "docs/evidence/security_results.md",
+        "app/modules/ml/adapter.py",
+        "app/modules/ml/service.py",
+        "app/modules/ml/schemas.py (if necessary)",
+        "tests/support/ (isolated synthetic optional-schema fixture or test-only revision)",
+        "docs/evidence/ml_boundary_results.md"
+      ],
+      "subtasks": [
+        "Inject DB outage, pool/lock timeout, audit failure, denied source and oversized/chunked body; verify sanitize/rollback",
+        "Implement reusable actual application orchestration and process adapter: strict ordered feature validation, fixed executable/argv without shell or DB credentials, bounded JSON, 15s deadline, 32KiB output, max one invocation, process-tree cleanup, capacity recovery, error mapping, no fallback. Test released disabled profile without optional tables; exercise actual shared path with trusted synthetic executable via test-only injection.",
+        "In a separately authorized isolated synthetic test DB, provision only the two optional schema specifications via test-only fixture/revision matching dictionary for persistence oracle. Revalidate session/membership/rights/case version/model under release→case→child lock order after runner returns; no DB transaction during wait. Test hang/crash/oversize/malformed output, invalid/target/all-missing inputs and revocation/version changes. Assert no returned/persisted prediction or success audit on failure; repeat affected contract/regression after code change; no released test bypass."
+      ],
+      "acceptance": [
+        "All applicable original security and failure checks plus DB-16, API-16/17/18 and OPS-19/20 pass on actual shared orchestration with separate disabled-profile evidence, real process cleanup/capacity recovery and SQL persistence oracle; absent seam/schema/evidence is BLOCKED, not PASS.",
+        "No real Joblib, fake prediction path, optional migrations or optional tables in delivered core; test injection unreachable in released app. Unresolved required scenario prevents RG-05; rerun affected tests on final commit."
+      ]
+    }
+  },
+  {
+    "task_id": "T-15.04",
+    "before": {
+      "subtasks": [
+        "Consolidate all 73 DB/API/OPS scenarios with actual pass/fail/not_run/blocked and artifact references; no automatic pass",
+        "If FE supplied, validate actual consumer cookie/origin/CSRF/ETag/errors; else producer-only label",
+        "Record original authority gates unresolved, governance studies not executed; partial delivery only with explicit owner approval and applicable tests",
+        "Declare GO/NO-GO with exact commit, setup and known gaps; freeze new features before protected window"
+      ]
+    },
+    "after": {
+      "subtasks": [
+        "Consolidate all 73 DB/API/OPS scenarios with actual pass/fail/not_run/blocked and artifact references; no automatic pass",
+        "If FE supplied, validate actual consumer cookie/origin/CSRF/ETag/errors; else producer-only label; reconcile oversized-query 400 and potentially non-JSON ingress 413 with actual consumer",
+        "Record original authority gates unresolved, governance studies not executed; partial delivery only with explicit owner approval and applicable tests",
+        "Declare GO/NO-GO with exact commit, setup and known gaps; freeze new features before protected window; ensure all required evidence, including contract diff and regression after T-15.02, matches final candidate commit; rerun affected suites before acceptance"
+      ]
+    }
+  },
+  {
+    "task_id": "T-16.02",
+    "before": {
+      "subtasks": [
+        "Create model_versions then predictions optional migration only after clearance",
+        "Model metadata permitted; strict ordered 31-feature contract, S/I/R/null, user_asserted only, no target leakage; do not invent missing coverage thresholds",
+        "Implement models and predictions reads; no prediction when unavailable or unapproved"
+      ]
+    },
+    "after": {
+      "subtasks": [
+        "Create model_versions then predictions optional migration only after clearance; test-only optional schema in WP15 is not a production migration; verify actual migration independently",
+        "Model metadata permitted; strict ordered 31-feature contract, S/I/R/null, user_asserted only, no target leakage; do not invent missing coverage thresholds; reuse shared validation from T-15.02, reconcile verified artifact metadata without weakening gates",
+        "Implement models and predictions reads; no prediction when unavailable or unapproved"
+      ]
+    }
+  },
+  {
+    "task_id": "T-16.03",
+    "before": {
+      "subtasks": [
+        "Fixed approved executable and read-only verified artifact, no shell/user paths/DB creds; OS isolation verified",
+        "Bound timeout 15s, output 32KiB, one concurrent run; terminate process tree, validate JSON/class/scores; no fallback",
+        "Verify authorization/eligibility/If-Match before runner, no DB transaction held, recheck membership/rights/version/model/session under locks after; only successful prediction + audit, no case version increment"
+      ]
+    },
+    "after": {
+      "subtasks": [
+        "Reuse verified shared application orchestration and bounded adapter from T-15.02; integrate approved fixed executable and read-only verified artifact, no shell/user paths/DB creds; independently verify OS isolation.",
+        "Bound timeout 15s, output 32KiB, one concurrent run; terminate process tree, validate JSON/class/scores; no fallback; rerun actual runner limits/cleanup in gated environment",
+        "Verify authorization/eligibility/If-Match before runner, no DB transaction held, recheck membership/rights/version/model/session under locks after; only successful prediction + audit, no case version increment; repeat shared boundary assertions against production migration and actual approved runtime"
+      ]
+    }
+  },
+  {
+    "task_id": "T-16.04",
+    "before": {
+      "subtasks": [
+        "After trust gates verify artifact feature columns/classes and golden outputs under approved locked environment",
+        "Execute failure tests and real approved inference; compare known outputs, preserve scientific limitations/low I recall and no clinical claim",
+        "Re-run core regression, issue separate extension readiness decision; no predictions in baseline report"
+      ]
+    },
+    "after": {
+      "subtasks": [
+        "After trust gates verify artifact feature columns/classes and golden outputs under approved locked environment",
+        "Execute failure tests and real approved inference; compare known outputs, preserve scientific limitations/low I recall and no clinical claim; explicitly repeat all six shared-boundary scenarios DB-16, API-16/17/18 and OPS-19/20 against gated runtime and actual optional migration; test-only failures do not establish genuine inference",
+        "Re-run core regression, issue separate extension readiness decision; no predictions in baseline report"
+      ]
+    }
+  }
+]
