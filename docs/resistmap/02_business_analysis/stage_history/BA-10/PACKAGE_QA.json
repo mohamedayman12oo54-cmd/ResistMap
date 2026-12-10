@@ -1,0 +1,24 @@
+{
+  "package_name": "ResistMap_BA10_Prioritization_Traceability_Governance_v0.1",
+  "date": "2026-11-05",
+  "stage": "BA-10",
+  "status": "DRAFT_AWAITING_OWNER_APPROVAL",
+  "ba11_started": false,
+  "implementation_authorization": false,
+  "original_requirements": 66,
+  "inherited_issues_preserved": 139,
+  "new_issues": 12,
+  "combined_issues": 151,
+  "change_proposals_unapplied": 39,
+  "traceability_edge_count": 1560,
+  "traceability_reference_anomalies": 0,
+  "need_reverse_coverage": 20,
+  "excluded_by_scope": [
+    "NEED-19/M2",
+    "NEED-20/Track B"
+  ],
+  "original_snapshots": 18,
+  "manifest_hashed_files": 46,
+  "verification": "PASS - verified 46 hashed source/files; checked canonical registers and stage gates",
+  "source_status": "Exact source input registries from BA05-BA09; external IIBA methods only, no actual stakeholder approval or real-world validation"
+}

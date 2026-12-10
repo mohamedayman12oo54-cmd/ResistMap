@@ -1,0 +1,7 @@
+Computed_Indicator,Value,Prior_Notebook_Record,Interpretation
+cohort.crosswalk_names,6983,6983,"Exact 6983 crosswalk names, not physical isolates"
+cohort.amr_distinct_name_id_pairs_before_exclusion,6986,6986,Extra 3 name-ID relationships from 3 ambiguous names
+cohort.retained_unique_names,6980,6980,Excluded 3 names with 2 AMR IDs each (6 ID-name entries)
+cohort.retained_amr_rows,74356,74356,Exactly reconstructed number of matched AMR source rows
+cohort.retained_ast_blank_testing_standard,33035,33035,Exactly reconstructed missing Testing Standard source rows
+cohort.collection_year_nonempty_in_matched_meta,4987,4987,Exact name+SRA matched metadata year count

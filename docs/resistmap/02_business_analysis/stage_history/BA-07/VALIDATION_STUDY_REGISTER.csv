@@ -1,0 +1,9 @@
+Protocol_ID,Title,Applicable_Options,Evidence_Required,Review_Authority,Status,BA07_Issues
+VAL-BA07-01,Recent case user walkthrough,O0,"Actual user task and workflow, no leading feature claims",Research participant + PO,UNEXECUTED,BA07-I01
+VAL-BA07-02,Competent O0 SOP baseline,O0,Reproducible current-tools workflow on permissioned case,Researcher + qualified expert,UNEXECUTED,BA07-I02;BA07-I04
+VAL-BA07-03,Data and rights eligibility audit,ALL,"Authorizations, identity, source labels, case inclusion/exclusion",Rights holder + AI/Data + domain,BLOCKED_ON_PERMISSIONS,BA07-I05;BA07-I08
+VAL-BA07-04,Expert adjudication rubric,ALL,"Scientific reference outcomes, uncertainty and harm cases",Qualified microbiologist + PI,BLOCKED_ON_DOMAIN_REVIEW,BA07-I06;BA07-I07
+VAL-BA07-05,Matched case option comparison,O0;I1;M1,"Scientific accuracy, source reconstruction, cases excluded and error modes",Study lead + independent reviewers,NOT_RUN,BA07-I09;BA07-I11
+VAL-BA07-06,Independent reconstruction,O0;I1;M1,Second reviewer reconstructs sources and bounded conclusion,Independent qualified reviewer,NOT_RUN,BA07-I06
+VAL-BA07-07,Operating cost and adoption,O0;I1;M1,"Measured total time, review burden and costs per eligible case",Sponsor + operations + PO,NOT_MEASURED,BA07-I10;BA07-I15
+VAL-BA07-08,Misuse and report comprehension,O0;I1;M1,Qualified users do not confuse research output with patient guidance,Domain + rights/legal + reader,NOT_RUN,BA07-I12

@@ -1,0 +1,12 @@
+﻿Authority_ID,Information_Domain,Candidate_Source_Of_Truth,Change_or_Approval_Authority_To_Verify,Boundary,Evidence,Status
+A01,Source AST measured values,Original submitting laboratory or source curator,Only submitter/source authority can authoritatively correct its own report,"Researcher may annotate a difference, not edit source",W01;BA02,NOT CONFIRMED IN ANY INSTITUTION
+A02,Original specimen/collection metadata,Source lab / Biosample submitter / data steward,Versioned corrections according to source policy,Project cannot reidentify personal/sensitive records,W03;BA02,OPEN
+A03,Genome/sequence accession and provenance,"Sequence repository/submitter, technical curator",Corrections subject to source accession/history,Run cannot be assumed to equal isolate,W03;W15,OPEN
+A04,Gene/variant annotation,Tool/database publisher + assigned bioinformatician,Re-run/reinterpret only with methods review,Gene finding != measured phenotype,W09;W10,OPEN
+A05,AST category meaning,Original laboratory standard/version + microbiologist,Clinical interpretation scientific authority required,Do not remap historic EUCAST/CLSI silently,W05;W06;W07,BLOCKED
+A06,Identifier linkage and de-duplication,AI/Data engineer + source data steward + reviewer,Cannot accept many-to-many as one-to-one without evidence,Existing notebook not rerun,D05,BLOCKED FOR CLAIMS
+A07,Data access and upload/redistribution,Rights holder + actual institution controller + legal/privacy,Permission purpose-specific and may restrict reports,Public download is not transferable grant,BA02;D05,BLOCKED
+A08,Research case interpretation/signature,Qualified scientist + actual PI/research SOP owner,No declared signatory or scope yet,Review opinion != lab signoff,BA02,OPEN
+A09,Model target/ground truth label,AI/Data + microbiologist + owner for product scope,"No organism, drug, mapping, split selected",M2 remains blocked,D05,BLOCKED
+A10,Surveillance series/denominator,Epidemiology steward / surveillance authority,"Period, cohort case mix and repeat policy need signoff",Country counts cannot support site alert,W12,DEFERRED
+A11,Product scope and phase gate,Product Owner,"M1 direction provisional, decisions authorized per step",Cannot override lab/data/legal authority,D00;BA01,CURRENT APPROVED DIRECTION

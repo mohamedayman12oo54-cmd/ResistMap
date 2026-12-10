@@ -1,0 +1,10 @@
+﻿Gate,State,Evidence,Restriction
+BA01-11 historical,CONDITIONALLY_OWNER_APPROVED_AS_DOCUMENTARY,Product Owner approvals explicitly given over BA stages,No specialist or implementation signoff
+BA Final documentary compilation,PREPARED_AT_OWNER_REQUEST,2026-11-09 request for final docs,No automatic selection of M1 or implementation authorization
+Formal Final BA Cross-Stage Audit,NOT_EXECUTED,Previous express stage restriction; this release only document QA,Separate instruction
+Original 66 Requirements,DRAFT_NOT_IMPLEMENTATION_AUTHORIZED,BA11 canonical requirement register,Unvalidated with real stakeholders
+Original 151 issues,INHERITED_UNCHANGED,BA11 canonical issue register,Status and count not silently changed
+39 BA09 changes,PROPOSED_UNAPPLIED,BA11 canonical proposal register,No requirement text overwritten
+22 Data Issues,SEPARATE_CANDIDATE_DELTA,New data audit correction pack,Not deduplicated/merged into canonical 151
+21 Data-driven requirement deltas,SEPARATE_CANDIDATE_DELTA,New data audit correction pack,Not applied or merged with original 39
+System Design,NOT_AUTHORIZED_BY_THIS_PACKAGE,Owner request for future transition only,Separate express authorization

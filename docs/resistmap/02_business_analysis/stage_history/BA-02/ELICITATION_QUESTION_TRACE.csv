@@ -1,0 +1,13 @@
+﻿Question_ID,Question_Category,Candidate_Perspectives,Required_Real_Evidence,Falsifier_or_Countercase,Upstream_Trace
+EQ-01,Last actual paired research task exists and matters,S-01;S-02;S-06,Permitted recent case and task impact,Rare/irrelevant task,PD-03 JTBD-A1; PD08 H01
+EQ-02,O0 limitations and strengths,S-01;S-02,"Tool sequence, completed O0 case",O0 entirely sufficient,PD-04 O0; PD08 H06
+EQ-03,Isolate source links and metadata,S-02;S-04;S-08,Accessible source chain and missingness,No same-isolate evidence,PD-05 H04
+EQ-04,Scientific meaning and unresolved path,S-03;S-14,Domain-reviewed case/rubric,Scientifically invalid comparisons,PD-08 H05
+EQ-05,Authority over original AST correction,S-04;S-11,Actual SOP/report audit,Researcher has no correction rights,BA01-I12
+EQ-06,Actual use and disclosure permission,S-07;S-08;S-10,File-level and institutional decision,Restrictions prevent intended use,PD-07 H09
+EQ-07,Who owns report/scientific study outcome,S-01;S-03;S-06,Review signature and study SOP,Owner disputed/none,BA-03 dependent
+EQ-08,Financial/staff adoption decision,S-06;S-13,Real budget/procurement and time/cost,No feasible institutional pathway,PD-07 H07/H08
+EQ-09,Misuse harms and overconfidence,S-03;S-14,Qualified negative case review,M1 promotes unsafe assertions,PD-08 H10
+EQ-10,Institution role variability,S-06;S-09;S-11,Different policy contexts,No universal RACI,BA01-I12
+EQ-11,Whether smaller change/no-build preferable,S-01;S-02;S-06,O0 plus checklist alternative,No M1 advantage,PD-06 O0; H06
+EQ-12,Surveillance separate decision pathway,S-15;S-16;S-17,Future actual reporting/signal criteria,Track B data/mandate unavailable,PD08 H12 DEFERRED

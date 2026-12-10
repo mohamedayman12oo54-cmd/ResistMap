@@ -1,0 +1,34 @@
+{
+  "release": "BA06-v0.1",
+  "date": "2026-11-05",
+  "status": "draft_pending_owner_approval",
+  "counts": {
+    "needs": 20,
+    "gaps": 20,
+    "outcomes": 14,
+    "metrics": 15,
+    "hypotheses": 10,
+    "chains": 12,
+    "inherited_issues_unmodified": 67,
+    "new_issues": 18,
+    "total_issues": 85
+  },
+  "checks": {
+    "inherited_issues_fieldwise_identical": true,
+    "all_ids_unique": true,
+    "all_linked_refs_resolve": true,
+    "no_observed_baselines_claimed": true,
+    "BA07_not_started": true,
+    "scientific_approvals_not_claimed": true,
+    "rights_not_claimed": true
+  },
+  "trace_note": "20/20 needs explicitly represented in 12 core narrative chains; all 20 have source/gap/outcome links in canonical need register",
+  "limitations": [
+    "Validation not performed",
+    "No measured economic impact",
+    "No institutional review signatures",
+    "No independent notebook rerun",
+    "Metric study design and thresholds TBD",
+    "Source URLs may change; verified 2026-11-05"
+  ]
+}

@@ -1,0 +1,6 @@
+﻿Gate,Current_Decision,Approval_Basis,Carry_Forward_Conditions,Next_Gate_Status
+Product Discovery,Documentary baseline approved,Explicit Product Owner approval after RC1 issued,"All unresolved science, user, rights, cost and legal evidence remains open",Completed documentary stage
+BA-01,APPROVED,Explicit Product Owner instruction immediately preceding BA-02,BA01-I01..I12 carried forward; no implied outreach,BA-02 active
+BA-02,DRAFT_FOR_OWNER_REVIEW,This package v0.1; no owner signoff yet,"No interviews, approvals or institutional mandates established",BA-03 NOT STARTED
+BA-03,NOT_STARTED,Owner instruction expressly forbids automatic transition,Requires separate explicit authorization,LOCKED
+System Design,NOT_STARTED,No BA baseline/handoff approved,No technical design authorized,LOCKED

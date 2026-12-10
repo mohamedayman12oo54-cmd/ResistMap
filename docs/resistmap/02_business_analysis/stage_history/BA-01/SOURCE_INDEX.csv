@@ -1,0 +1,19 @@
+﻿Source_ID,Exact_Location_or_Event,Use_In_BA01,Limit
+SRC-00,Business-Analysis-Skill.md (uploaded version 1.0.0),Adaptive BA approach and quality/readiness gates,"A method, not a source of ResistMap institution-specific policy"
+SRC-01,ResistMap_Final_Product_Discovery_Documentation_v1.0_RC1/README.md,Historical RC1 snapshot and source hierarchy,Frozen README predates owner final approval and BA authorization
+SRC-02,ResistMap_Final_Product_Discovery_Documentation_v1.0_RC1/documents/01_MASTER_DISCOVERY_BASELINE.md,"Core research boundaries, options, findings and unresolved work","Synthesis of prior research, not independent re-validation"
+SRC-03,ResistMap_Final_Product_Discovery_Documentation_v1.0_RC1/documents/03_USERS_WORKFLOWS_AND_JTBD.md,Candidate user/task and desk-derived workflow,No fieldwork or institutional SOP
+SRC-04,ResistMap_Final_Product_Discovery_Documentation_v1.0_RC1/documents/04_COMPETITIVE_ALTERNATIVES.md,Existing alternatives and no-build O0 rationale,No current task-level head-to-head experiment
+SRC-05,ResistMap_Final_Product_Discovery_Documentation_v1.0_RC1/documents/05_DATA_AND_SCIENTIFIC_FEASIBILITY.md,Notebook reported counts and AI/data blockers,No raw-data replication or expert technical signoff
+SRC-06,ResistMap_Final_Product_Discovery_Documentation_v1.0_RC1/documents/06_PRODUCT_VISION_AND_MVP_OPTIONS.md,M1/M2/O0/Track B statuses,No committed implementation feature set
+SRC-07,ResistMap_Final_Product_Discovery_Documentation_v1.0_RC1/documents/07_ADOPTION_RIGHTS_AND_RESPONSIBLE_USE.md,Market/rights and restricted-use boundaries,"No buyer, financial validation or legal clearance"
+SRC-08,ResistMap_Final_Product_Discovery_Documentation_v1.0_RC1/documents/08_VALIDATION_AND_DECISION_PLAN.md,Conditional-go validation protocols,Planned tests were not executed
+SRC-09,ResistMap_Final_Product_Discovery_Documentation_v1.0_RC1/documents/09_DECISIONS_APPROVALS_AND_AUTHORITY.md,Recorded proposal scope departure and authority separation,Historical approval status frozen before later messages
+SRC-10,ResistMap_Final_Product_Discovery_Documentation_v1.0_RC1/documents/10_RISKS_AND_OPEN_DECISIONS.md,"Explicit scientific, data, user, rights and regulatory open issues",Open issues not upgraded to approved requirements
+SRC-11,ResistMap_Final_Product_Discovery_Documentation_v1.0_RC1/documents/11_HANDOFF_READINESS_NO_BA_STARTED.md,BA facing preauthorization restrictions,Document states BA not started: historical at archive creation
+SRC-12,ResistMap_Final_Product_Discovery_Documentation_v1.0_RC1/documents/13_SOURCE_PROVENANCE_AND_GLOSSARY.md,"Terminology, evidence vocabulary and source caution",Definitions not automatically sufficient for exact AST label rules
+SRC-13,ResistMap_Final_Product_Discovery_Documentation_v1.0_RC1/registers/APPROVALS.csv,Frozen per-step approval snapshot,Current status superseded by post-archive owner messages
+SRC-14,ResistMap_Final_Product_Discovery_Documentation_v1.0_RC1/registers/DECISIONS.csv,O0/M1/M2/status control and recorded decisions,Authorizations for implementing options still absent
+SRC-15,ResistMap_Final_Product_Discovery_Documentation_v1.0_RC1/registers/ASSUMPTIONS_RISKS.csv,"Source IDs, open blockers and responsible authorities","Snapshot of unresolved matters, not fresh issue closure"
+SRC-16,Owner instruction: final RC1 documentary baseline approval (this conversation),Post-archive final Discovery documentary approval,"Not validation, not implementation"
+SRC-17,Owner instruction: start Business Analysis (2026-11-05),"BA authorized to begin, same gate discipline","No specific outreach, science policy or System Design authorization"

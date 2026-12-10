@@ -1,0 +1,9 @@
+﻿task_id,changed_fields,reason,status
+T-02.02,subtasks; acceptance,IP-DEC-004 query-size treatment and final-commit evidence,APPLIED_TO_PLAN_ONLY
+T-14.02,subtasks,Clarify RG-04/G1 join; no additional edge,APPLIED_TO_PLAN_ONLY
+T-15.01,subtasks,IP-DEC-004 query-size treatment and final-commit evidence,APPLIED_TO_PLAN_ONLY
+T-15.02,files; subtasks; acceptance,IP-DEC-004 approved shared ML boundary,APPLIED_TO_PLAN_ONLY
+T-15.04,subtasks,IP-DEC-004 query-size treatment and final-commit evidence,APPLIED_TO_PLAN_ONLY
+T-16.02,subtasks,IP-DEC-004 approved shared ML boundary,APPLIED_TO_PLAN_ONLY
+T-16.03,subtasks,IP-DEC-004 approved shared ML boundary,APPLIED_TO_PLAN_ONLY
+T-16.04,subtasks,IP-DEC-004 approved shared ML boundary,APPLIED_TO_PLAN_ONLY

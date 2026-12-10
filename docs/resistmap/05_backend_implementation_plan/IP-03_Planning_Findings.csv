@@ -1,0 +1,7 @@
+﻿id,finding,treatment,status
+IP03-R01,Original cutoff 2026-12-07 elapsed; PF-14 and IP-02 time example are historical.,"WP00 records revised exact cutoff/capacity, keep protected final verification budget; no guaranteed fit.",OPEN_OWNER_INPUT
+IP03-R02,IP-02 prose displayed conflicting milestone numbering (M1/M2 vs formal M0-M5).,"Use formal M0 preflight, M1 foundation, M2 S1, M3 S2, M4 S3, M5 verified release; no dependency change.",CLARIFICATION
+IP03-R03,OPS-19/20 classified P0 while genuine runner WP16 follows core release.,Approved delta applied to T-15.02 and T-16.02–04; actual six boundary tests mandatory RG-05; no genuine model or optional core tables.,PLANNING_RESOLVED_RUNTIME_PENDING
+IP03-R04,WP11 S2 exit needs WP10 although WP11 may implement earlier.,Task-level join on last WP11 verification task and WP10 terminal task; package graph unchanged.,CLARIFICATION
+IP03-R05,"Actual repository, host, consumer and exact dependency versions unverified.","File targets proposed; WP00 maps existing code before writes, no new external versions or install.",BLOCKED_PREFLIGHT
+IP03-R06,BE06 recommends HTTP 400 for oversized query but consumer agreement pending.,"Approved producer query-size 400, body 413, DTO 422 in T-02.02/T-15.01/T-15.04; actual producer tests and consumer reconciliation pending.",PLANNING_RESOLVED_CONSUMER_PENDING

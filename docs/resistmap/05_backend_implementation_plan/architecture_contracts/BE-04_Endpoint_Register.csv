@@ -1,0 +1,43 @@
+module,method,path_relative_to_api_v1,operation_id,access,release_gate,request_schema,response_schema,success_http,behavior
+operations,GET,/health/live,live,public,P0,-,Health,200,Process liveness only; no dependency details
+operations,GET,/health/ready,ready,public,P0,-,Health,200,DB and migrations readiness; optional ML does not fail readiness
+access,POST,/auth/login,login,public,P0,Login,Session,200,"Exact allowed Origin, rate limit, generic invalid credentials; rotate session; Set-Cookie HttpOnly; CSRF returned; no token in body"
+access,GET,/auth/me,me,authenticated,P0,-,Session,200,Current session user and session-bound CSRF token; no-store
+access,POST,/auth/logout,logout,authenticated,P0,-,-,204,"Revoke server-side session, clear cookie; no content"
+operations,GET,/capabilities,capabilities,authenticated,P0,-,Capabilities,200,"Actual configured capability readiness, no real-data enablement implied"
+evidence,GET,/sources,sources,authenticated,P0,-,SourcePage,200,Only sources with at least one permitted published release
+evidence,GET,/releases,releases,authenticated,P0,-,ReleasePage,200,"Published, permitted releases only; no artifact path"
+evidence,GET,/records,records,authenticated,P0,-,RecordPage,200,Scoped records; no unrestricted raw payload
+evidence,GET,/records/{record_id},recordDetail,authenticated,P0,-,RecordDetail,200,"Allowlisted fields, original typed evidence and permitted correction references; no private raw fields"
+evidence,GET,/genomes,genomes,authenticated,P0,-,GenomePage,200,Technical genome metadata occurrences; no inferred isolate counts
+evidence,GET,/ast-observations,astObservations,authenticated,P0,-,ASTPage,200,Exact raw text filters; decimal parsed values serialized as strings
+evidence,GET,/identifiers,identifierSearch,authenticated,P0,-,ClaimPage,200,Exact opaque string matching; candidates only
+identity,POST,/identity-investigations,investigate,authenticated,P0,InvestigationCreate,Investigation,201,"Exact-text diagnostic only; inspect all permitted specified releases; if bounded candidate cap exceeded report unavailable, never no_match"
+identity,GET,/identity-investigations/{investigation_id},investigation,authenticated,P0,-,Investigation,200,Creator only; current rights for all inspected releases and candidates
+research,GET,/cases,cases,authenticated,P0,-,CasePage,200,Owner or active member only
+research,POST,/cases,createCase,authenticated,P0,CaseCreate,Case,201,Owner derived from session; engineering_demo purpose only
+research,GET,/cases/{case_id},caseDetail,case_reader,P0,-,Case,200,Owner or active member
+research,PATCH,/cases/{case_id},updateCase,case_owner,P0,CasePatch,Case,200,Owner only; archive terminal; no scientific approval; return updated ETag
+research,GET,/cases/{case_id}/members,members,case_owner,P0,-,MemberPage,200,Owner only; no user directory exposure
+research,PUT,/cases/{case_id}/members/{user_id},setMember,case_owner,P0,MemberInput,Member,200,Known active technical user; add/reactivate/change; audit; increment case version on change; no source grant
+research,DELETE,/cases/{case_id}/members/{user_id},revokeMember,case_owner,P0,-,-,204,Revoke membership; preserve history; increment version on change
+research,GET,/cases/{case_id}/evidence,caseEvidence,case_reader,P0,-,AttachmentPage,200,Only currently permitted attachments; no restricted counts; historical refs retained
+research,POST,/cases/{case_id}/evidence,attach,case_writer,P0,Attach,Attachment,201,Check view and analyze grants; active duplicate returns 409; case version increments
+research,DELETE,/cases/{case_id}/evidence/{attachment_id},detach,case_owner,P0,-,-,204,"Logical detach, not evidence deletion; increment version; deny cross-case ids"
+research,GET,/cases/{case_id}/eligibility,eligibility,case_reader,P0,-,Eligibility,200,Demo eligibility not scientific clearance; no inference from missing rights
+review,GET,/cases/{case_id}/comparison,comparison,case_reader,P0,-,Comparison,200,"Compare 1–20 explicitly selected permitted active case attachments; no inferred identity or automatic discordance. Return only relevant authorized notes/predictions, cap at 100 each; expose truncation flags and use list endpoints for full traversal."
+review,GET,/cases/{case_id}/notes,notes,case_reader,P0,-,NotePage,200,Authorized historical note versions; deny notes with restricted dependencies
+review,POST,/cases/{case_id}/notes,createNote,case_writer,P0,NoteCreate,Note,201,"Append or author-only revision; same case references, current rights; no formal signoff; increment version"
+review,GET,/cases/{case_id}/disputes,disputes,case_reader,P0,-,DisputePage,200,Open disputes and permitted referenced notes
+review,POST,/cases/{case_id}/disputes,createDispute,case_writer,P0,DisputeCreate,Dispute,201,At least two permitted distinct same-case notes; no winner; increment version
+output,GET,/cases/{case_id}/reports,reports,case_reader,P0,-,ReportPage,200,All snapshot references reauthorized on every read; no raw copy
+output,POST,/cases/{case_id}/reports,createReport,case_writer,P0,-,Report,201,Immutable internal draft; transaction locks case and captures version; no export; no request body
+output,GET,/cases/{case_id}/reports/{report_id},report,case_reader,P0,-,Report,200,Revalidate all references; stale if case revision differs or source correction impact detected; no outbound share
+output,POST,/cases/{case_id}/reports/{report_id}/disclosure-assessments,assessDisclosure,case_owner,P0,DisclosureInput,Disclosure,201,Record decision for requested audience/purpose; 201 may contain denied/unknown; no bytes transmitted; external disabled
+analytics,GET,/analytics/ast-distribution,astDistribution,authenticated,P0,-,Analytics,200,"Counts of permitted source rows; include null and empty separately; bounded distinct groups, reject too broad scope rather than truncate denominator"
+analytics,GET,/analytics/quality-distribution,qualityDistribution,authenticated,P0,-,Analytics,200,"Group by flag rule, counts of distinct source rows per rule may overlap; denominator all permitted release rows"
+ml,GET,/models,models,authenticated,P1,-,ModelPage,200,Only permitted registry metadata; empty if not installed; runtime availability separate
+ml,GET,/cases/{case_id}/predictions,predictions,case_reader,P1,-,PredictionPage,200,Permitted successful predictions only; if optional table absent return 503 FEATURE_DISABLED
+ml,POST,/cases/{case_id}/predictions,infer,case_writer,P1,PredictionInput,Prediction,201,"Disabled default; approval, artifact, feature eligibility and runtime checks; user_asserted only; no fallback; no partial predictions"
+operations,GET,/audit-events,audit,admin,P0,-,AuditPage,200,"Sanitized events only, no raw metadata or restricted source references; audit access policy checked"
+analytics,GET,/analytics/overview,analyticsOverview,authenticated,P0,-,Overview,200,Counts computed on one authorized published release; flagged source count distinct; no unique biological isolate or verified eligibility claim.

@@ -1,0 +1,23 @@
+Issue_ID,Observed_Evidence,Impacted_Stages,Next_Authority_Action,Disposition
+DA-001,No year/version/URI/retrieval manifest for May31 CSVs,PD05;BA04;BA11,"Recover immutable original export, release IDs and upstream source",PROPOSED
+DA-002,1370 same-text-ID collisions; zero metadata IDs end in 0,PD05;BA04;BA05;BA11,"Re-export original full IDs as strings, validate against source API",PROPOSED
+DA-003,1282 AMR IDs / 21991 rows do not match metadata text IDs,BA04;BA08;BA11,Quarantine joins; require restored full-text IDs and documented one-to-one checks,PROPOSED
+DA-004,Diagnostic trailing-zero trimming merges 8 distinct AMR IDs,BA04;BA05;BA08,Forbid numeric conversion; re-export from authoritative provider,PROPOSED
+DA-005,6983 names/SRAs matched but 913 have ambiguous/mismatched ID mapping,PD05;BA04;BA07,Source-backed named-SRA-ID validation; treat crosswalk as candidate only,PROPOSED
+DA-006,1370 duplicate identifier groups have different names/biosamples,BA04;BA05,Identify source IDs and perform collision-free lineage reconciliation,PROPOSED
+DA-007,6689 exact duplicate rows; 7808 pairs have multiple rows; no test ID,BA04;BA05;BA08,Find authoritative observation ID or approved deduplication rule,PROPOSED
+DA-008,239 pairs with >1 nonempty class including 136 R/S pairs,PD02;BA05;BA09,"Review by test method, standard, provenance and potential date; no forced consensus",PROPOSED
+DA-009,100617 rows have no Resistant Phenotype but have measurement,PD05;BA04;BA05,Preserve measured-only status; no S/I/R automatic conversion,PROPOSED
+DA-010,73533 rows have phenotype but no raw measurement,BA04;BA05,Trace source test protocol; no invented MIC value,PROPOSED
+DA-011,10166 Measurement Value entries contain slash and are not scalar numeric,PD05;BA04;BA08,Document drug-specific compound parsing after approval; retain raw text,PROPOSED
+DA-012,1370 Measurement strings start ==,BA04;BA08,Investigate origin and parser before normalization,PROPOSED
+DA-013,37494 blank Testing Standard; 84918 blank year; multi-standard values,PD02;BA04;BA05,Keep source text; no retrospective breakpoint mapping without context,PROPOSED
+DA-014,2143 AMR rows have blank Evidence; computational fields blank in all rows,PD05;BA04;BA05,Verify evidence subtype; do not treat blanks as validated lab labels,PROPOSED
+DA-015,"Only genome metadata, phenotype records, SRA name crosswalk; 0 sequence/variant files",PD05;PD06;BA07;BA11,Obtain properly licensed genomes/FASTQ/FASTA/features and run QC separately,PROPOSED
+DA-016,143 Egypt genome metadata rows; 0 text-ID-linked AMR records,PD05;PD08;BA06,Avoid local paired claims; select representative eligible cohort only after audit,PROPOSED
+DA-017,Host Age/Gender/Health/Other Clinical fields contain data,PD07;BA02;BA04,Determine exposure/privacy/redaction and purpose-bound usage before dissemination,PROPOSED
+DA-018,4894 Deprecated and 927 Plasmid metadata rows; QC categories not validated,PD05;BA04;BA07,Define scientifically justified inclusion/exclusion policies; do not silently filter,PROPOSED
+DA-019,AMR export has no test event date; source population denominators absent,PD08;BA04;BA07,Keep Track B deferred; investigate independent source/denominator design,PROPOSED
+DA-020,Historical 6980 retained IDs/66984 labels/67060 alternative vs 6983 crosswalk rows,PD05;BA04;BA11,Freeze distinct cohorts and recreate full transformation chain; no direct count substitution,PROPOSED
+DA-021,"13840 missing collection years, 6535 missing countries, no snapshot manifest; newest Date Modified 2024-05-26",PD05;BA04;BA06,"Document release, sampling frame, missingness and temporal representativeness",PROPOSED
+DA-022,"New profiling is documentary; no current institutional use cases, O0 comparison or signed specialist approval",PD08;BA06;BA07;BA11,Plan case-based source audit and O0/I1/M1 validation; never release implementation requirements,PROPOSED

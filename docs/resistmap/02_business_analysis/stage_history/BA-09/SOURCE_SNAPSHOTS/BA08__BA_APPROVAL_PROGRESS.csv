@@ -1,0 +1,12 @@
+﻿Stage,State,Approval_Basis,Implementation_Authorization
+BA-01,OWNER_APPROVED_CONDITIONAL,Earlier conversation user approval,NO
+BA-02,OWNER_APPROVED_CONDITIONAL,Earlier conversation user approval,NO
+BA-03,OWNER_APPROVED_CONDITIONAL,Earlier conversation user approval,NO
+BA-04,OWNER_APPROVED_CONDITIONAL,Earlier conversation user approval,NO
+BA-05,OWNER_APPROVED_CONDITIONAL,Earlier conversation user approval,NO
+BA-06,OWNER_APPROVED_CONDITIONAL,Earlier conversation user approval,NO
+BA-07,OWNER_APPROVED_CONDITIONAL,Earlier conversation user approval,NO
+BA-08,DRAFT_AWAITING_OWNER_APPROVAL,Explicit user authorization to START BA08; no content approval,NO
+BA-09,NOT_STARTED,Not authorized,NO
+BA-10,NOT_STARTED,Not authorized,NO
+BA-11,NOT_STARTED,Not authorized,NO

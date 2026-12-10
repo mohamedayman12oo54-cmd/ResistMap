@@ -1,0 +1,14 @@
+﻿Driver_ID,Source_Driver,Upstream_Impact_UNCHANGED,SD07_QS_Direct_Links,SD08_Review_Scenario_Links,SD07_Direct_QS_Coverage,Evidence_Status,Follow_Up
+AD-01,Nonclinical intended use and research communication,HIGH,QS-14,,EXPLICIT,DESIGN_PROPOSAL_ONLY_UNTESTED,Obtain real evidence and owner validation as specified upstream
+AD-02,Fair O0 / I1 / M1 choice including no-build,HIGH,QS-13,AR-16;AR-17,EXPLICIT,DESIGN_PROPOSAL_ONLY_UNTESTED,Obtain real evidence and owner validation as specified upstream
+AD-03,Opaque identity integrity and ambiguous linkage,CRITICAL,QS-02,AR-02;AR-03;AR-04,EXPLICIT,DESIGN_PROPOSAL_ONLY_UNTESTED,Obtain real evidence and owner validation as specified upstream
+AD-04,AST/MIC category and measurement fidelity,CRITICAL,QS-03,AR-05;AR-06;AR-07,EXPLICIT,DESIGN_PROPOSAL_ONLY_UNTESTED,Obtain real evidence and owner validation as specified upstream
+AD-05,"Source rights, privacy, purpose and export boundaries",CRITICAL,QS-01;QS-05;QS-10;QS-15,AR-01;AR-10;AR-19,EXPLICIT,DESIGN_PROPOSAL_ONLY_UNTESTED,Obtain real evidence and owner validation as specified upstream
+AD-06,Evidence provenance and independent reconstruction,HIGH,QS-02;QS-06;QS-08;QS-11,AR-13;AR-20,EXPLICIT,DESIGN_PROPOSAL_ONLY_UNTESTED,Obtain real evidence and owner validation as specified upstream
+AD-07,"Reviewer identity, separation of roles and dispute authority",HIGH,QS-04;QS-05;QS-09,AR-08;AR-10,EXPLICIT,DESIGN_PROPOSAL_ONLY_UNTESTED,Obtain real evidence and owner validation as specified upstream
+AD-08,Evidence modality / M2 and Track B scope control,HIGH,QS-14,AR-18,EXPLICIT,DESIGN_PROPOSAL_ONLY_UNTESTED,Obtain real evidence and owner validation as specified upstream
+AD-09,"Requirements, acceptance and threshold immaturity",HIGH,QS-16,AR-15,EXPLICIT,DESIGN_PROPOSAL_ONLY_UNTESTED,Obtain real evidence and owner validation as specified upstream
+AD-10,Real researcher workflow and user comprehension,HIGH,,AR-14,NO_DIRECT_QS_LINK,DESIGN_PROPOSAL_ONLY_UNTESTED,User task/comprehension quality scenario should be added subject to approval
+AD-11,"Corrections, supersession and date semantics",HIGH,QS-04;QS-06;QS-11;QS-15,AR-07;AR-09;AR-13,EXPLICIT,DESIGN_PROPOSAL_ONLY_UNTESTED,Obtain real evidence and owner validation as specified upstream
+AD-12,"Operations, human effort, cost and reversibility",MEDIUM,QS-12;QS-13;QS-16,AR-19,EXPLICIT,DESIGN_PROPOSAL_ONLY_UNTESTED,Obtain real evidence and owner validation as specified upstream
+AD-13,External provider semantics and import interoperability,HIGH,QS-07;QS-08,AR-11;AR-12,EXPLICIT,DESIGN_PROPOSAL_ONLY_UNTESTED,Obtain real evidence and owner validation as specified upstream

@@ -1,0 +1,1964 @@
+{
+  "status": "FINAL_PLANNING_BASELINE_NOT_EXECUTED",
+  "task_count": 54,
+  "tasks": [
+    {
+      "title": "Confirm canonical target and permissions",
+      "files": [
+        "docs/preflight/repository_inventory.md (planning evidence only)"
+      ],
+      "subtasks": [
+        "Read PF-01–04 and probe guide; inspect only with permission",
+        "Record canonical local root or URL, existing/greenfield state, branch, HEAD or unborn state, dirty/untracked counts, existing code/tests/migrations and repo owner",
+        "Compare existing structure to baseline; record conflicts, allowed workspace and branch rules"
+      ],
+      "acceptance": [
+        "Explicit owner-confirmed target and permission; no credential values captured",
+        "No repository write, checkout, reset, stash or creation; unresolved conflict blocks WP01"
+      ],
+      "tests": [],
+      "operations": [],
+      "tables": [],
+      "task_id": "T-00.01",
+      "work_package": "WP-00",
+      "slice": "G0",
+      "depends_on": [],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Inspect target host and integration constraints",
+      "files": [
+        "docs/preflight/environment_report.md (planning evidence only)"
+      ],
+      "subtasks": [
+        "Read PF-05–13; probe OS, architecture, CPU, RAM, storage, Git/Python/venv, DB clients/server availability and optional Compose without installs or start",
+        "Record native/Compose candidate, restricted DB/test DB path and port/origin topology; identify exact frontend revision or absence",
+        "Record approved index, lock-resolution plan and synthetic fixture rights; keep genuine ML gates open"
+      ],
+      "acceptance": [
+        "Evidence from actual host, not documentation container",
+        "Native or Compose route feasible; no install/connection/provisioning in read-only phase; absent FE blocks integrated label only"
+      ],
+      "tests": [],
+      "operations": [],
+      "tables": [],
+      "task_id": "T-00.02",
+      "work_package": "WP-00",
+      "slice": "G0",
+      "depends_on": [
+        "T-00.01"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Obtain execution readiness and revised cutoff",
+      "files": [
+        "docs/preflight/readiness_decision.md (planning evidence only)"
+      ],
+      "subtasks": [
+        "Resolve PF-14–15: previous 2026-12-07 date elapsed; obtain revised cutoff and actual engineer/reviewer capacity",
+        "Verify signed plan, baseline hash, authority boundaries, scope and explicit permission for implementation",
+        "Report PF-01–15 individually with evidence/status and stop rule"
+      ],
+      "acceptance": [
+        "Core PF checks cleared or explicit compatible resolution; FE/ML/real data remain independently gated",
+        "No code generation, dependency installation, repo writes or agent invocation until authorized; missing readiness blocks WP01"
+      ],
+      "tests": [],
+      "operations": [],
+      "tables": [],
+      "task_id": "T-00.03",
+      "work_package": "WP-00",
+      "slice": "G0",
+      "depends_on": [
+        "T-00.02"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Scaffold approved runtime and dependency lock",
+      "files": [
+        "pyproject.toml",
+        "requirements.lock (proposed name)",
+        "app/main.py",
+        "app/core/config.py",
+        ".env.example",
+        ".gitignore",
+        "README.md",
+        "compose.yaml (conditional)"
+      ],
+      "subtasks": [
+        "Reuse compatible existing files; create minimal app/module skeleton only where absent",
+        "Resolve exact core dependency versions from approved source, lock reproducibly, record versions and run isolated clean install",
+        "Validate accepted operational defaults; reject unsafe flags, missing secrets and non-loopback profile"
+      ],
+      "acceptance": [
+        "Fresh approved environment installs from lock and starts without importing ML",
+        "No secret, raw data or artifact committed; unsafe profile rejected"
+      ],
+      "tests": [
+        "OPS-17",
+        "OPS-24",
+        "OPS-27"
+      ],
+      "operations": [],
+      "tables": [],
+      "task_id": "T-01.01",
+      "work_package": "WP-01",
+      "slice": "S0",
+      "depends_on": [
+        "T-00.03"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Provision PostgreSQL roles and initial schema",
+      "files": [
+        "app/core/database.py",
+        "alembic.ini",
+        "alembic/env.py",
+        "alembic/versions/<revision>_foundation.py",
+        "app/modules/access/models.py",
+        "app/modules/operations/models.py",
+        "tests/integration/test_foundation.py"
+      ],
+      "subtasks": [
+        "Provision separate synthetic DB and test DB under approved host path",
+        "Define restricted runtime/migration/import/backup roles and grants; set pool/timeouts",
+        "Create users then sessions and audit_events with dictionary constraints and indexes; apply Alembic revision and rehearse from empty"
+      ],
+      "acceptance": [
+        "Real PG migration succeeds and expected columns, keys, grants present; restart preserves data",
+        "Runtime cannot perform DDL or delete audit rows; no superuser runtime"
+      ],
+      "tests": [
+        "DB-15",
+        "OPS-14",
+        "OPS-26"
+      ],
+      "operations": [],
+      "tables": [
+        "users",
+        "sessions",
+        "audit_events"
+      ],
+      "task_id": "T-01.02",
+      "work_package": "WP-01",
+      "slice": "S0",
+      "depends_on": [
+        "T-01.01"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Implement common request and operational plumbing",
+      "files": [
+        "app/core/errors.py",
+        "app/core/request_context.py",
+        "app/core/logging.py",
+        "app/modules/operations/service.py",
+        "app/modules/operations/router.py",
+        "app/modules/operations/schemas.py",
+        "tests/integration/test_health.py"
+      ],
+      "subtasks": [
+        "Implement sanitized errors/correlation, parameterized query conventions and transaction helper",
+        "Add audit write service; successful write plus audit is atomic; denials separate",
+        "Add live/ready routes; readiness checks current mandatory migration compatibility only, no ML tables"
+      ],
+      "acceptance": [
+        "live returns 200 on DB outage, ready returns 503; schema mismatch fails ready",
+        "Audit failure rolls back mutations; canary secrets absent from logs/responses"
+      ],
+      "tests": [
+        "DB-19",
+        "API-21",
+        "OPS-13",
+        "OPS-15",
+        "OPS-25"
+      ],
+      "operations": [
+        "live",
+        "ready"
+      ],
+      "tables": [],
+      "task_id": "T-01.03",
+      "work_package": "WP-01",
+      "slice": "S0",
+      "depends_on": [
+        "T-01.02"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Establish test harness and foundation acceptance",
+      "files": [
+        "tests/conftest.py",
+        "tests/unit/test_config.py",
+        "tests/integration/test_foundation.py",
+        "tests/contract/test_baseline.py",
+        "contracts/BE-06_OpenAPI_Baseline.json"
+      ],
+      "subtasks": [
+        "Configure pytest real PG isolated test database and rollback/cleanup boundaries",
+        "Copy exact approved producer contract read-only; add route-by-route contract comparison for implemented subset",
+        "Execute clean-start, migration, DB outage and grant checks; document commands and evidence"
+      ],
+      "acceptance": [
+        "Tests run on actual PostgreSQL, not SQLite; evidence has commit/env and pass/fail",
+        "No unfinished route presented as implemented; WP01 gate accepted"
+      ],
+      "tests": [
+        "DB-15",
+        "OPS-13",
+        "OPS-17"
+      ],
+      "operations": [],
+      "tables": [],
+      "task_id": "T-01.04",
+      "work_package": "WP-01",
+      "slice": "S0",
+      "depends_on": [
+        "T-01.03"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Implement accounts and revocable sessions",
+      "files": [
+        "app/modules/access/service.py",
+        "app/modules/access/queries.py",
+        "app/modules/access/router.py",
+        "app/modules/access/schemas.py",
+        "app/core/security.py",
+        "app/cli/accounts.py",
+        "tests/integration/test_sessions.py"
+      ],
+      "subtasks": [
+        "Implement restricted operator provisioning/reset and invalidation",
+        "Argon2id parameters per BE05, random 32-byte session token, digest only, fixed 8h expiry, rotate/revoke and inactive-user checks",
+        "Implement login/me/logout; matching cookie path/attributes and session-bound CSRF token"
+      ],
+      "acceptance": [
+        "Generic 401 for invalid/expired/revoked credentials, no raw session in body/DB",
+        "Logout 204 and cookie cleared; reset revokes prior sessions"
+      ],
+      "tests": [
+        "API-01",
+        "OPS-07"
+      ],
+      "operations": [
+        "login",
+        "me",
+        "logout"
+      ],
+      "tables": [],
+      "task_id": "T-02.01",
+      "work_package": "WP-02",
+      "slice": "S0",
+      "depends_on": [
+        "T-01.04"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Enforce HTTP security and bounded resources",
+      "files": [
+        "app/core/security.py",
+        "app/core/request_context.py",
+        "app/core/errors.py",
+        "app/main.py",
+        "tests/unit/test_security.py",
+        "tests/integration/test_http_guards.py"
+      ],
+      "subtasks": [
+        "Implement exact Origin on writes incl login; session-bound HMAC CSRF on authenticated writes; strict validation and no-store/nosniff",
+        "Enforce body 64KiB including streamed/chunked, query 4KiB, host checks, exact optional CORS, single worker and bounded rate limiter",
+        "Set Retry-After, generic sanitized error contract; enforce raw query >4096 bytes → sanitized 400 before parsing, body >65536 bytes → 413, invalid DTO → 422; record actual ingress behavior and consumer review, no silent contract change"
+      ],
+      "acceptance": [
+        "403 on rejected origin/CSRF; oversized query 400 before parsing, oversized body 413, strict invalid DTO 422; no mutation or raw data leakage",
+        "Rate cap gives 429 Retry-After, memory bounded; do not trust unapproved proxy headers"
+      ],
+      "tests": [
+        "API-02",
+        "API-06",
+        "OPS-08",
+        "OPS-11",
+        "OPS-12",
+        "OPS-24"
+      ],
+      "operations": [],
+      "tables": [],
+      "task_id": "T-02.02",
+      "work_package": "WP-02",
+      "slice": "S0",
+      "depends_on": [
+        "T-02.01"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Create authorization boundary and default capability guards",
+      "files": [
+        "app/modules/access/service.py",
+        "app/modules/operations/router.py",
+        "app/modules/operations/service.py",
+        "app/modules/ml/router.py",
+        "app/modules/ml/schemas.py",
+        "tests/integration/test_capabilities.py"
+      ],
+      "subtasks": [
+        "Provide current-session and technical role checks; case/source predicates added at first dependent WP",
+        "Implement capabilities response contract_version 0.5.0 and synthetic_only; genomic/surveillance/external disabled",
+        "Expose contract-consistent ML unavailable behavior: models permitted empty when uninstalled; predictions/infer disabled as applicable; no query to missing optional tables"
+      ],
+      "acceptance": [
+        "Core ready without ML tables; no inference call or fake prediction",
+        "Admin role grants no source/case authority; actual case guards implemented WP05; capability flags cannot override gates"
+      ],
+      "tests": [
+        "API-15",
+        "API-23",
+        "DB-20",
+        "OPS-18"
+      ],
+      "operations": [
+        "capabilities"
+      ],
+      "tables": [],
+      "task_id": "T-02.03",
+      "work_package": "WP-02",
+      "slice": "S0",
+      "depends_on": [
+        "T-02.02"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Verify S0 and establish failure test boundary",
+      "files": [
+        "tests/integration/test_sessions.py",
+        "tests/integration/test_http_guards.py",
+        "tests/integration/test_capabilities.py",
+        "tests/support/fake_runner.py (test only)",
+        "tests/contract/test_baseline.py"
+      ],
+      "subtasks": [
+        "Run positive/negative auth, origin, session, rate, unsafe-config, audit rollback tests",
+        "Add test-only failure harness design for later WP15; no production runner or artifact load; exercise disabled guard now",
+        "Record six P0 routes as implemented only after contract and tests pass"
+      ],
+      "acceptance": [
+        "All applicable S0 tests pass; denied requests stay denied",
+        "Runner failure/after-run revalidation tests cannot be marked passed solely from disabled-route checks; WP15 treatment documented"
+      ],
+      "tests": [
+        "API-21",
+        "OPS-25"
+      ],
+      "operations": [],
+      "tables": [],
+      "task_id": "T-02.04",
+      "work_package": "WP-02",
+      "slice": "S0",
+      "depends_on": [
+        "T-02.03"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Create evidence foundation schema and grants",
+      "files": [
+        "app/modules/evidence/models.py",
+        "alembic/versions/<revision>_evidence.py",
+        "tests/integration/test_evidence_schema.py"
+      ],
+      "subtasks": [
+        "Build in dependency order data_sources→dataset_releases→usage_decisions/import_runs→source_records→identifier_claims/genome_metadata/ast_observations/data_quality_flags/source_corrections",
+        "Enforce release+ordinal uniqueness, import/release consistency, immutability, typed projections, revision constraints, raw hash non-unique",
+        "Restrict writes to importer/authorized operations, no genomic table"
+      ],
+      "acceptance": [
+        "All 10 mapped tables and 220-column dictionary subset verified via real PG inspection",
+        "Duplicate source content allowed; runtime cannot mutate raw evidence; no extra schema"
+      ],
+      "tests": [
+        "DB-02",
+        "DB-13",
+        "OPS-26"
+      ],
+      "operations": [],
+      "tables": [
+        "data_sources",
+        "dataset_releases",
+        "usage_decisions",
+        "import_runs",
+        "source_records",
+        "identifier_claims",
+        "genome_metadata",
+        "ast_observations",
+        "data_quality_flags",
+        "source_corrections"
+      ],
+      "task_id": "T-03.01",
+      "work_package": "WP-03",
+      "slice": "S1",
+      "depends_on": [
+        "T-02.04"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Implement source rights and synthetic fixture contract",
+      "files": [
+        "app/modules/evidence/rights.py",
+        "app/modules/evidence/service.py",
+        "app/cli/fixtures.py",
+        "tests/fixtures/synthetic/manifest.json",
+        "tests/fixtures/synthetic/*.csv",
+        "tests/integration/test_source_rights.py"
+      ],
+      "subtasks": [
+        "Create labeled fixtures for allowed, denied, unknown, expired/conflicting grants, colliding IDs, duplicates, malformed/censored MIC and corrections",
+        "Validate explicit scope/purpose/action/authority/expiry; deny before artifact read, even admin",
+        "Serialize rights decisions on release lock; no public grant or real-data endpoint"
+      ],
+      "acceptance": [
+        "Denied rights cause zero protected data read/import; no real CSV used",
+        "Fixture manifest records origin, hashes and synthetic nature; unsupported data kinds denied"
+      ],
+      "tests": [
+        "DB-09",
+        "DB-20",
+        "OPS-01"
+      ],
+      "operations": [],
+      "tables": [],
+      "task_id": "T-03.02",
+      "work_package": "WP-03",
+      "slice": "S1",
+      "depends_on": [
+        "T-03.01"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Implement offline transactional importer",
+      "files": [
+        "app/cli/import_data.py",
+        "app/modules/evidence/importer.py",
+        "app/modules/evidence/parsers.py",
+        "app/modules/evidence/queries.py",
+        "tests/integration/test_import.py",
+        "tests/unit/test_ast_parser.py"
+      ],
+      "subtasks": [
+        "Validate hash, encoding, headers, snapshot key, permitted artifact location and record kinds",
+        "Preserve exact opaque identifiers, original occurrence ordinal, blank/null and compounds; emit versioned typed genome/AST projections and flags without phenotype inference",
+        "Publish atomically with run status/audit; lock release; exact replay returns prior success, changed digest rejects; reconcile interrupted attempt"
+      ],
+      "acceptance": [
+        "Repeat import leaves count unchanged but original repeats preserved; conflict digest rejected",
+        "Forced mid-import failure rolls back publication; no malformed MIC repair, no genomic import"
+      ],
+      "tests": [
+        "DB-01",
+        "DB-02",
+        "DB-03",
+        "DB-04",
+        "DB-05",
+        "DB-06",
+        "API-07",
+        "API-08",
+        "API-20",
+        "OPS-02",
+        "OPS-05",
+        "OPS-06"
+      ],
+      "operations": [],
+      "tables": [],
+      "task_id": "T-03.03",
+      "work_package": "WP-03",
+      "slice": "S1",
+      "depends_on": [
+        "T-03.02"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Verify provenance and data lifecycle",
+      "files": [
+        "tests/integration/test_import.py",
+        "tests/integration/test_evidence_schema.py",
+        "tests/integration/test_source_rights.py",
+        "tests/unit/test_ast_parser.py"
+      ],
+      "subtasks": [
+        "Assert provenance/correction refs, no rewrite or cycles, source-kind checks and exact raw text",
+        "Test separate importer/runtime identities, stale run reconciliation, restart, partial failures",
+        "Capture manifest counts and source/projected row reconciliation"
+      ],
+      "acceptance": [
+        "All 10 tables and import edge cases tested on PG; audit and permissions pass",
+        "Source corrections remain history only, no provider-attested authority fabricated"
+      ],
+      "tests": [
+        "DB-13",
+        "OPS-05",
+        "OPS-06",
+        "OPS-26"
+      ],
+      "operations": [],
+      "tables": [],
+      "task_id": "T-03.04",
+      "work_package": "WP-03",
+      "slice": "S1",
+      "depends_on": [
+        "T-03.03"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Build rights-scoped read queries and DTOs",
+      "files": [
+        "app/modules/evidence/queries.py",
+        "app/modules/evidence/schemas.py",
+        "app/modules/evidence/service.py",
+        "tests/unit/test_evidence_dto.py"
+      ],
+      "subtasks": [
+        "Scope published release and source view/analyze by contract purpose before count/filter",
+        "Use stable offset limit+1; explicit DB record_kind↔wire mapping per REC-01; no other/genomic false mapping",
+        "Map permitted DTO fields, decimal strings, raw MIC/phenotype/null, correction and provenance; hide paths and private raw fields"
+      ],
+      "acceptance": [
+        "Opaque IDs exact; no hidden counts or raw private payload; no unsupported kind emitted",
+        "Unknown/revoked source hidden before pagination"
+      ],
+      "tests": [
+        "DB-01",
+        "DB-05",
+        "DB-18",
+        "API-07",
+        "API-08",
+        "API-10",
+        "API-14"
+      ],
+      "operations": [],
+      "tables": [],
+      "task_id": "T-04.01",
+      "work_package": "WP-04",
+      "slice": "S1",
+      "depends_on": [
+        "T-03.04"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Expose five evidence endpoints",
+      "files": [
+        "app/modules/evidence/router.py",
+        "app/modules/evidence/schemas.py",
+        "tests/contract/test_evidence.py",
+        "tests/integration/test_evidence_reads.py"
+      ],
+      "subtasks": [
+        "Implement sources, releases, records, recordDetail, astObservations using exact OpenAPI parameters/responses",
+        "Enforce strict query and path validation and authorized consistent snapshots; use no extra routes",
+        "Verify source/release listing only when published and permitted, record detail 404 if hidden"
+      ],
+      "acceptance": [
+        "All five operations match baseline; forbidden record not enumerable",
+        "AST exact filters and decimal serialization verified, stable paging with has_more"
+      ],
+      "tests": [
+        "API-06",
+        "API-10",
+        "API-14"
+      ],
+      "operations": [
+        "sources",
+        "releases",
+        "records",
+        "recordDetail",
+        "astObservations"
+      ],
+      "tables": [],
+      "task_id": "T-04.02",
+      "work_package": "WP-04",
+      "slice": "S1",
+      "depends_on": [
+        "T-04.01"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Verify explorer and revocation behavior",
+      "files": [
+        "tests/integration/test_evidence_reads.py",
+        "tests/integration/test_source_rights.py",
+        "tests/contract/test_evidence.py"
+      ],
+      "subtasks": [
+        "Test revoked rights before/during reads, unknown rights, no-match vs unavailable",
+        "Test mixed releases, duplicate IDs, compound values and page bounds",
+        "Run preceding import/access regression"
+      ],
+      "acceptance": [
+        "No protected rows/counts leak; no silent normalization",
+        "Evidence gate accepted before research writes"
+      ],
+      "tests": [
+        "DB-09",
+        "DB-18",
+        "OPS-01",
+        "OPS-02"
+      ],
+      "operations": [],
+      "tables": [],
+      "task_id": "T-04.03",
+      "work_package": "WP-04",
+      "slice": "S1",
+      "depends_on": [
+        "T-04.02"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Create research schema and case authorization",
+      "files": [
+        "app/modules/research/models.py",
+        "alembic/versions/<revision>_research.py",
+        "app/modules/research/policies.py",
+        "tests/integration/test_case_schema.py"
+      ],
+      "subtasks": [
+        "Create research_cases, case_members, case_evidence in order; case version >0; member PK, active attachment partial unique, paired removal fields",
+        "Implement owner/active member query policy with fixture members via controlled setup; no admin bypass",
+        "Implement resource scoping and lock order releases sorted UUID→case→child, recheck rights/scope"
+      ],
+      "acceptance": [
+        "PG rejects invalid constraint combinations; case owner implicit, membership not source grant",
+        "Unauthorized hidden case 404; owner/writer/viewer rules enforced from now"
+      ],
+      "tests": [
+        "DB-10",
+        "API-03",
+        "API-04",
+        "OPS-09"
+      ],
+      "operations": [],
+      "tables": [
+        "research_cases",
+        "case_members",
+        "case_evidence"
+      ],
+      "task_id": "T-05.01",
+      "work_package": "WP-05",
+      "slice": "S1",
+      "depends_on": [
+        "T-04.03"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Implement case creation and read operations",
+      "files": [
+        "app/modules/research/router.py",
+        "app/modules/research/service.py",
+        "app/modules/research/queries.py",
+        "app/modules/research/schemas.py",
+        "tests/integration/test_cases.py"
+      ],
+      "subtasks": [
+        "Implement list/create/detail; actor and UUID/version/timestamps server assigned; engineering_demo purpose only",
+        "Strict DTO and ETag from baseline; case and audit atomic",
+        "Scope list/detail before paging; no archived write"
+      ],
+      "acceptance": [
+        "POST creates version 1; GET after restart returns same case; forged owner rejected",
+        "Admin foreign case hidden; audit failure rolls back create"
+      ],
+      "tests": [
+        "API-03",
+        "API-04",
+        "API-11",
+        "OPS-25"
+      ],
+      "operations": [
+        "cases",
+        "createCase",
+        "caseDetail"
+      ],
+      "tables": [],
+      "task_id": "T-05.02",
+      "work_package": "WP-05",
+      "slice": "S1",
+      "depends_on": [
+        "T-05.01"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Implement evidence attachment and retrieval",
+      "files": [
+        "app/modules/research/service.py",
+        "app/modules/research/router.py",
+        "app/modules/research/queries.py",
+        "app/modules/research/schemas.py",
+        "tests/integration/test_case_evidence.py"
+      ],
+      "subtasks": [
+        "Implement attach and list; view/analyze rights plus case writer, If-Match, active duplicate conflict",
+        "Acquire release then case locks and re-read scope; append attachment, increment version, audit atomically",
+        "Query permitted active references without hidden counts, preserve history"
+      ],
+      "acceptance": [
+        "201 attachment; stale 412, missing 428, active duplicate 409; denied/missing 404/403 as contract",
+        "Concurrent same-version writes cannot both mutate; cross-case and revoked source rejected"
+      ],
+      "tests": [
+        "DB-11",
+        "API-05",
+        "API-10",
+        "API-11",
+        "OPS-10"
+      ],
+      "operations": [
+        "attach",
+        "caseEvidence"
+      ],
+      "tables": [],
+      "task_id": "T-05.03",
+      "work_package": "WP-05",
+      "slice": "S1",
+      "depends_on": [
+        "T-05.02"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Execute evidence-to-case checkpoint",
+      "files": [
+        "tests/e2e/test_evidence_to_case.py",
+        "tests/integration/test_case_evidence.py",
+        "tests/contract/test_cases.py"
+      ],
+      "subtasks": [
+        "Login→authorized synthetic import→browse→create case→attach→reload",
+        "Exercise viewer, foreign admin, rights revocation, stale ETag and injected audit failure",
+        "Run prior suites, record 16 P0 operation coverage and actual M2 checkpoint evidence"
+      ],
+      "acceptance": [
+        "Entire journey passes on PG with persistent case/evidence and denial tests",
+        "No claim of release; no advance before S1 gate"
+      ],
+      "tests": [
+        "DB-11",
+        "API-03",
+        "API-04",
+        "API-05",
+        "API-11",
+        "OPS-09",
+        "OPS-10"
+      ],
+      "operations": [],
+      "tables": [],
+      "task_id": "T-05.04",
+      "work_package": "WP-05",
+      "slice": "S1",
+      "depends_on": [
+        "T-05.03"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Create identity diagnostic schema",
+      "files": [
+        "app/modules/identity/models.py",
+        "alembic/versions/<revision>_identity.py",
+        "tests/integration/test_identity_schema.py"
+      ],
+      "subtasks": [
+        "Create identity_investigations then identity_links; claims from evidence module read ports",
+        "Enforce distinct claims/underlying records, scoped pair and supersession guards",
+        "Deny verified/rejected transitions without authority; no canonical biological ID"
+      ],
+      "acceptance": [
+        "Both tables match dictionary and enforce scope and no fork/cycle via DB/service",
+        "No direct AST-to-biological-genome FK"
+      ],
+      "tests": [
+        "DB-07",
+        "DB-08"
+      ],
+      "operations": [],
+      "tables": [
+        "identity_investigations",
+        "identity_links"
+      ],
+      "task_id": "T-06.01",
+      "work_package": "WP-06",
+      "slice": "S2",
+      "depends_on": [
+        "T-05.04"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Implement genome metadata and bounded identity investigation",
+      "files": [
+        "app/modules/evidence/router.py",
+        "app/modules/evidence/queries.py",
+        "app/modules/identity/router.py",
+        "app/modules/identity/schemas.py",
+        "app/modules/identity/service.py",
+        "app/modules/identity/queries.py",
+        "tests/integration/test_identity.py"
+      ],
+      "subtasks": [
+        "Implement genomes read using original metadata and release scope",
+        "Implement investigate with exact-text search, explicit permitted inspected releases, cap 200; persist diagnostic and links with audit; no-match only after complete search",
+        "Implement investigation read creator-only, reauthorize all scope and candidates; no trailing-zero repair"
+      ],
+      "acceptance": [
+        "Three operations conform; collisions suggested/ambiguous; cap exceeded unavailable rather than no_match",
+        "Unauthorized release not searched or leaked; no verified link inferred"
+      ],
+      "tests": [
+        "DB-07",
+        "DB-08",
+        "API-09",
+        "OPS-01"
+      ],
+      "operations": [
+        "genomes",
+        "investigate",
+        "investigation"
+      ],
+      "tables": [],
+      "task_id": "T-06.02",
+      "work_package": "WP-06",
+      "slice": "S2",
+      "depends_on": [
+        "T-06.01"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Validate identity and scope edge cases",
+      "files": [
+        "tests/unit/test_identity_rules.py",
+        "tests/integration/test_identity.py",
+        "tests/contract/test_identity.py"
+      ],
+      "subtasks": [
+        "Test trailing zeros, same identifier multiple records, no-match, cap, rights revocation and unauthorized creator",
+        "Verify provenance and no automatic biological equivalence; rerun evidence tests"
+      ],
+      "acceptance": [
+        "No candidate elevated to verified; no absent data treated as negative",
+        "Identity outputs use baseline vocabulary"
+      ],
+      "tests": [
+        "DB-01",
+        "DB-07",
+        "API-09",
+        "OPS-02"
+      ],
+      "operations": [],
+      "tables": [],
+      "task_id": "T-06.03",
+      "work_package": "WP-06",
+      "slice": "S2",
+      "depends_on": [
+        "T-06.02"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Implement case lifecycle",
+      "files": [
+        "app/modules/research/service.py",
+        "app/modules/research/router.py",
+        "app/modules/research/schemas.py",
+        "tests/integration/test_case_lifecycle.py"
+      ],
+      "subtasks": [
+        "Owner-only patch with If-Match; immutable purpose after attach; draft→archived terminal",
+        "Release/case lock order and current rights/membership recheck; increment on valid mutation and audit",
+        "Enforce read-only archive across existing and later write services"
+      ],
+      "acceptance": [
+        "Stale 412, missing 428, invalid archived write denied; updated ETag",
+        "No approved scientific state, no silent overwrite"
+      ],
+      "tests": [
+        "DB-11",
+        "API-05",
+        "OPS-10"
+      ],
+      "operations": [
+        "updateCase"
+      ],
+      "tables": [],
+      "task_id": "T-07.01",
+      "work_package": "WP-07",
+      "slice": "S2",
+      "depends_on": [
+        "T-05.04"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Implement demo eligibility and lifecycle regression",
+      "files": [
+        "app/modules/research/service.py",
+        "app/modules/research/router.py",
+        "app/modules/research/schemas.py",
+        "tests/integration/test_case_lifecycle.py",
+        "tests/contract/test_cases.py"
+      ],
+      "subtasks": [
+        "Compute eligibility from current permitted evidence and explicit capability state",
+        "Preserve unknown and limitations; no authority signoff, no scientific conclusion",
+        "Test empty/archived/denied sources and race cases, re-run S1"
+      ],
+      "acceptance": [
+        "Eligibility reports demo scope only; no inferred scientific clearance",
+        "Lifecycle tests and contract pass"
+      ],
+      "tests": [
+        "API-10",
+        "API-23",
+        "OPS-18"
+      ],
+      "operations": [
+        "eligibility"
+      ],
+      "tables": [],
+      "task_id": "T-07.02",
+      "work_package": "WP-07",
+      "slice": "S2",
+      "depends_on": [
+        "T-07.01"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Create review persistence and scope constraints",
+      "files": [
+        "app/modules/review/models.py",
+        "alembic/versions/<revision>_reviews.py",
+        "tests/integration/test_review_schema.py"
+      ],
+      "subtasks": [
+        "Create review_notes then review_evidence; composite case constraints and history",
+        "Same-case refs, immutable revisions, author/type-preserving supersession with no fork/cycle",
+        "Require evidence for relevant interpretation note types per dictionary"
+      ],
+      "acceptance": [
+        "PG rejects cross-case refs; historical notes reconstructable",
+        "No automated adjudication or source modification"
+      ],
+      "tests": [
+        "DB-10",
+        "DB-12"
+      ],
+      "operations": [],
+      "tables": [
+        "review_notes",
+        "review_evidence"
+      ],
+      "task_id": "T-08.01",
+      "work_package": "WP-08",
+      "slice": "S2",
+      "depends_on": [
+        "T-06.03",
+        "T-07.02"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Implement bounded comparison and attributed notes",
+      "files": [
+        "app/modules/review/router.py",
+        "app/modules/review/service.py",
+        "app/modules/review/queries.py",
+        "app/modules/review/schemas.py",
+        "tests/integration/test_reviews.py"
+      ],
+      "subtasks": [
+        "Compare explicitly selected 1–20 authorized active attachments; no automatic comparability/discordance; cap note/prediction arrays and explicit truncation",
+        "Never query absent optional tables; ML portion unavailable/empty per baseline",
+        "Implement notes list and create/revision author-only, lock/recheck rights and If-Match, increment case version, atomic evidence refs/audit"
+      ],
+      "acceptance": [
+        "Three routes conform; no missing-table error; unknown identity stays uncertain",
+        "Reject stale, foreign evidence, unauthorized revision; preserve old and conflicting notes"
+      ],
+      "tests": [
+        "DB-08",
+        "DB-10",
+        "DB-12",
+        "API-04",
+        "API-05",
+        "API-11",
+        "API-12",
+        "API-24"
+      ],
+      "operations": [
+        "comparison",
+        "notes",
+        "createNote"
+      ],
+      "tables": [],
+      "task_id": "T-08.02",
+      "work_package": "WP-08",
+      "slice": "S2",
+      "depends_on": [
+        "T-08.01"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Verify review and comparison negative cases",
+      "files": [
+        "tests/integration/test_reviews.py",
+        "tests/contract/test_reviews.py",
+        "tests/unit/test_review_rules.py"
+      ],
+      "subtasks": [
+        "Test 0/21 attachment input, cap/truncation, hidden evidence, conflicting notes, concurrent revision and rollback",
+        "Run core without genomic/ML tables; validate archived case guard",
+        "Re-run case/identity tests"
+      ],
+      "acceptance": [
+        "No silent truncation or scientific conclusion; comparison works without optional schema",
+        "Notes and evidence refs roll back atomically"
+      ],
+      "tests": [
+        "API-12",
+        "API-24",
+        "OPS-03",
+        "OPS-22"
+      ],
+      "operations": [],
+      "tables": [],
+      "task_id": "T-08.03",
+      "work_package": "WP-08",
+      "slice": "S2",
+      "depends_on": [
+        "T-08.02"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Create dispute schema",
+      "files": [
+        "app/modules/review/models.py",
+        "alembic/versions/<revision>_disputes.py",
+        "tests/integration/test_dispute_schema.py"
+      ],
+      "subtasks": [
+        "Create disputes then dispute_notes with same-case composite keys",
+        "Require at least two distinct note versions in transaction, immutable links",
+        "No resolution or winning note endpoint"
+      ],
+      "acceptance": [
+        "Cross-case and duplicate note refs rejected; insufficient refs fail without writes"
+      ],
+      "tests": [
+        "DB-10",
+        "DB-12"
+      ],
+      "operations": [],
+      "tables": [
+        "disputes",
+        "dispute_notes"
+      ],
+      "task_id": "T-09.01",
+      "work_package": "WP-09",
+      "slice": "S2",
+      "depends_on": [
+        "T-08.03"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Implement dispute APIs and tests",
+      "files": [
+        "app/modules/review/router.py",
+        "app/modules/review/service.py",
+        "app/modules/review/queries.py",
+        "app/modules/review/schemas.py",
+        "tests/integration/test_disputes.py",
+        "tests/contract/test_reviews.py"
+      ],
+      "subtasks": [
+        "List only permitted disputes/notes; create under writer scope, rights, locks and If-Match",
+        "Preserve dissent, increment case version and audit atomically",
+        "Test hidden refs, archive, stale ETag, forced failure and prior note history"
+      ],
+      "acceptance": [
+        "201 on valid distinct notes, no adjudication; invalid/foreign refs rejected",
+        "Dispute and all links roll back together; both viewpoints reconstructable"
+      ],
+      "tests": [
+        "API-04",
+        "API-05",
+        "API-11",
+        "API-12",
+        "OPS-03"
+      ],
+      "operations": [
+        "disputes",
+        "createDispute"
+      ],
+      "tables": [],
+      "task_id": "T-09.02",
+      "work_package": "WP-09",
+      "slice": "S2",
+      "depends_on": [
+        "T-09.01"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Create output schema",
+      "files": [
+        "app/modules/output/models.py",
+        "alembic/versions/<revision>_output.py",
+        "tests/integration/test_output_schema.py"
+      ],
+      "subtasks": [
+        "Create research_reports then disclosure_decisions with case consistency and append-only snapshots",
+        "Store only allowed source/attachment/note/dispute/link/correction references and limitations; exclude prediction content",
+        "Distinguish snapshot from disclosure assessment"
+      ],
+      "acceptance": [
+        "Report snapshot immutable; assessment references same report/case; no outbound artifact route"
+      ],
+      "tests": [
+        "DB-14"
+      ],
+      "operations": [],
+      "tables": [
+        "research_reports",
+        "disclosure_decisions"
+      ],
+      "task_id": "T-10.01",
+      "work_package": "WP-10",
+      "slice": "S2",
+      "depends_on": [
+        "T-09.02"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Implement internal report generation and read",
+      "files": [
+        "app/modules/output/router.py",
+        "app/modules/output/service.py",
+        "app/modules/output/queries.py",
+        "app/modules/output/schemas.py",
+        "tests/integration/test_reports.py"
+      ],
+      "subtasks": [
+        "Create report with If-Match and no request body; lock releases then case, capture current version without increment (REC-03)",
+        "Reauthorize all snapshot refs on list/detail; mark stale on case version or correction impact",
+        "Capture history refs and limitations; no raw copy, no ML result, no public link"
+      ],
+      "acceptance": [
+        "Three routes conform, snapshot remains unchanged on subsequent edits",
+        "Revoked referenced source hides report; stale detection and atomic audit verified"
+      ],
+      "tests": [
+        "DB-13",
+        "DB-14",
+        "API-10",
+        "API-11",
+        "API-13"
+      ],
+      "operations": [
+        "reports",
+        "createReport",
+        "report"
+      ],
+      "tables": [],
+      "task_id": "T-10.02",
+      "work_package": "WP-10",
+      "slice": "S2",
+      "depends_on": [
+        "T-10.01"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Implement separate disclosure assessment",
+      "files": [
+        "app/modules/output/router.py",
+        "app/modules/output/service.py",
+        "app/modules/output/schemas.py",
+        "tests/integration/test_disclosure.py"
+      ],
+      "subtasks": [
+        "Owner-only append assessment for audience/purpose; no If-Match and no version increment (REC-03)",
+        "Lock and recheck current unarchived case and all rights; 201 may represent denied/unknown",
+        "External disclosure always disabled; no download/share or export side effect"
+      ],
+      "acceptance": [
+        "201 denied/unknown as applicable, no bytes shared",
+        "Revoked rights/archived case/foreign owner rejected; no case version change"
+      ],
+      "tests": [
+        "DB-14",
+        "API-13",
+        "OPS-04"
+      ],
+      "operations": [
+        "assessDisclosure"
+      ],
+      "tables": [],
+      "task_id": "T-10.03",
+      "work_package": "WP-10",
+      "slice": "S2",
+      "depends_on": [
+        "T-10.02"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Execute critical research journey checkpoint",
+      "files": [
+        "tests/e2e/test_research_journey.py",
+        "tests/integration/test_reports.py",
+        "tests/integration/test_disclosure.py",
+        "tests/contract/test_output.py"
+      ],
+      "subtasks": [
+        "Extend S1 through identity, eligibility, comparison, note revisions, dispute, report, denied disclosure",
+        "Inject rights revocation, archive and transaction failure; verify history and no predictions in report",
+        "Record journey evidence; S2 gate still requires WP11"
+      ],
+      "acceptance": [
+        "Full research workflow passes on real PG; report is not authority to share",
+        "No scope or scientific promotion"
+      ],
+      "tests": [
+        "API-12",
+        "API-13",
+        "OPS-04",
+        "OPS-25"
+      ],
+      "operations": [],
+      "tables": [],
+      "task_id": "T-10.04",
+      "work_package": "WP-10",
+      "slice": "S2",
+      "depends_on": [
+        "T-10.03"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Implement descriptive overview",
+      "files": [
+        "app/modules/analytics/queries.py",
+        "app/modules/analytics/service.py",
+        "app/modules/analytics/router.py",
+        "app/modules/analytics/schemas.py",
+        "tests/integration/test_overview.py"
+      ],
+      "subtasks": [
+        "Query one authorized published release by exact purpose",
+        "Count source occurrences, distinct flagged source rows; preserve denominators and no biological uniqueness",
+        "Use bounded parameterized aggregates, rights before counts"
+      ],
+      "acceptance": [
+        "analyticsOverview matches baseline; known fixture denominator exact",
+        "Revoked/unknown release cannot leak counts"
+      ],
+      "tests": [
+        "DB-18",
+        "API-10",
+        "API-14"
+      ],
+      "operations": [
+        "analyticsOverview"
+      ],
+      "tables": [],
+      "task_id": "T-11.01",
+      "work_package": "WP-11",
+      "slice": "S2",
+      "depends_on": [
+        "T-05.04"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Verify dashboard and close S2 gate",
+      "files": [
+        "tests/integration/test_overview.py",
+        "tests/contract/test_analytics.py",
+        "tests/e2e/test_research_journey.py"
+      ],
+      "subtasks": [
+        "Test empty release, duplicates, overlapping flags, denied source and exact totals",
+        "Validate contract and run S2 journey plus overview after WP10 accepted",
+        "Record 31 P0 operations only if both WP10 and WP11 evidence accepted"
+      ],
+      "acceptance": [
+        "S2 gate requires WP10 AND WP11; dashboard alone not sufficient",
+        "No unmeasured performance claim"
+      ],
+      "tests": [
+        "OPS-22",
+        "DB-18"
+      ],
+      "operations": [],
+      "tables": [],
+      "task_id": "T-11.02",
+      "work_package": "WP-11",
+      "slice": "S2",
+      "depends_on": [
+        "T-11.01",
+        "T-10.04"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Implement membership lifecycle",
+      "files": [
+        "app/modules/research/router.py",
+        "app/modules/research/service.py",
+        "app/modules/research/queries.py",
+        "app/modules/research/schemas.py",
+        "tests/integration/test_membership.py"
+      ],
+      "subtasks": [
+        "Owner-only list/set/revoke; active known user only, no directory enumeration; owner implicit",
+        "Add/reactivate/change or revoke logically; increment version only on actual change, audit and lock/recheck",
+        "Verify revoked member immediately loses subsequent access, membership never grants source rights"
+      ],
+      "acceptance": [
+        "Three operations match baseline; stale/missing preconditions and cross-case rejected",
+        "Role changes/revocation preserved; no grant escalation"
+      ],
+      "tests": [
+        "API-03",
+        "API-04",
+        "API-05",
+        "OPS-09",
+        "OPS-10"
+      ],
+      "operations": [
+        "members",
+        "setMember",
+        "revokeMember"
+      ],
+      "tables": [],
+      "task_id": "T-12.01",
+      "work_package": "WP-12",
+      "slice": "S3",
+      "depends_on": [
+        "T-10.04",
+        "T-11.02"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Implement evidence detachment and history",
+      "files": [
+        "app/modules/research/router.py",
+        "app/modules/research/service.py",
+        "app/modules/research/queries.py",
+        "tests/integration/test_detach.py"
+      ],
+      "subtasks": [
+        "Owner-only logical detach with version, current rights and scoped attachment",
+        "Set paired removal metadata, increment case version, audit; keep original evidence and note/report refs",
+        "Reattach creates new occurrence; recheck report staleness and history"
+      ],
+      "acceptance": [
+        "204 on valid detach, no source or history deletion; foreign attachment denied",
+        "Concurrent/stale mutations rejected; old reports remain governed"
+      ],
+      "tests": [
+        "DB-11",
+        "DB-13",
+        "API-04",
+        "API-05",
+        "API-11"
+      ],
+      "operations": [
+        "detach"
+      ],
+      "tables": [],
+      "task_id": "T-12.02",
+      "work_package": "WP-12",
+      "slice": "S3",
+      "depends_on": [
+        "T-12.01"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Verify full membership/detach regression",
+      "files": [
+        "tests/integration/test_membership.py",
+        "tests/integration/test_detach.py",
+        "tests/e2e/test_research_journey.py",
+        "tests/contract/test_cases.py"
+      ],
+      "subtasks": [
+        "Test viewer, contributor, owner, unrelated admin and revoked members across every nested case read/write",
+        "Test rights revocation race, detach/re-attach, report stale and archive",
+        "Run all research regression and record four added operations"
+      ],
+      "acceptance": [
+        "No object-level permission bypass; prior note/report history intact",
+        "All applicable case contract tests pass"
+      ],
+      "tests": [
+        "OPS-09",
+        "OPS-10",
+        "OPS-25"
+      ],
+      "operations": [],
+      "tables": [],
+      "task_id": "T-12.03",
+      "work_package": "WP-12",
+      "slice": "S3",
+      "depends_on": [
+        "T-12.02"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Implement exact identifier search",
+      "files": [
+        "app/modules/evidence/router.py",
+        "app/modules/evidence/service.py",
+        "app/modules/evidence/queries.py",
+        "app/modules/evidence/schemas.py",
+        "tests/integration/test_identifier_search.py"
+      ],
+      "subtasks": [
+        "Filter release/purpose/namespace/raw_value as exact strings",
+        "Rights before result set, stable order/pagination, no biological equivalence",
+        "Test colliding/trailing-zero identifiers and missing/hidden scope"
+      ],
+      "acceptance": [
+        "identifierSearch matches contract; numeric input rejected where strict typed body applies; query text retained",
+        "Exact candidate search no guessed corrections"
+      ],
+      "tests": [
+        "DB-01",
+        "API-07",
+        "API-14"
+      ],
+      "operations": [
+        "identifierSearch"
+      ],
+      "tables": [],
+      "task_id": "T-13.01",
+      "work_package": "WP-13",
+      "slice": "S3",
+      "depends_on": [
+        "T-10.04",
+        "T-11.02"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Implement AST and quality distributions",
+      "files": [
+        "app/modules/analytics/router.py",
+        "app/modules/analytics/service.py",
+        "app/modules/analytics/queries.py",
+        "app/modules/analytics/schemas.py",
+        "tests/integration/test_distributions.py"
+      ],
+      "subtasks": [
+        "Use permitted published release, raw grouping and exact filters; null vs empty separate",
+        "Quality counts distinct rows per rule and overlapping groups with declared denominator",
+        "Bound group count 200; reject too broad scope instead of silently truncating denominator"
+      ],
+      "acceptance": [
+        "Two routes match contract, expected fixture totals and overlaps; forbidden release yields no counts",
+        "Broad groups fail explicitly; no normalized scientific categories invented"
+      ],
+      "tests": [
+        "DB-18",
+        "API-14",
+        "OPS-22"
+      ],
+      "operations": [
+        "astDistribution",
+        "qualityDistribution"
+      ],
+      "tables": [],
+      "task_id": "T-13.02",
+      "work_package": "WP-13",
+      "slice": "S3",
+      "depends_on": [
+        "T-13.01"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Verify analytics/search contract and regressions",
+      "files": [
+        "tests/integration/test_distributions.py",
+        "tests/integration/test_identifier_search.py",
+        "tests/contract/test_analytics.py",
+        "tests/contract/test_evidence.py"
+      ],
+      "subtasks": [
+        "Run mixed allowed/denied fixture, exact identifier and null/blank distribution tests",
+        "Check stable pagination and parameterized queries; document candidate query plan inspection",
+        "Re-run overview/evidence regression"
+      ],
+      "acceptance": [
+        "All three operations tested; no hidden counts or fabricated isolate statistics",
+        "Measured tuning only, no new cache or database"
+      ],
+      "tests": [
+        "API-10",
+        "API-14",
+        "OPS-22"
+      ],
+      "operations": [],
+      "tables": [],
+      "task_id": "T-13.03",
+      "work_package": "WP-13",
+      "slice": "S3",
+      "depends_on": [
+        "T-13.02"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Implement restricted audit retrieval",
+      "files": [
+        "app/modules/operations/router.py",
+        "app/modules/operations/service.py",
+        "app/modules/operations/queries.py",
+        "app/modules/operations/schemas.py",
+        "tests/integration/test_audit.py"
+      ],
+      "subtasks": [
+        "Restrict audit read to technical admin policy; filter/redact protected references and allowlisted fields",
+        "Stable paging; audit event data only, no raw AST/credentials/request bodies",
+        "Preserve append-only write policy and independent denial handling"
+      ],
+      "acceptance": [
+        "audit matches baseline; researcher denied; admin sees sanitized fields only",
+        "Runtime cannot modify/delete history, no hidden references exposed"
+      ],
+      "tests": [
+        "DB-19",
+        "API-21",
+        "OPS-15",
+        "OPS-26"
+      ],
+      "operations": [
+        "audit"
+      ],
+      "tables": [],
+      "task_id": "T-14.01",
+      "work_package": "WP-14",
+      "slice": "S3",
+      "depends_on": [
+        "T-10.04",
+        "T-11.02"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Verify P0 completion gate",
+      "files": [
+        "tests/contract/test_baseline.py",
+        "tests/integration/test_audit.py",
+        "docs/evidence/p0_coverage.json"
+      ],
+      "subtasks": [
+        "Run audit access, canary secret and failed audit write tests",
+        "Reconcile 39 P0 operations against implemented routes, 24 core tables against migration chain; no P1 completion claim",
+        "Verify local WP14 exit evidence; RG-04/G1 join requires WP12/WP13/WP14 all accepted before WP15, enforced by T-15.01 predecessors (not an extra predecessor of WP14)"
+      ],
+      "acceptance": [
+        "All P0 routes present and applicable local checks pass or scope reported incomplete",
+        "WP15 still mandatory; do not count route existence as release"
+      ],
+      "tests": [
+        "OPS-15",
+        "OPS-25"
+      ],
+      "operations": [],
+      "tables": [],
+      "task_id": "T-14.02",
+      "work_package": "WP-14",
+      "slice": "S3",
+      "depends_on": [
+        "T-14.01"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Run full applicable contract and database validation",
+      "files": [
+        "tests/contract/test_baseline.py",
+        "tests/integration/",
+        "docs/evidence/contract_diff.json",
+        "docs/evidence/test_results.xml"
+      ],
+      "subtasks": [
+        "Use approved semantic OpenAPI 3.1 validator, compare producer-generated contract including methods/DTOs/security/error behavior; record discrepancies; verify 400 query >4096 bytes, 413 body >65536 bytes, 422 invalid DTO and no side effects; record ingress 413 may lack JSON; consumer mismatch blocks integrated label",
+        "Run real PostgreSQL migrations, constraints, grants, full unit/integration/contract/E2E and concurrency revocation tests",
+        "Validate 42-operation mapping including guarded P1 vs implemented P0; no fabricated 200"
+      ],
+      "acceptance": [
+        "Actual test commands/exits and commit recorded; critical contract/integrity mismatch blocks release",
+        "39 P0 accepted for full label; conditional/Governance statuses separate"
+      ],
+      "tests": [
+        "DB-15",
+        "API-06",
+        "API-22",
+        "OPS-23"
+      ],
+      "operations": [],
+      "tables": [],
+      "task_id": "T-15.01",
+      "work_package": "WP-15",
+      "slice": "G1",
+      "depends_on": [
+        "T-12.03",
+        "T-13.03",
+        "T-14.02"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Verify failure isolation and security release controls",
+      "files": [
+        "tests/integration/test_failure_modes.py",
+        "tests/support/fake_runner.py",
+        "tests/integration/test_http_guards.py",
+        "docs/evidence/security_results.md",
+        "app/modules/ml/adapter.py",
+        "app/modules/ml/service.py",
+        "app/modules/ml/schemas.py (if necessary)",
+        "tests/support/ (isolated synthetic optional-schema fixture or test-only revision)",
+        "docs/evidence/ml_boundary_results.md"
+      ],
+      "subtasks": [
+        "Inject DB outage, pool/lock timeout, audit failure, denied source and oversized/chunked body; verify sanitize/rollback",
+        "Implement reusable actual application orchestration and process adapter: strict ordered feature validation, fixed executable/argv without shell or DB credentials, bounded JSON, 15s deadline, 32KiB output, max one invocation, process-tree cleanup, capacity recovery, error mapping, no fallback. Test released disabled profile without optional tables; exercise actual shared path with trusted synthetic executable via test-only injection.",
+        "In a separately authorized isolated synthetic test DB, provision only the two optional schema specifications via test-only fixture/revision matching dictionary for persistence oracle. Revalidate session/membership/rights/case version/model under release→case→child lock order after runner returns; no DB transaction during wait. Test hang/crash/oversize/malformed output, invalid/target/all-missing inputs and revocation/version changes. Assert no returned/persisted prediction or success audit on failure; repeat affected contract/regression after code change; no released test bypass."
+      ],
+      "acceptance": [
+        "All applicable original security and failure checks plus DB-16, API-16/17/18 and OPS-19/20 pass on actual shared orchestration with separate disabled-profile evidence, real process cleanup/capacity recovery and SQL persistence oracle; absent seam/schema/evidence is BLOCKED, not PASS.",
+        "No real Joblib, fake prediction path, optional migrations or optional tables in delivered core; test injection unreachable in released app. Unresolved required scenario prevents RG-05; rerun affected tests on final commit."
+      ],
+      "tests": [
+        "DB-16",
+        "API-15",
+        "API-16",
+        "API-17",
+        "API-18",
+        "API-21",
+        "OPS-13",
+        "OPS-14",
+        "OPS-15",
+        "OPS-18",
+        "OPS-19",
+        "OPS-20",
+        "OPS-24",
+        "OPS-25",
+        "OPS-26"
+      ],
+      "operations": [],
+      "tables": [],
+      "task_id": "T-15.02",
+      "work_package": "WP-15",
+      "slice": "G1",
+      "depends_on": [
+        "T-15.01"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Verify recovery, reproducibility and bounded performance",
+      "files": [
+        "scripts/backup.py (or documented CLI)",
+        "scripts/restore.py (or documented CLI)",
+        "tests/integration/test_recovery.py",
+        "tests/performance/test_baseline.py",
+        "docs/evidence/recovery.md",
+        "docs/evidence/performance.json",
+        "README.md"
+      ],
+      "subtasks": [
+        "Use pg_dump/pg_restore authorized synthetic backup to new DB; record artifact hash/schema/commit, invalidate restored sessions",
+        "Verify counts, duplicates, refs/history, grants and startup; never overwrite working DB",
+        "Execute bounded synthetic workload subject to approved host; record p50/p95, failures, CPU/RAM and query plans; no invented SLO",
+        "Reproduce clean install/start from lock; scan dependencies and relevant high-risk findings"
+      ],
+      "acceptance": [
+        "Actual restore + integrity checks and old-session rejection demonstrated",
+        "Real test evidence and resource measurements recorded; no release if critical issue"
+      ],
+      "tests": [
+        "DB-15",
+        "DB-18",
+        "OPS-16",
+        "OPS-17",
+        "OPS-22",
+        "OPS-27"
+      ],
+      "operations": [],
+      "tables": [],
+      "task_id": "T-15.03",
+      "work_package": "WP-15",
+      "slice": "G1",
+      "depends_on": [
+        "T-15.02"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Assemble delivery evidence and disposition",
+      "files": [
+        "docs/evidence/release_report.md",
+        "docs/evidence/acceptance_status.csv",
+        "docs/evidence/actual_coverage.json",
+        "README.md"
+      ],
+      "subtasks": [
+        "Consolidate all 73 DB/API/OPS scenarios with actual pass/fail/not_run/blocked and artifact references; no automatic pass",
+        "If FE supplied, validate actual consumer cookie/origin/CSRF/ETag/errors; else producer-only label; reconcile oversized-query 400 and potentially non-JSON ingress 413 with actual consumer",
+        "Record original authority gates unresolved, governance studies not executed; partial delivery only with explicit owner approval and applicable tests",
+        "Declare GO/NO-GO with exact commit, setup and known gaps; freeze new features before protected window; ensure all required evidence, including contract diff and regression after T-15.02, matches final candidate commit; rerun affected suites before acceptance"
+      ],
+      "acceptance": [
+        "No critical unresolved security/integrity failure, minimum BE05 gates met for declared scope",
+        "If incomplete, honest partial/no-go; no public/clinical/real data or ML claim"
+      ],
+      "tests": [
+        "API-22",
+        "OPS-23",
+        "OPS-28",
+        "OPS-29"
+      ],
+      "operations": [],
+      "tables": [],
+      "task_id": "T-15.04",
+      "work_package": "WP-15",
+      "slice": "G1",
+      "depends_on": [
+        "T-15.03"
+      ],
+      "status": "NOT_STARTED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Resolve independent ML activation gates",
+      "files": [
+        "docs/ml/activation_evidence.md",
+        "docs/ml/runtime_manifest.json",
+        "ml_runner/requirements.lock (proposed name)"
+      ],
+      "subtasks": [
+        "HOLD until WP15 accepted and explicit independent authorization; verify artifact supplier, trust and hash without deserialization",
+        "Resolve compatible dependency/runtime and actual feature/class order, approved scientific coverage/use, rights, OS isolation",
+        "Record controlled load plan and separate release criteria; no inherited DB creds/network"
+      ],
+      "acceptance": [
+        "All gates evidenced and separately approved before deserialization",
+        "Any unresolved item keeps genuine ML disabled; no impact on core"
+      ],
+      "tests": [
+        "OPS-21"
+      ],
+      "operations": [],
+      "tables": [],
+      "task_id": "T-16.01",
+      "work_package": "WP-16",
+      "slice": "S4",
+      "depends_on": [
+        "T-15.04"
+      ],
+      "status": "BLOCKED_GATED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Implement optional model persistence and contract",
+      "files": [
+        "app/modules/ml/models.py",
+        "alembic/versions/<revision>_ml.py",
+        "app/modules/ml/schemas.py",
+        "app/modules/ml/service.py",
+        "app/modules/ml/router.py",
+        "tests/integration/test_ml_registry.py"
+      ],
+      "subtasks": [
+        "Create model_versions then predictions optional migration only after clearance; test-only optional schema in WP15 is not a production migration; verify actual migration independently",
+        "Model metadata permitted; strict ordered 31-feature contract, S/I/R/null, user_asserted only, no target leakage; do not invent missing coverage thresholds; reuse shared validation from T-15.02, reconcile verified artifact metadata without weakening gates",
+        "Implement models and predictions reads; no prediction when unavailable or unapproved"
+      ],
+      "acceptance": [
+        "Two optional tables match dictionary; no genomic table; core still works without optional revision",
+        "Only permitted registry/history; disabled returns documented state"
+      ],
+      "tests": [
+        "DB-16",
+        "API-15",
+        "API-16"
+      ],
+      "operations": [
+        "models",
+        "predictions"
+      ],
+      "tables": [
+        "model_versions",
+        "predictions"
+      ],
+      "task_id": "T-16.02",
+      "work_package": "WP-16",
+      "slice": "S4",
+      "depends_on": [
+        "T-16.01"
+      ],
+      "status": "BLOCKED_GATED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Implement isolated bounded inference",
+      "files": [
+        "ml_runner/main.py",
+        "app/modules/ml/adapter.py",
+        "app/modules/ml/service.py",
+        "app/modules/ml/router.py",
+        "tests/integration/test_inference.py",
+        "tests/support/fake_runner.py"
+      ],
+      "subtasks": [
+        "Reuse verified shared application orchestration and bounded adapter from T-15.02; integrate approved fixed executable and read-only verified artifact, no shell/user paths/DB creds; independently verify OS isolation.",
+        "Bound timeout 15s, output 32KiB, one concurrent run; terminate process tree, validate JSON/class/scores; no fallback; rerun actual runner limits/cleanup in gated environment",
+        "Verify authorization/eligibility/If-Match before runner, no DB transaction held, recheck membership/rights/version/model/session under locks after; only successful prediction + audit, no case version increment; repeat shared boundary assertions against production migration and actual approved runtime"
+      ],
+      "acceptance": [
+        "infer 201 only after authorized valid result, separate from AST; invalid input 422, unavailable 503 as contract",
+        "Crash/timeout/revocation yields no result or persisted prediction; capacity released"
+      ],
+      "tests": [
+        "DB-16",
+        "DB-17",
+        "API-16",
+        "API-17",
+        "API-18",
+        "API-19",
+        "OPS-19",
+        "OPS-20"
+      ],
+      "operations": [
+        "infer"
+      ],
+      "tables": [],
+      "task_id": "T-16.03",
+      "work_package": "WP-16",
+      "slice": "S4",
+      "depends_on": [
+        "T-16.02"
+      ],
+      "status": "BLOCKED_GATED",
+      "execution_authorized": false
+    },
+    {
+      "title": "Verify genuine model extension and separate release",
+      "files": [
+        "tests/integration/test_inference.py",
+        "tests/contract/test_ml.py",
+        "docs/ml/verification.md",
+        "docs/evidence/ml_release_report.md"
+      ],
+      "subtasks": [
+        "After trust gates verify artifact feature columns/classes and golden outputs under approved locked environment",
+        "Execute failure tests and real approved inference; compare known outputs, preserve scientific limitations/low I recall and no clinical claim; explicitly repeat all six shared-boundary scenarios DB-16, API-16/17/18 and OPS-19/20 against gated runtime and actual optional migration; test-only failures do not establish genuine inference",
+        "Re-run core regression, issue separate extension readiness decision; no predictions in baseline report"
+      ],
+      "acceptance": [
+        "Evidence of actual model invocation and exact version/feature order; no fallback",
+        "Independent approval and test evidence required; otherwise HOLD"
+      ],
+      "tests": [
+        "DB-17",
+        "API-19",
+        "OPS-21"
+      ],
+      "operations": [],
+      "tables": [],
+      "task_id": "T-16.04",
+      "work_package": "WP-16",
+      "slice": "S4",
+      "depends_on": [
+        "T-16.03"
+      ],
+      "status": "BLOCKED_GATED",
+      "execution_authorized": false
+    }
+  ]
+}

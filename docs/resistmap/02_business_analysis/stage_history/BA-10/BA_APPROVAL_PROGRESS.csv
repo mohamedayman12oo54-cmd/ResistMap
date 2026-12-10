@@ -1,0 +1,14 @@
+Stage,Status,Evidence,Limitations,Implementation_Authorization
+Product Discovery,OWNER_APPROVED_DOCUMENTARY_BASELINE,Earlier explicit owner approval,No clinical/scientific/data-rights permission,NO
+BA-01,OWNER_APPROVED_CONDITIONAL,Explicit owner approval,Handoff not real-world validation,NO
+BA-02,OWNER_APPROVED_CONDITIONAL,Explicit owner approval,"Elicitation planned, not performed",NO
+BA-03,OWNER_APPROVED_CONDITIONAL,Explicit owner approval,Desk-derived As-Is not institutionally proven,NO
+BA-04,OWNER_APPROVED_CONDITIONAL,Explicit owner approval,Data schema/policies/AI decisions not approved,NO
+BA-05,OWNER_APPROVED_CONDITIONAL,Explicit owner approval,Candidate rules not implementation policies,NO
+BA-06,OWNER_APPROVED_CONDITIONAL,Explicit owner approval,"Needs, value and savings not field-tested",NO
+BA-07,OWNER_APPROVED_CONDITIONAL,Explicit owner approval and subsequent documentation signoff,No final option or build decision,NO
+BA-08,OWNER_APPROVED_CONDITIONAL,Explicit owner approval,66 candidate requirements not approved for implementation,NO
+BA-09,OWNER_APPROVED_CONDITIONAL,Explicit current-turn owner approval,Documentary review; actual validation and corrections outstanding,NO
+BA-10,DRAFT_AWAITING_OWNER_APPROVAL,BA10 authorized in current turn; not yet accepted,Business priority rankings and governance rights not approved,NO
+BA-11,NOT_STARTED,Separate future approval required,No BA handoff/baseline,NO
+System Design,NOT_STARTED,Separate future approval required,Not authorized,NO

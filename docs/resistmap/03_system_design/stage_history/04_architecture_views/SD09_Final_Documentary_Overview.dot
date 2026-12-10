@@ -1,0 +1,16 @@
+digraph G {
+ graph [rankdir=TB, bgcolor="#F7F4EC", pad="0.3", nodesep="0.4", ranksep="0.55", splines=ortho, fontname="DejaVu Sans"];
+ node [shape=box,style="rounded,filled", color="#85344A", fillcolor="#fffefa", fontname="DejaVu Sans",fontsize=12,margin="0.17,0.13"];
+ edge [color="#8A7867", arrowsize=0.65, penwidth=1.1];
+ root [label="ResistMap: research-only evidence support\nDocumentary design / no product selected", fillcolor="#5C1A2A",fontcolor="white"];
+ options [label="Compare permitted real tasks and outcomes\nO0 / I1 / M1 — fair baseline, no-build valid",fillcolor="#f3e8d9"];
+ o0 [label="O0: existing tools + SOP + notebook\nindependent no-build candidate"];
+ i1 [label="I1: minimal verified O0 gap repair\nno assumed feature"];
+ m1 [label="M1: conditional evidence-first workbench\nsix LOGICAL concerns, not services"];
+ hold [label="GATES: rights · identity · AST · users · option · QA · ops\n12 source holds; 66 requirements not approved",fillcolor="#F8E0E0",color="#A13C3C"];
+ release [label="Implementation: NO-GO\nM2 blocked; Track B deferred",fillcolor="#F2D6D6",color="#A13C3C"];
+ root -> options;
+ options -> {o0 i1 m1};
+ {o0 i1 m1} -> hold;
+ hold -> release [label="Not closed",fontname="DejaVu Sans",fontsize=10];
+}

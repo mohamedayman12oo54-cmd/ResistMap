@@ -1,0 +1,14 @@
+Ref_ID,Resource,File_or_URL,Basis,Caveat
+BA10-S01,BA08 requirements baseline candidate,historical_source_snapshots/BA08_REQUIREMENTS_REGISTER.csv,RAW_ORIGINAL_SNAPSHOT,All draft; none approved for build
+BA10-S02,BA08 requirement traceability,historical_source_snapshots/BA08_REQUIREMENTS_TRACEABILITY.csv,RAW_ORIGINAL_SNAPSHOT,"Links are structural, not claims of source validity"
+BA10-S03,BA09 66-item verification review,historical_source_snapshots/BA09_PER_REQUIREMENT_VERIFICATION.csv,RAW_ORIGINAL_SNAPSHOT,Review only; real validation not executed
+BA10-S04,BA09 proposed change requests,historical_source_snapshots/BA09_DRAFT_CHANGE_PROPOSALS.csv,RAW_ORIGINAL_SNAPSHOT,39 proposals; unapplied
+BA10-S05,BA09 inherited open issues,historical_source_snapshots/BA09_OPEN_ISSUES.csv,RAW_ORIGINAL_SNAPSHOT,139 records with source statuses preserved
+BA10-S06,BA06 needs and evidence status,historical_source_snapshots/BA06_BUSINESS_NEEDS_REGISTER.csv,RAW_ORIGINAL_SNAPSHOT,"Candidate unmet needs, not validated user demand"
+BA10-S07,BA06 gaps outcomes metrics,historical_source_snapshots/BA06_GAP_AND_LIMITATION_REGISTER.csv;historical_source_snapshots/BA06_OUTCOME_AND_VALUE_MAP.csv;historical_source_snapshots/BA06_IMPACT_MEASUREMENT_PLAN.csv,RAW_ORIGINAL_SNAPSHOT,No observed benefits or baselines
+BA10-S08,BA07 future state and solution alternatives,historical_source_snapshots/BA07_FUTURE_STATE_OUTCOME_REGISTER.csv;historical_source_snapshots/BA07_SOLUTION_OPTION_REGISTER.csv,RAW_ORIGINAL_SNAPSHOT,O0 may win; I1 candidate; M1 not approved for build; M2 blocked; Track B deferred
+BA10-S09,BA05 draft scientific and candidate rules,historical_source_snapshots/BA05_BUSINESS_RULE_REGISTER.csv,RAW_ORIGINAL_SNAPSHOT,Do not translate external scientific facts into institutional policies
+BA10-S10,BA09 conflicts and validation protocols,historical_source_snapshots/BA09_POTENTIAL_CONFLICTS_AND_DEPENDENCIES.csv;historical_source_snapshots/BA09_VALIDATION_EXECUTION_PLAN.csv,RAW_ORIGINAL_SNAPSHOT,Validation planned not executed; conflict review not factual contradiction
+BA10-S11,Business Analysis Skill v1.0.0,Business-Analysis-Skill.md (provided in context),USER_SUPPLIED_METHOD,Adaptive guide; not an authority to decide policy
+BA10-S12,IIBA Requirements and Designs Life Cycle Management,https://www.iiba.org/knowledgehub/the-business-analysis-standard/5-applying-business-analysis-tasks/5-3-business-analysis-knowledge-areas/requirements-and-designs-life-cycle-management/,EXTERNAL_OFFICIAL_WEB,Trace maintain prioritize assess changes approve; not a domain-specific authorization
+BA10-S13,IIBA Understanding Requirements and Designs,https://www.iiba.org/knowledgehub/the-business-analysis-standard/4-implementing-business-analysis/4-4-understanding-requirements-and-designs/,EXTERNAL_OFFICIAL_WEB,"Bidirectional relationships are for trace/impact, not proof of user value"

@@ -1,0 +1,6 @@
+﻿Option,Historical_Origin,BA08_Treatment,Status,Authorization_For_Implementation,Required_Next_Decision
+O0,PD/BA07 mandatory competitor,Reference procedure and fair no-build test,REAL_OPTION_NOT_TESTED,NO,Product Owner after real study
+I1,BA07 limited-process candidate,"Alternative option, not assumed software feature",CANDIDATE_NOT_SELECTED,NO,Product Owner after measured gap
+M1,PD06/BA07 provisional direction,Candidate conditional functional requirements only,PROVISIONAL_NOT_SELECTED_FOR_BUILD,NO,Product Owner after user/domain/data gates
+M2,Original proposal prediction core,Not in BA08 active functional requirements,BLOCKED_PENDING_AI_DATA_DOMAIN,NO,AI/Data + microbiologist + owner
+Track B,Original proposal surveillance,Not in BA08 active functional requirements,DEFERRED_SEPARATE,NO,Surveillance/data expert + owner

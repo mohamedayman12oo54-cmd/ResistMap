@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-05",
+  "package": "RM-BA04-v0.1",
+  "status": "Awaiting explicit Product Owner review; BA05 not started",
+  "previous_gates": "BA01 approved, BA02 conditional approved, BA03 conditional approved",
+  "table_rows": {
+    "BA04_OPEN_ISSUES.csv": 49,
+    "BA_APPROVAL_PROGRESS.csv": 5,
+    "CONCEPTUAL_RELATIONSHIPS.csv": 13,
+    "DATA_QUALITY_AND_PROVENANCE_CONTROLS.csv": 16,
+    "FIELD_SEMANTICS_DICTIONARY.csv": 57,
+    "INFORMATION_AUTHORITY_AND_USE.csv": 11,
+    "INFORMATION_OBJECT_REGISTER.csv": 23,
+    "SOURCE_INDEX.csv": 27,
+    "SOURCE_TO_REPORT_INFORMATION_GATES.csv": 9
+  },
+  "inherited_issues": 32,
+  "new_issues": 17,
+  "total_open_issues": 49,
+  "links": "all local markdown links resolved",
+  "data_extraction": "NOT PERFORMED",
+  "interviews": "NOT PERFORMED",
+  "AI_Data_or_biological_signoff": "NOT OBTAINED",
+  "rights_clearance": "NOT OBTAINED",
+  "clinical_or_surveillance_use": "NOT APPROVED",
+  "source_docs": "Official external pages and previous ResistMap artifacts; no fresh original dataset audit"
+}

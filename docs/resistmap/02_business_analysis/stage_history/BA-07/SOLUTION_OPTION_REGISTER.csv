@@ -1,0 +1,6 @@
+Option_ID,Description,Scope,Potential_Benefit_Hypothesis,Uncertainty_or_Harm,Decision_Status
+O0,Existing tools + strong SOP and reproducible Notebook,Mandatory no-build baseline; no software platform assumed,"Existing tool familiarity, less new platform burden",Manual reconciliation may persist; must measure,Owner-approved comparator; not validated
+I1,"Narrow SOP improvement, template or limited integration",Option hypothesis only; not owner-chosen MVP,Targeted change may address residual gap,May duplicate tools; interface/version and rights risks,New candidate; requires residual-gap proof
+M1,Provisional evidence-first research workbench,Owner-approved provisional exploration direction,May unify provenance and qualified review,"New cost, governance, maintenance and false-confidence risk",NOT implementation-approved
+M2,M1 plus predictive research capability,Future blocked option,Would explore AI prediction under separate study,"Labels, identity, model and generalization unapproved",BLOCKED_AI_DATA_BIOLOGY
+TB,Track B longitudinal surveillance/early warning,Separate deferred hypothesis,Possible future surveillance workflow,"Representativeness, denominator, false alert, governance unproven",DEFERRED_SEPARATE_TRACK

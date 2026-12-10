@@ -1,0 +1,58 @@
+﻿Field_ID,Object,Field_Candidate,Business_Definition,Value_Type,Provenance_Type,Caution_or_Unknown,Object_ID,Evidence_Source_IDs,Current_Status
+F001,Source Dataset,source_name_original,Name of provider or dataset,Text,As-is,Required to trace origin,INFO-01,W13,Documented class; record TBD
+F002,Source Dataset,release_version,Provider-defined exact version or snapshot,Text/version,As-is,Unknown if not reported,INFO-01,W13,TBD per-source
+F003,Source Dataset,retrieved_at,UTC/local extraction timestamp with timezone,Timestamp,Recorded by audit,Not filled until real retrieval,INFO-01,D05,Proposed metadata
+F004,Source Dataset,file_checksum,Hash of exactly used bytes and hash algorithm,Text,Recorded by audit,Not generated for raw source,INFO-01,D05,Proposed metadata
+F005,Biological Isolate,source_isolate_id,Submitted isolate/strain identifier verbatim,Text,As-is,May not be globally unique,INFO-04,D05,Undetermined
+F006,Biological Isolate,source_taxon_original,Organism as named by source,Text,As-is,Do not replace with inferred species,INFO-04,W01,Documented data type
+F007,Biological Isolate,taxon_validation_status,"Species confirmation method, reviewer and status",Status/ref,Derived review,Unknown until QC,INFO-04,D05,TBD
+F008,Specimen Context,specimen_type_original,"Specimen/source type, if permitted",Text,As-is,"May be sensitive, absent",INFO-05,W12,Optional
+F009,Specimen Context,collection_date_raw,Original submitted collection date/precision,Text/date,As-is,May be partial/unknown/ambiguous,INFO-05,W01,Optional
+F010,Specimen Context,collection_geography_raw,Geography at available permitted granularity,Text,As-is,Not representative of population,INFO-05,W08,Optional
+F011,Specimen Context,laboratory_or_site,Original institutional code if allowed,Text,As-is,No verified site in Arcadia cohort,INFO-05,D05,Unavailable/blocked
+F012,Identifier Crosswalk,id_namespace,Namespace e.g. BioSample/Assembly/SRA/provider,Enum/text,Record source namespace,Required to interpret alias,INFO-06,W03,Proposed
+F013,Identifier Crosswalk,id_value_original,Exact external identifier,Text,As-is,Do not strip version suffix,INFO-06,W03,Proposed
+F014,Identifier Crosswalk,mapping_evidence,"Source file,row,version and mapping method",Reference,Audit,Unverified without raw tables,INFO-06,D05,Blocked for join claim
+F015,Identifier Crosswalk,mapping_cardinality,1:1/1:n/n:1/n:m/missing/conflict,Enum candidate,Audit,Do not assume 1:1,INFO-06,D05,Proposed
+F016,Sequence Asset,sra_experiment,SRA experiment accession as submitted,Text,As-is,Can have multiple runs,INFO-07,W03,Conditional availability
+F017,Sequence Asset,sra_run,SRA run accession as submitted,Text,As-is,Run count != isolate count,INFO-07,W03,Conditional availability
+F018,Sequence Asset,assembly_accession_version,Versioned assembly identifier,Text,As-is,Asset may differ from FASTQ,INFO-07,W03,Conditional availability
+F019,Sequence Asset,input_artifact_type,"FASTQ, assembly, VCF, precomputed table",Enum candidate,Descriptive,Cannot infer valid genome QC,INFO-07,W13,Proposed
+F020,Sequence Quality,qc_method_version,Specific quality method and version,Text/ref,Source or newly assessed,No QC run performed,INFO-08,D05,Unknown
+F021,Sequence Quality,qc_measure_value_raw,Original reported quality metric,Text/number,As-is,Not scientific threshold,INFO-08,D05,Unknown
+F022,AST Test Event,ast_record_id_original,Submitted test row/event ID,Text,As-is,Record may be duplicate,INFO-09,W01,Per-source
+F023,AST Test Event,ast_method_original,Broth microdilution/disk/other source term,Text,As-is,May be missing,INFO-09,W01,Per-source
+F024,AST Test Event,test_date_raw,Date of AST if available; distinct from collection,Text/date,As-is,Missing != collection date,INFO-09,W01,Optional
+F025,AST Test Event,interpretive_standard_original,EUCAST/CLSI/other source value,Text,As-is,Missing cannot be assumed,INFO-09,W01,Per-source
+F026,AST Test Event,standard_edition_raw,Exact original version/edition,Text,As-is,May be absent even if family known,INFO-09,W06,Optional
+F027,AST Measurement,antibiotic_name_original,"Exact submitted drug, including combinations",Text,As-is,Never silently map to base drug,INFO-10,W01,Per-record
+F028,AST Measurement,measurement_channel,MIC or zone or other,Enum candidate,As-is / source type,Do not treat them as interchangeable,INFO-10,W01,Per-record
+F029,AST Measurement,mic_text_raw,"Raw original MIC, including comparator/sign",Text,As-is,"Preserve >, >=, <, <= as supplied",INFO-10,D05,Per-record
+F030,AST Measurement,mic_operator,"Parsed comparator >,>=,<,<=,=",Enum candidate,Derived candidate,No policy to overwrite original,INFO-10,D05,Requires review
+F031,AST Measurement,mic_value_number,Parsed number only if unambiguous,Decimal,Derived candidate,Not all raw entries parsable,INFO-10,W01,Requires audit
+F032,AST Measurement,mic_unit_original,Original MIC unit e.g. mg/L,Text,As-is,Unit missing => unknown,INFO-10,W01,Per-record
+F033,AST Measurement,zone_diameter_mm,"Disk diffusion measurement, if sourced",Number,As-is,Different evidence from MIC,INFO-10,W01,Per-record
+F034,AST Interpretation,category_original,Raw submitted S/I/R/SDD/etc,Text,As-is,Never silently binarize,INFO-11,W05,Per-record
+F035,AST Interpretation,standard_interpretation_context,"Source clinical breakpoint family, edition, organism/drug applicability",Reference,As-is if known,Unknown when not provided,INFO-11,W06,TBD
+F036,Antimicrobial Agent,drug_normalized_candidate,Optional harmonized label with mapping version,Text,Derived candidate,Not an approved synonym policy,INFO-13,D05,Blocked for interpretation
+F037,Genomic Run,caller_name_version,Name and exact version of genomic analysis tool,Text,As-is,May be missing for precomputed outputs,INFO-14,W09,Per-output
+F038,Genomic Run,reference_database_version,Name/date/version of reference DB,Text,As-is,May affect evidence calls,INFO-14,W09,Per-output
+F039,Genomic Run,input_sequence_reference,Exact input asset and version,Ref,Lineage,Might not be externally accessible,INFO-14,W09,Per-output
+F040,Genomic Finding,finding_type,Gene presence/mutation/other method type,Text/enum,As-is,Not AST category,INFO-15,W09,Per-output
+F041,Genomic Finding,reference_accession,Gene/variant DB accession,Text,As-is,Allele specificity depends on method,INFO-15,W10,Per-output
+F042,Genomic Finding,detection_tier,Tool category e.g. Perfect/Strict/Loose,Text,As-is,Not probability or phenotype,INFO-15,W11,Per-output
+F043,Genomic Finding,sequence_identity,Tool-reported identity with denominator/units,Number/Text,As-is,Not confidence of patient outcome,INFO-15,W09,Optional
+F044,Genomic Finding,coverage_percent,Tool-reported coverage with its definition,Number/Text,As-is,Metric definition varies,INFO-15,W09,Optional
+F045,Research Case,case_question,"Scientific research question, organism/drug scope",Text,Proposed,Not an approved application field,INFO-16,D00,M1 hypothesis
+F046,Research Case,eligibility_status,Permitted/blocked/unknown pending authority,Status,Proposed,Cannot grant permission by writing it,INFO-16,BA02,M1 hypothesis
+F047,Research Case,comparability_disposition,Candidate comparable/not comparable/insufficient evidence,Status,Proposed expert interpretation,No approved logic or owner,INFO-16,BA03,M1 hypothesis
+F048,Review Opinion,reviewer_identity_and_scope,Author identity and authorized expertise,Ref,Proposed,Role permission not verified,INFO-18,BA02,M1 hypothesis
+F049,Review Opinion,opinion_text,Attributed conclusion with uncertainty/limitations,Text,Proposed,Does not overwrite lab record,INFO-18,D00,M1 hypothesis
+F050,Review Opinion,opinion_timestamp_version,When opinion was recorded and changed,Timestamp+version,Proposed,Policy for correction/revocation unknown,INFO-18,BA02,M1 hypothesis
+F051,Research Report,source_snapshot_manifest,Evidence included and versions used,List/ref,Proposed,Not necessarily redistributable,INFO-19,D08,M1 hypothesis
+F052,Research Report,allowed_recipient_scope,Audience/copy/upload permission for output,Decision/ref,Proposed,Rights holder authorization missing,INFO-19,BA02,Blocked for export
+F053,Transformation,transformation_version,"Named mapping, input/output hashes and software versions",Text/ref,Proposed,No live pipeline audit,INFO-20,D05,M1 candidate
+F054,Prediction Result,predicted_target_and_score,Model output target and definition,Conditional,Generated future,No trained model or approved label,INFO-21,D05,M2 blocked
+F055,Surveillance Cohort,population_denominator,Valid eligible population count or patient denominator,Integer+definition,Future source,Not available/validated in Arcadia,INFO-22,W12,Track B deferred
+F056,Surveillance Cohort,time_window_site,Site/population period and specimen case mix,Ref,Future source,Geography != institution/site,INFO-22,W12,Track B deferred
+F057,BV-BRC Source Evidence,evidence_type_original,Source original evidence kind: Phenotype/AMR Panel/Computational Prediction/Comment or equivalent,Text / source enum,As-is,Different kinds cannot be treated as all laboratory AST,INFO-09,W17,Required to audit source eligibility; actual rows not inspected

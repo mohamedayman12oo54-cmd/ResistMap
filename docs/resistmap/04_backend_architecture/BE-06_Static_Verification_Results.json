@@ -1,0 +1,47 @@
+{
+  "upstream_manifest_entries": 35,
+  "nested_archive_entries": 243,
+  "tables": 27,
+  "columns": 220,
+  "table_phases": {
+    "P0": 24,
+    "GATED": 1,
+    "P1": 2
+  },
+  "owners": {
+    "access": 2,
+    "evidence": 11,
+    "identity": 2,
+    "research": 3,
+    "review": 4,
+    "output": 2,
+    "operations": 1,
+    "ml": 2
+  },
+  "simple_fk_targets_checked": 45,
+  "erd_entities": 27,
+  "operations": 42,
+  "paths": 34,
+  "schemas": 56,
+  "local_refs_resolved": 583,
+  "operation_id_duplicates": 0,
+  "ops_scenarios": 29,
+  "ops_priority": {
+    "P0": 26,
+    "P1 gated": 1,
+    "Governance": 2
+  },
+  "inherited_quality_scenarios": 16,
+  "related_db_api_refs": 38,
+  "requirements": 66,
+  "m1_functional_design_mappings": 25,
+  "authority_gates": 12,
+  "expected_ml_features": 31,
+  "model_data_rows": 5371,
+  "validation_limit": "Static checks only; no full OpenAPI semantic validator installed; no SQL execution, migrations, live API, security, FE or model test.",
+  "original_requirements_byte_equal_between_BA_and_SD": true,
+  "authority_gates_byte_equal_between_BA_and_SD": true,
+  "ml_feature_nonmissing_counts_and_observed_categories_rechecked": true,
+  "planned_acceptance_scenarios_total": 73,
+  "all_test_execution_claims": "NOT_EXECUTED"
+}

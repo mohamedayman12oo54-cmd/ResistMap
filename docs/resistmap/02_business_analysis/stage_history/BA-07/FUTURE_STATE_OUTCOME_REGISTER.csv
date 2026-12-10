@@ -1,0 +1,11 @@
+Future_ID,Future_Condition,Need_IDs,Outcome_IDs,Status,Authority_Gap
+FUT-01,Permitted purpose and case eligibility,NEED-07;NEED-10;NEED-18,OUT-07;OUT-11,CANDIDATE_TO_BE_NOT_APPROVED,Rights/institution TBD
+FUT-02,Auditable isolate-genome-AST identity,NEED-02;NEED-03;NEED-18,OUT-02;OUT-11,CANDIDATE_TO_BE_NOT_APPROVED,AI/Data source audit pending
+FUT-03,Retain original AST/MIC and testing context,NEED-03;NEED-04,OUT-01;OUT-04,CANDIDATE_TO_BE_NOT_APPROVED,Domain approval pending
+FUT-04,Separate genomic findings from measured phenotype,NEED-01;NEED-03;NEED-04,OUT-01,CANDIDATE_TO_BE_NOT_APPROVED,Evidence-based distinction; implementation TBD
+FUT-05,Permit explicit non-comparison and insufficient evidence,NEED-05;NEED-14;NEED-16,OUT-04;OUT-05,CANDIDATE_TO_BE_NOT_APPROVED,Candidate review rubric
+FUT-06,Accountable qualified review and unresolved dispute,NEED-06;NEED-16,OUT-06;OUT-09,CANDIDATE_TO_BE_NOT_APPROVED,Institutional powers unknown
+FUT-07,Independently reconstructable research interpretation,NEED-01;NEED-08;NEED-13;NEED-17,OUT-03;OUT-09,CANDIDATE_TO_BE_NOT_APPROVED,User/independent review pending
+FUT-08,Permitted bounded research communication,NEED-07;NEED-14,OUT-05;OUT-07;OUT-12,CANDIDATE_TO_BE_NOT_APPROVED,Source-specific rights and misuse review pending
+FUT-09,Measurement of researcher effort and total burden,NEED-09;NEED-11;NEED-15,OUT-08;OUT-10,CANDIDATE_TO_BE_NOT_APPROVED,No baselines or targets
+FUT-10,Trace correction/version changes and option reversibility,NEED-12;NEED-13;NEED-17,OUT-03;OUT-09;OUT-10,CANDIDATE_TO_BE_NOT_APPROVED,Institutional/source correction rights TBD

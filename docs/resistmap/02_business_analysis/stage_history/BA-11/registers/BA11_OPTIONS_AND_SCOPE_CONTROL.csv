@@ -1,0 +1,6 @@
+﻿Option_ID,Evidence_State,Inherited_Decision_State,Decision_Option_Status,Current_Selection,Build_Authorization,Gate_To_Change_Status
+O0,DESK_REVIEW_ONLY_NO_COMPARATIVE_STUDY,Owner-approved comparator; not validated,NOT_SELECTED_NOT_RANKED,NONE,NO,Fair real-case comparison O0 vs M1; examine limited I1 only for demonstrated residual gap
+I1,DESK_REVIEW_ONLY_NO_COMPARATIVE_STUDY,New candidate; requires residual-gap proof,NOT_SELECTED_NOT_RANKED,NONE,NO,Fair real-case comparison O0 vs M1; examine limited I1 only for demonstrated residual gap
+M1,DESK_REVIEW_ONLY_NO_COMPARATIVE_STUDY,NOT implementation-approved,NOT_SELECTED_NOT_RANKED,NONE,NO,Fair real-case comparison O0 vs M1; examine limited I1 only for demonstrated residual gap
+M2,DESK_REVIEW_ONLY_NO_COMPARATIVE_STUDY,BLOCKED_AI_DATA_BIOLOGY,NOT_SELECTED_NOT_RANKED,NONE,NO,Independent authorization and domain/data gating before any active scope
+TB,DESK_REVIEW_ONLY_NO_COMPARATIVE_STUDY,DEFERRED_SEPARATE_TRACK,NOT_SELECTED_NOT_RANKED,NONE,NO,Independent authorization and domain/data gating before any active scope

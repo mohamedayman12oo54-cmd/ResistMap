@@ -1,0 +1,11 @@
+﻿Risk_Cluster,Failure_Mode,Risk,Control,Basis
+RISK-01,Misleading requirements baseline,66 drafts accidentally treated as approved SRS,Freeze source; explicit per-requirement flags and no-release marker,BA08/BA09/BA10
+RISK-02,Wrong organism/drug or AST meaning,Breakpoints/method/version ambiguous,Qualified microbiologist/lab signoff and case rubric,BA04/BA05/BA09
+RISK-03,Wrong isolate/AST/genome join,Runs versus isolates conflated; missing method and labels,AI/Data independent reconstruction and domain review,Discovery/BA04/BA05
+RISK-04,Data rights or privacy breach,Public dataset wrongly treated as unrestricted,Per-source rights holder permissions for each operation/recipient,PD07/BA04/BA05
+RISK-05,Selection bias / no-build bypass,M1 selected absent O0/I1 comparison,Eligible matched real cases and fair baseline,BA06/BA07/BA10
+RISK-06,Authority substitution,Product Owner/engineer assumed to own lab and PI policy,Explicit delegated authority records,BA02/BA05/BA10
+RISK-07,False confidence/clinical misuse,Research output read as susceptibility or clinical recommendation,"Comprehension and misuse checks, domain/legal review",Discovery/BA09
+RISK-08,Unapplied changes misrepresented,39 BA09 proposals silently merged into source register,Change approval and source hash controls,BA09/BA10
+RISK-09,Missing acceptance completeness,37 non-FR no detailed acceptance; 12 QRs no thresholds,"Evidence-based target setting, approved tests",BA09/BA10
+RISK-10,Premature design or model training,System architecture/model chosen without option/domain approval,Separate authorization for System Design and M2,Owner mandate/Discovery/BA10

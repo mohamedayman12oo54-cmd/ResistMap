@@ -1,0 +1,17 @@
+﻿Control_ID,Quality_Dimension,Failure_Mode,Proposed_Investigation_Control,Source,Verification_Owner,Execution_Status
+Q01,Completeness,Unknown AST method/standard/version,Report missingness by source × drug × year; no imputation into fact,D05;W01,AI/Data+microbiologist,Not executed
+Q02,Uniqueness / independence,Same biological isolate with multiple SRA runs,Audit alias cardinality and sequence overlap before counting,D05;W03,AI/Data+source steward,Not executed
+Q03,Referential integrity,Genome and AST linkage may point to separate biological samples,Reconstruct accepted/rejected linkage with explicit evidence,D05,AI/Data+source steward,Not executed
+Q04,Semantic consistency,Original MIC > and < comparator lost,"Preserve raw text, operator, numeric, unit and drug pair",D05;W01,AST source + domain reviewer,Not executed
+Q05,Semantic consistency,EUCAST I confused with historical Intermediate,"Keep source standard, edition, year and category; no blind coercion",W05;W06,Microbiologist,Not executed
+Q06,Accuracy / provenance,Source submitter methods not vetted by NCBI,Record source-reported vs independently validated evidence,W01,Data steward + lab,Not executed
+Q07,Temporal validity,Collection date used as deposition or test date,"Separate collection, test, repository update and analysis timestamps",W01;W03,Data steward,Not executed
+Q08,Genomic quality,Source flag mistaken for independently computed QC,Separate provenance and method/version of QC,D05,Bioinformatics,Not executed
+Q09,Controlled vocabulary,Drug synonyms or combination agents merged,Source term and normalization candidate with mapping provenance,W01;D05,Domain reviewer,Not executed
+Q10,Reproducibility,Database/tool version not recorded,Capture exact input source and caller/db versions,W09;W11,AI/Data,Not executed
+Q11,Rights/access,Shared output contains licensed or sensitive source rows,"Classify, verify permitted processing, export and recipient",BA02,Rights holder/legal,Not executed
+Q12,Scientific uncertainty,Missing/comparable status hidden behind success icon,"Preserve missing, indeterminate and disagreement provenance",D00;BA03,Microbiologist+user,Not executed
+Q13,Denominator validity,Genome records used as population prevalence denominator,"Require sampling frame, repeat-handling and eligible population definition",W12;D05,Epidemiologist,Track B deferred
+Q14,Count reconciliation,"66,984 vs 67,060 label rows",Recompute source-to-output counts and explain 76 discrepancy,D05,AI/Data,Not executed
+Q15,Snapshot stability,Dynamic API result copied without version/timestamp,"Capture query/filter, release if present, extraction time/hash",W01;D05,AI/Data,Not executed
+Q16,Metadata privacy,Hospital/time/specimen linkage may expose sensitive source,Data minimization and context-specific assessment before use,BA02,Controller + counsel,Not executed

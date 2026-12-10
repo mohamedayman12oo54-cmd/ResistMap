@@ -1,0 +1,28 @@
+{
+  "version": "v0.1",
+  "stage": "BA-09",
+  "date": "2026-11-05",
+  "input_requirements": 66,
+  "category_distribution": {
+    "BUSINESS": 8,
+    "STAKEHOLDER": 11,
+    "FUNCTIONAL": 29,
+    "QUALITY": 12,
+    "TRANSITION": 6
+  },
+  "requirement_revisions_proposed_not_applied": 39,
+  "provisionally_clear_with_caveats": 27,
+  "source_acceptance_scenarios": 32,
+  "source_functional_entries_with_acceptance": 29,
+  "non_functional_entries_without_acceptance": 37,
+  "quality_scenarios_missing_approved_thresholds": 12,
+  "inherited_open_issue_records": 119,
+  "new_ba09_issue_records": 20,
+  "combined_open_issue_records": 139,
+  "possible_dependency_tensions": 10,
+  "validation_protocols_planned": 12,
+  "validation_protocols_executed": 0,
+  "original_ba08_modified": false,
+  "ba10_started": false,
+  "implementation_authorized": false
+}

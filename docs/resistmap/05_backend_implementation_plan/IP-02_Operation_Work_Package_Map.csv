@@ -1,0 +1,43 @@
+﻿operation_id,method,path,priority,sequence_group,work_package,execution_status,conditional_note
+live,GET,/api/v1/health/live,P0,S0-foundation,WP-01,NOT_STARTED,P0 target retained
+ready,GET,/api/v1/health/ready,P0,S0-foundation,WP-01,NOT_STARTED,P0 target retained
+login,POST,/api/v1/auth/login,P0,S0-foundation,WP-02,NOT_STARTED,P0 target retained
+me,GET,/api/v1/auth/me,P0,S0-foundation,WP-02,NOT_STARTED,P0 target retained
+logout,POST,/api/v1/auth/logout,P0,S0-foundation,WP-02,NOT_STARTED,P0 target retained
+capabilities,GET,/api/v1/capabilities,P0,S0-foundation,WP-02,NOT_STARTED,P0 target retained
+sources,GET,/api/v1/sources,P0,S1-evidence-case,WP-04,NOT_STARTED,P0 target retained
+releases,GET,/api/v1/releases,P0,S1-evidence-case,WP-04,NOT_STARTED,P0 target retained
+records,GET,/api/v1/records,P0,S1-evidence-case,WP-04,NOT_STARTED,P0 target retained
+recordDetail,GET,/api/v1/records/{record_id},P0,S1-evidence-case,WP-04,NOT_STARTED,P0 target retained
+astObservations,GET,/api/v1/ast-observations,P0,S1-evidence-case,WP-04,NOT_STARTED,P0 target retained
+cases,GET,/api/v1/cases,P0,S1-evidence-case,WP-05,NOT_STARTED,P0 target retained
+createCase,POST,/api/v1/cases,P0,S1-evidence-case,WP-05,NOT_STARTED,P0 target retained
+caseDetail,GET,/api/v1/cases/{case_id},P0,S1-evidence-case,WP-05,NOT_STARTED,P0 target retained
+attach,POST,/api/v1/cases/{case_id}/evidence,P0,S1-evidence-case,WP-05,NOT_STARTED,P0 target retained
+caseEvidence,GET,/api/v1/cases/{case_id}/evidence,P0,S1-evidence-case,WP-05,NOT_STARTED,P0 target retained
+genomes,GET,/api/v1/genomes,P0,S2-research-journey,WP-06,NOT_STARTED,P0 target retained
+investigate,POST,/api/v1/identity-investigations,P0,S2-research-journey,WP-06,NOT_STARTED,P0 target retained
+investigation,GET,/api/v1/identity-investigations/{investigation_id},P0,S2-research-journey,WP-06,NOT_STARTED,P0 target retained
+updateCase,PATCH,/api/v1/cases/{case_id},P0,S2-research-journey,WP-07,NOT_STARTED,P0 target retained
+eligibility,GET,/api/v1/cases/{case_id}/eligibility,P0,S2-research-journey,WP-07,NOT_STARTED,P0 target retained
+comparison,GET,/api/v1/cases/{case_id}/comparison,P0,S2-research-journey,WP-08,NOT_STARTED,P0 target retained
+notes,GET,/api/v1/cases/{case_id}/notes,P0,S2-research-journey,WP-08,NOT_STARTED,P0 target retained
+createNote,POST,/api/v1/cases/{case_id}/notes,P0,S2-research-journey,WP-08,NOT_STARTED,P0 target retained
+disputes,GET,/api/v1/cases/{case_id}/disputes,P0,S2-research-journey,WP-09,NOT_STARTED,P0 target retained
+createDispute,POST,/api/v1/cases/{case_id}/disputes,P0,S2-research-journey,WP-09,NOT_STARTED,P0 target retained
+reports,GET,/api/v1/cases/{case_id}/reports,P0,S2-research-journey,WP-10,NOT_STARTED,P0 target retained
+createReport,POST,/api/v1/cases/{case_id}/reports,P0,S2-research-journey,WP-10,NOT_STARTED,P0 target retained
+report,GET,/api/v1/cases/{case_id}/reports/{report_id},P0,S2-research-journey,WP-10,NOT_STARTED,P0 target retained
+assessDisclosure,POST,/api/v1/cases/{case_id}/reports/{report_id}/disclosure-assessments,P0,S2-research-journey,WP-10,NOT_STARTED,P0 target retained
+analyticsOverview,GET,/api/v1/analytics/overview,P0,S2-research-journey,WP-11,NOT_STARTED,P0 target retained
+identifierSearch,GET,/api/v1/identifiers,P0,S3-P0-completion,WP-13,NOT_STARTED,P0 target retained
+members,GET,/api/v1/cases/{case_id}/members,P0,S3-P0-completion,WP-12,NOT_STARTED,P0 target retained
+setMember,PUT,/api/v1/cases/{case_id}/members/{user_id},P0,S3-P0-completion,WP-12,NOT_STARTED,P0 target retained
+revokeMember,DELETE,/api/v1/cases/{case_id}/members/{user_id},P0,S3-P0-completion,WP-12,NOT_STARTED,P0 target retained
+detach,DELETE,/api/v1/cases/{case_id}/evidence/{attachment_id},P0,S3-P0-completion,WP-12,NOT_STARTED,P0 target retained
+astDistribution,GET,/api/v1/analytics/ast-distribution,P0,S3-P0-completion,WP-13,NOT_STARTED,P0 target retained
+qualityDistribution,GET,/api/v1/analytics/quality-distribution,P0,S3-P0-completion,WP-13,NOT_STARTED,P0 target retained
+audit,GET,/api/v1/audit-events,P0,S3-P0-completion,WP-14,NOT_STARTED,P0 target retained
+models,GET,/api/v1/models,P1,S4-P1-gated,WP-16,NOT_STARTED,Disabled contract in WP-02; live gated in WP-16
+predictions,GET,/api/v1/cases/{case_id}/predictions,P1,S4-P1-gated,WP-16,NOT_STARTED,Disabled contract in WP-02; live gated in WP-16
+infer,POST,/api/v1/cases/{case_id}/predictions,P1,S4-P1-gated,WP-16,NOT_STARTED,Disabled contract in WP-02; live gated in WP-16

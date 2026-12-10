@@ -1,0 +1,10 @@
+Stage,Current_Status,Scope_Limit
+Product Discovery,OWNER_APPROVED_DOCUMENTARY_BASELINE,Validation experiments and expert/legal approvals still pending
+BA-01,OWNER_APPROVED,Handoff/framing only
+BA-02,OWNER_APPROVED_CONDITIONAL,Stakeholder and authority desk hypotheses; interviews pending
+BA-03,OWNER_APPROVED_CONDITIONAL,Desk-derived As-Is not a real site SOP
+BA-04,OWNER_APPROVED_CONDITIONAL,Conceptual information only; no schema or labels approved
+BA-05,OWNER_APPROVED_CONDITIONAL_2026-11-05,Rule taxonomy and candidate decisions only; institutional policy unapproved
+BA-06,DRAFT_AWAITING_OWNER_APPROVAL,Business needs and gaps desk analysis only; no claims of validated user pain
+BA-07,NOT_STARTED,Explicit owner approval of BA06 required
+BA-08_TO_BA-11,NOT_STARTED,No requirements baseline or system design authorization

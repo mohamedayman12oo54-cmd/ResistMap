@@ -1,0 +1,8 @@
+﻿source,sha256,archive_files,payload_hashes_verified,crc,role
+ResistMap_Backend_Architecture.zip,c33feccb74e7075072c3fbd0977bd50a55b2868e71ba9cc296fd169cd885e441,53,52,PASS,Normative architecture; immutable
+ResistMap_IP-03_Work_Packages.zip,2ac9b0ea99e28aeeb84408619dd235e6f1bd3e619d2f9ef9ca709e39095095a8,31,30,PASS,Historical planning source; final root files supersede
+ResistMap_IP-04_Testing_Integration_Release_Plan.zip,f670a94b8feb263f37fa679b4fb7b23815a7285942a9d304d630c61313d97633,15,14,PASS,Historical planning source; final root files supersede
+IP-01_Implementation_Scope_and_Repository_Preflight.md,7e44e31cc0820dd66f3b9565cd00a3f0b214854ab3b7516f459a8573979d3d89,,,N/A,Mounted working source; final copy may carry status notes
+IP-01_Operation_Priority_Register.csv,e1cf5a81b1a70c60eaac9519dd10c03702eb9d9010913999674add1202cb933a,,,N/A,Mounted working source; final copy may carry status notes
+IP-01_Preflight_Probe_Guide.md,2ba30a1aff503c1d61fb967c9f24c03a23cd69e0bf54122c5d48dbe5111d9122,,,N/A,Mounted working source; final copy may carry status notes
+IP-02_Dependency_Graph.mmd,16b7cee599a7d31d9356c9c0053e52779bf419bb58d8ca131e6677928a55fdd1,,,N/A,Mounted working source; final copy may carry status notes

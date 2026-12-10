@@ -1,0 +1,37 @@
+{
+  "base": "BE-04_OpenAPI_Candidate.json",
+  "target": "BE-06_OpenAPI_Baseline.json",
+  "approved_by": "BE-DEC-005 A; user requested BE-06 review",
+  "changes": [
+    {
+      "id": "DELTA-01",
+      "result": "413 all 42 operations; Error enum PAYLOAD_TOO_LARGE; upstream non-JSON noted"
+    },
+    {
+      "id": "DELTA-02",
+      "result": "Existing readiness 503 Error retained; sanitized semantics clarified"
+    },
+    {
+      "id": "DELTA-03",
+      "result": "Origin required on writes; session/cookie/CSRF and Retry-After documented"
+    },
+    {
+      "id": "DELTA-04",
+      "result": "nosniff/no-store and browser policy documented"
+    },
+    {
+      "id": "REC-01",
+      "result": "Explicit database/wire kind alias mapping, no new enum or route"
+    },
+    {
+      "id": "REC-02",
+      "result": "Disclosure append-only exception to case If-Match clarified, not new write authority"
+    },
+    {
+      "id": "REC-03",
+      "result": "Feature floor and comparability semantics clarified; all gates unchanged"
+    }
+  ],
+  "consumer_signoff": "PENDING",
+  "runtime_verification": "NOT_EXECUTED"
+}

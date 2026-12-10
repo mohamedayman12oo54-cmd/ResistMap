@@ -1,0 +1,13 @@
+﻿ID,Item,Control_Status,Source,Exclusion_Or_Limitation
+BL-01,Discovery Baseline v1.0-RC1,Approved documentary / conditional,Historical Product Owner decisions,"Overall scope framing, no scientific validation"
+BL-02,BA-01 to BA-07 desk analysis,Approved conditional documentation,Historical source packages,Needs and As-Is not validated in institution
+BL-03,BA-08 Requirements Register (66),Draft candidates (frozen source),BA08_REQUIREMENTS_REGISTER.csv,No implementation authorization
+BL-04,BA-08 9 Use Cases and 32 Acceptance Scenarios,Candidate models and unexecuted tests,BA08_USE_CASE_REGISTER.csv;BA08_ACCEPTANCE_SCENARIOS.csv,No actual institutional process confirmation
+BL-05,BA-09 66 Quality Reviews,"Approved documentary review, observations provisional",BA09_PER_REQUIREMENT_VERIFICATION.csv,No real-stakeholder validation
+BL-06,BA-09 39 Proposed Changes,Pending decisions; zero applied,BA09_DRAFT_CHANGE_PROPOSALS.csv,Not reflected in original 66 requirements
+BL-07,"BA-10 1,560 Trace Edges",Approved structural documentary audit,BA10_TRACEABILITY_EDGES.csv,Reference integrity is not scientific evidence quality
+BL-08,BA-10 66 Readiness Overlays,"Approved review order, unranked priority",BA10_PRIORITY_READINESS_REGISTER.csv,Not product backlog or priority scheme
+BL-09,BA-10 151 Unresolved Issues,Preserved as original values and statuses,BA10_OPEN_ISSUES.csv,May include OPEN/BLOCKED/DEFERRED etc
+BL-10,BA-10 12 Authority Gates,Proposed routing; none signed,BA10_AUTHORITY_GATE_REGISTER.csv,No actual institutional authority confirmed
+BL-11,BA-10 5 Option States,O0/I1/M1 research; M2 blocked; Track B deferred,BA10_OPTION_DECISION_MATRIX.csv,No option selection or build approval
+BL-12,BA-11 Handoff and Release Controls,New draft for Product Owner review,BA11 documents/registers,Requires separate BA11 owner approval

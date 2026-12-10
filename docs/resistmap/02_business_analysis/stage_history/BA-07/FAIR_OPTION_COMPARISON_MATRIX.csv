@@ -1,0 +1,31 @@
+Criterion,Option_ID,Comparison_Method,Actual_Result,Evidence_Status,Guardrail,Rank_or_Winner
+Scientific interpretation adequacy,O0,Qualified independent reviewer rubric; abstention scored appropriately,NOT_OBSERVED,NOT_MEASURED,Critical safety guardrail,TBD_BY_VALID_EVIDENCE
+Scientific interpretation adequacy,I1,Qualified independent reviewer rubric; abstention scored appropriately,NOT_OBSERVED,NOT_MEASURED,Critical safety guardrail,TBD_BY_VALID_EVIDENCE
+Scientific interpretation adequacy,M1,Qualified independent reviewer rubric; abstention scored appropriately,NOT_OBSERVED,NOT_MEASURED,Critical safety guardrail,TBD_BY_VALID_EVIDENCE
+Source data provenance,O0,"Can reconstruct tool, version, original AST, identity and interpretation",NOT_OBSERVED,NOT_MEASURED,Critical for research value,TBD_BY_VALID_EVIDENCE
+Source data provenance,I1,"Can reconstruct tool, version, original AST, identity and interpretation",NOT_OBSERVED,NOT_MEASURED,Critical for research value,TBD_BY_VALID_EVIDENCE
+Source data provenance,M1,"Can reconstruct tool, version, original AST, identity and interpretation",NOT_OBSERVED,NOT_MEASURED,Critical for research value,TBD_BY_VALID_EVIDENCE
+Identity validity,O0,Source-proven isolate-genome-AST joins; no silent duplicate inflation,NOT_OBSERVED,BLOCKED_AUDIT,Critical gate,TBD_BY_VALID_EVIDENCE
+Identity validity,I1,Source-proven isolate-genome-AST joins; no silent duplicate inflation,NOT_OBSERVED,BLOCKED_AUDIT,Critical gate,TBD_BY_VALID_EVIDENCE
+Identity validity,M1,Source-proven isolate-genome-AST joins; no silent duplicate inflation,NOT_OBSERVED,BLOCKED_AUDIT,Critical gate,TBD_BY_VALID_EVIDENCE
+User task completion,O0,"Actual permitted case end-to-end, including appropriate non-conclusion",NOT_OBSERVED,NOT_OBSERVED,Do not equate speed with correctness,TBD_BY_VALID_EVIDENCE
+User task completion,I1,"Actual permitted case end-to-end, including appropriate non-conclusion",NOT_OBSERVED,NOT_OBSERVED,Do not equate speed with correctness,TBD_BY_VALID_EVIDENCE
+User task completion,M1,"Actual permitted case end-to-end, including appropriate non-conclusion",NOT_OBSERVED,NOT_OBSERVED,Do not equate speed with correctness,TBD_BY_VALID_EVIDENCE
+Time and rework,O0,"Active task duration, waiting, clarification, reviewer intervention",NOT_OBSERVED,NOT_MEASURED,Real work; matched O0 baseline,TBD_BY_VALID_EVIDENCE
+Time and rework,I1,"Active task duration, waiting, clarification, reviewer intervention",NOT_OBSERVED,NOT_MEASURED,Real work; matched O0 baseline,TBD_BY_VALID_EVIDENCE
+Time and rework,M1,"Active task duration, waiting, clarification, reviewer intervention",NOT_OBSERVED,NOT_MEASURED,Real work; matched O0 baseline,TBD_BY_VALID_EVIDENCE
+Independent reproducibility,O0,"Second reviewer reconstructs science, sources and limits",NOT_OBSERVED,NOT_MEASURED,Blind where feasible,TBD_BY_VALID_EVIDENCE
+Independent reproducibility,I1,"Second reviewer reconstructs science, sources and limits",NOT_OBSERVED,NOT_MEASURED,Blind where feasible,TBD_BY_VALID_EVIDENCE
+Independent reproducibility,M1,"Second reviewer reconstructs science, sources and limits",NOT_OBSERVED,NOT_MEASURED,Blind where feasible,TBD_BY_VALID_EVIDENCE
+Data rights and privacy,O0,"Operation-specific permissions to view, compute, host and export",NOT_OBSERVED,NOT_CLEARED,Stop when not authorized,TBD_BY_VALID_EVIDENCE
+Data rights and privacy,I1,"Operation-specific permissions to view, compute, host and export",NOT_OBSERVED,NOT_CLEARED,Stop when not authorized,TBD_BY_VALID_EVIDENCE
+Data rights and privacy,M1,"Operation-specific permissions to view, compute, host and export",NOT_OBSERVED,NOT_CLEARED,Stop when not authorized,TBD_BY_VALID_EVIDENCE
+Maintenance burden,O0,"Version updates, integrations, hosting, support and reviewer labor",NOT_OBSERVED,NOT_MEASURED,Must include total cost,TBD_BY_VALID_EVIDENCE
+Maintenance burden,I1,"Version updates, integrations, hosting, support and reviewer labor",NOT_OBSERVED,NOT_MEASURED,Must include total cost,TBD_BY_VALID_EVIDENCE
+Maintenance burden,M1,"Version updates, integrations, hosting, support and reviewer labor",NOT_OBSERVED,NOT_MEASURED,Must include total cost,TBD_BY_VALID_EVIDENCE
+Report interpretation safety,O0,Readers can distinguish research evidence from clinical advice,NOT_OBSERVED,NOT_TESTED,Stop for misleading claims,TBD_BY_VALID_EVIDENCE
+Report interpretation safety,I1,Readers can distinguish research evidence from clinical advice,NOT_OBSERVED,NOT_TESTED,Stop for misleading claims,TBD_BY_VALID_EVIDENCE
+Report interpretation safety,M1,Readers can distinguish research evidence from clinical advice,NOT_OBSERVED,NOT_TESTED,Stop for misleading claims,TBD_BY_VALID_EVIDENCE
+Adoption and sponsorship,O0,Verified user workflow and budget/maintenance decision owner,NOT_OBSERVED,NOT_CONFIRMED,No assumed customers,TBD_BY_VALID_EVIDENCE
+Adoption and sponsorship,I1,Verified user workflow and budget/maintenance decision owner,NOT_OBSERVED,NOT_CONFIRMED,No assumed customers,TBD_BY_VALID_EVIDENCE
+Adoption and sponsorship,M1,Verified user workflow and budget/maintenance decision owner,NOT_OBSERVED,NOT_CONFIRMED,No assumed customers,TBD_BY_VALID_EVIDENCE

@@ -1,0 +1,39 @@
+{
+  "status": "PASS_DOCUMENTARY_ONLY",
+  "release": "BA08_v0.1",
+  "date": "2026-11-05",
+  "requirements_total": 66,
+  "requirement_types": {
+    "BUSINESS": 8,
+    "STAKEHOLDER": 11,
+    "FUNCTIONAL": 29,
+    "QUALITY": 12,
+    "TRANSITION": 6
+  },
+  "use_cases": 9,
+  "acceptance_scenarios": 32,
+  "quality_scenarios": 12,
+  "inherited_issues_exact": 101,
+  "new_issues": 18,
+  "all_unresolved_issues": 119,
+  "need_scope_active": "NEED-01 through NEED-18",
+  "M2_Need_19_and_TrackB_Need_20": "EXCLUDED_FROM_ACTIVE_REQUIREMENTS",
+  "snapshot_file_sha256": {
+    "BUSINESS_RULE_REGISTER.csv": "e308c9edff19dd1be6b4d9cbd66c58e31437e36b07aa9ffe5d8f0a456c65ebd1",
+    "DECISION_CATALOGUE.csv": "96a305a8d5b0b155f57e2d9888ba064a4168fb7882911a1fa2db0cb05262d683",
+    "NEED_TO_OPTION_TRACEABILITY.csv": "44346bfaebb66d34f98f5b282e2e4609b3189577463ed08d59af689f2c3123b4",
+    "FIELD_SEMANTICS_DICTIONARY.csv": "1d39d65bf3e11c7373a16676d9d72cfd9fca9cd81b99ab73462d84740701a4f9",
+    "OUTCOME_AND_VALUE_MAP.csv": "37a0c18a97b6269edd71001b8f4401ae51a3f11e68e71a61da7f2e103311eee5",
+    "FUTURE_STATE_OUTCOME_REGISTER.csv": "3d49f3d36a17f0c29dcdf33a9b13737216cec19d6b63e3111a87a00779be80c2",
+    "IMPACT_MEASUREMENT_PLAN.csv": "3334575d4955c2c4f21fb85cd856361c3e40127d27685e7dafb05de0640e4c35",
+    "SOLUTION_OPTION_REGISTER.csv": "95e157b18b2a427a1b9971b8726476e4e616b0afebdbe66338939825b540dd37",
+    "BUSINESS_NEEDS_REGISTER.csv": "eb66daebe46721d99384e2e577f0f79cd6eb2f499102edb0a4ac22aff11352b4",
+    "BA07_DECISION_AND_SCOPE_REGISTER.csv": "ca5c671d980323aa92b38c9c3701dd255fa6956a09fbe853be90d526dad1ab6a",
+    "BA07_OPEN_ISSUES.csv": "3d1431dd6c97a1702c831bd66cf16cff28a78824f30370b495770b14b5e738ac"
+  },
+  "manifest_items": 39,
+  "test_execution": "NONE",
+  "BA09": "NOT_STARTED",
+  "owner_approval": "AWAITING_OWNER",
+  "notes": "Pass refers to source and internal document checks; no domain test, legal permission, user review or implementation approval"
+}

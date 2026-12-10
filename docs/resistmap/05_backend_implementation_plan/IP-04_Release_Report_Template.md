@@ -1,0 +1,21 @@
+# Release disposition template — NOT EXECUTED
+- Release ID / exact commit / date / reviewer / owner: TBD
+- Profile requested: API-only full P0 / explicit approved partial / actual integrated / gated ML extension
+- Architecture digest and contract: v1.0.0 / 0.5.0; record actual verified hash and any approved deltas.
+- Approved scope and exclusions, operation and table counts with exact IDs: TBD
+- Runtime host / dependency lock / DB and Alembic revision / fixture hash: TBD
+- Actual scenario status counts by applicability and required subchecks (PASS/FAIL/BLOCKED/NOT_EXECUTED/PARTIAL_EVIDENCE/N/A_PROFILE): TBD
+- Task acceptance evidence and independent reviewer: TBD
+- Full OpenAPI validation and contract diff: NOT_EXECUTED
+- DB constraints, grants, security and failure test artifacts: NOT_EXECUTED
+- Backup hash / fresh restore / old sessions invalidated: NOT_EXECUTED
+- Measured workload and limitations: NOT_EXECUTED
+- Dependency/secret scan and defect dispositions: NOT_EXECUTED
+- ML disabled/no artifact/no optional core tables proof and six boundary checks: NOT_EXECUTED
+- Actual frontend commit/consumer agreement if requested: BLOCKED pending evidence
+- Actual ML trust/runtime/scientific gate approval if requested: BLOCKED
+- Original 12 gates and AC/QS authority reviews: unchanged; no institutional/real-data/clinical authorization
+- Revised cutoff and actual capacity: TBD; old deadline expired
+- Required startup, recovery and rollback instructions tested: NOT_EXECUTED
+- Remaining risks, failed/unrun tests and scope decision: TBD
+- Final profile-specific disposition: HOLD / NO-GO until verified and explicitly accepted. A test run or a count alone is not GO.

@@ -1,0 +1,10 @@
+﻿Gate_ID,Investigation,Minimum_Evidence,Authority,No-Go_Without,Status
+G01,Eligible source and purpose,Exact dataset licence plus institutional/data-controller permissions for specific use,Rights holder/legal,No external upload or distribution until cleared,OPEN
+G02,Valid biological identity,Sample–isolate–BioSample–SRA–assembly–AST crosswalk with ambiguous records enumerated,AI/Data + data steward,No confident pair links until approved,OPEN
+G03,AST provenance,"Test origin, measurement channel, method/standard/version, raw category or measured values",Original lab + microbiologist,No derived clinical S/I/R policy,OPEN
+G04,Genomic evidence,"Exact input sequence, gene model/tool/DB version, known QC limitations",Bioinformatics + AI/Data,Not a phenotype prediction,OPEN
+G05,Case comparability,Approved context-specific eligibility/discordance interpretation,Qualified microbiologist,No authoritative discordance claim,OPEN
+G06,Review authority,Specific PI/domain signatory with written scope,PI/institution,No lab report correction/clinical sign-off,OPEN
+G07,Export/redaction,Output fields and destinations allowed by source terms and privacy assessment,Steward/legal,No external sharing by default,OPEN
+G08,M2 labels,"Organism–drug target, label policy and split/generalization evaluation",AI/Data+microbiologist,M2 blocked,BLOCKED
+G09,Track B context,Site/cohort/denominator/time/history/de-dup and event reference,Surveillance expert,Track B early warning blocked,DEFERRED

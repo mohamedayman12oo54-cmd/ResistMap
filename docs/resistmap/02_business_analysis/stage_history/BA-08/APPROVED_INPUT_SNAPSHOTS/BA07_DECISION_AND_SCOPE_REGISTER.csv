@@ -1,0 +1,9 @@
+Decision_ID,Decision,Status,Decision_Authority,Source,Scope,Open_Dependency
+DEC-BA07-01,Owner approval of BA-07 conditional desk-derived analysis,APPROVED_BY_OWNER_2026-11-05,Product Owner,Owner message in this conversation,"Approve analytical content, not final software, institution To-Be or BA-08",No implementation authorization
+DEC-BA07-02,O0 must remain viable and able to win,APPROVED_DIRECTION,Product Owner,Discovery PD-06 and BA-07 approval,Do not create weaker O0 comparator,Fair baseline to validate
+DEC-BA07-03,I1 limited integration/SOP is candidate only,APPROVED_AS_OPTION_FOR_INVESTIGATION,Product Owner,BA-07 owner approval,Not an approved feature or integration scope,Needs demonstrated residual gap
+DEC-BA07-04,M1 evidence-first is provisional,APPROVED_PROVISIONAL_DIRECTION,Product Owner,PD-06 baseline and BA-07 approval,No final To-Be or MVP build approval,Compare against O0 and I1
+DEC-BA07-05,M2 remains conditional on AI/Data and domain review,BLOCKED,AI/Data + qualified biological reviewer + PO scope,PD-05/PD-06/BA-07 constraints,No prediction feature/model/labels approved,Independent gate
+DEC-BA07-06,Track B surveillance remains deferred,DEFERRED,Surveillance specialist + source owner + PO,Discovery and BA-07 constraints,No early-warning implementation claim,Separate evaluation
+DEC-BA07-07,BA-08 may start only after distinct owner approval,NOT_AUTHORIZED,Product Owner,Explicit owner instruction,Do not start BA-08 in this work,Next-stage gate
+DEC-BA07-08,Documentary release is separate from analytical approval,PREPARED_PENDING_DOCUMENT_REVIEW,Product Owner,Current file-completion request,Checksums/traceability verified; owner file acceptance not inferred,Release is not scientific approval
