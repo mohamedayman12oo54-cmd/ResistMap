@@ -1,0 +1,12 @@
+﻿Stage,State,Approval_Basis,Implementation_Authorization
+BA-01,OWNER_APPROVED_CONDITIONAL,Earlier conversation user approval,NO
+BA-02,OWNER_APPROVED_CONDITIONAL,Earlier conversation user approval,NO
+BA-03,OWNER_APPROVED_CONDITIONAL,Earlier conversation user approval,NO
+BA-04,OWNER_APPROVED_CONDITIONAL,Earlier conversation user approval,NO
+BA-05,OWNER_APPROVED_CONDITIONAL,Earlier conversation user approval,NO
+BA-06,OWNER_APPROVED_CONDITIONAL,Earlier conversation user approval,NO
+BA-07,OWNER_APPROVED_CONDITIONAL,Earlier conversation user approval,NO
+BA-08,OWNER_APPROVED_CONDITIONAL_DRAFT_ANALYSIS,Explicit user approval in current turn; no implementation approval,NO
+BA-09,DOCUMENTARY_AUDIT_COMPLETED_PENDING_OWNER_APPROVAL,"Explicit user authorized BA09, not a product/requirements signoff",NO
+BA-10,NOT_STARTED_SEPARATE_OWNER_PERMISSION_REQUIRED,User explicitly prohibits BA10 before approval,NO
+BA-11,NOT_STARTED,Not authorized,NO

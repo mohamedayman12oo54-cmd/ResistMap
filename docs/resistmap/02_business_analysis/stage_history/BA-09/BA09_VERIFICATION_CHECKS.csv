@@ -1,0 +1,15 @@
+﻿Test_ID,Question,Evidence,Result
+BA09-QA-01,66 original requirement IDs intact / unique,REQUIREMENTS_REGISTER.csv snapshot,PASS_DOCUMENTARY
+BA09-QA-02,Source IDs resolve inside BA08 source index,SOURCE_INDEX.csv,PASS_DOCUMENTARY
+BA09-QA-03,"Need, Future, Outcome, Metric, Rule refs carried into BA09 review without rewriting",BA08 traceability and review register,PASS_DOCUMENTARY
+BA09-QA-04,All 29 FRs have one or more linked BA08 candidate AC cases,ACCEPTANCE_SCENARIOS.csv,PASS_DOCUMENTARY
+BA09-QA-05,37 non-FR requirements have BA08 acceptance scenarios,BA08 acceptance linked IDs,GAP_37_WITH_PROPOSED_CHECKS
+BA09-QA-06,All 12 QR have approved measured baselines and thresholds,QUALITY_SCENARIO_REGISTER.csv,NOT_AVAILABLE
+BA09-QA-07,All real stakeholder validation sessions performed,BA02+BA08 approval status,NOT_PERFORMED
+BA09-QA-08,"Scientific, data-rights and institutional approvals completed",Inherited issues,NOT_PERFORMED
+BA09-QA-09,Review of all 66 statements recorded with specific observation,BA09_PER_REQUIREMENT_VERIFICATION.csv,PASS_DOCUMENTARY
+BA09-QA-10,Original 119 inherited issue records retained byte-equivalently,BA08_OPEN_ISSUES.csv copied and compared field-for-field,PASS_DOCUMENTARY
+BA09-QA-11,BA09 new issues do not overwrite inherited issues,BA09_NEW_ISSUES.csv,PASS_DOCUMENTARY
+BA09-QA-12,Proposed corrections kept separate from BA08 requirement source,BA09_DRAFT_CHANGE_PROPOSALS.csv,PASS_DOCUMENTARY
+BA09-QA-13,M2 and Track B are excluded from authorized M1 solution scope,Scope register and original requirements,PASS_AS_SCOPE_GUARD_ONLY
+BA09-QA-14,Implementation-ready requirements baseline,"Pending science, user needs, rights, measurements",NO
