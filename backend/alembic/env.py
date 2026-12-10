@@ -1,9 +1,13 @@
 from alembic import context
 
+from app.core.models import Base
+from app.modules.access import models as access_models
+from app.modules.operations import models as operations_models
+
 connection = context.config.attributes.get("connection")
 if connection is None:
     raise RuntimeError("Use the guarded dedicated-cluster migration command")
 
-context.configure(connection=connection, version_table_schema="public")
+context.configure(connection=connection, version_table_schema="public", target_metadata=Base.metadata)
 with context.begin_transaction():
     context.run_migrations()
