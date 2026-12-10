@@ -1,3 +1,4 @@
+import json
 from time import monotonic
 from uuid import uuid4
 
@@ -7,12 +8,27 @@ from starlette.requests import ClientDisconnect
 from app.core.errors import ErrorCode, failure
 from app.core.logging import request_event
 
+HEALTH_PATHS = frozenset({"/api/v1/health/live", "/api/v1/health/ready"})
+
+
+def _unique_object(fields):
+    result = dict(fields)
+    if len(result) != len(fields):
+        raise ValueError("Duplicate JSON member")
+    return result
+
+
+def _invalid_constant(_value):
+    raise ValueError("Invalid JSON constant")
+
 
 class RequestBoundary:
     def __init__(self, app, settings):
         self.app = app
         self.settings = settings
         self.active = 0
+        self.active_health = 0
+        self.health_budget = min(2, max(0, settings.max_active_api_requests - 1))
         self.hosts = {
             "localhost", "127.0.0.1",
             f"localhost:{settings.api_port}", f"127.0.0.1:{settings.api_port}",
@@ -39,6 +55,7 @@ class RequestBoundary:
             await send(message)
 
         async def reject(status_code, code, message):
+            scope["state"]["safe_error_code"] = code
             await failure(status_code, code, message, request_id)(scope, receive, send_headers)
 
         try:
@@ -49,11 +66,22 @@ class RequestBoundary:
             if len(scope["query_string"]) > self.settings.max_query_bytes:
                 await reject(400, ErrorCode.INVALID_REQUEST, "Query too large")
                 return
-            if self.active >= self.settings.max_active_api_requests:
+            health = scope.get("method") == "GET" and scope.get("path") in HEALTH_PATHS
+            ordinary_limit = self.settings.max_active_api_requests - self.health_budget
+            if (
+                self.active >= self.settings.max_active_api_requests
+                or (health and self.health_budget and self.active_health >= self.health_budget)
+                or (not health and self.active - self.active_health >= ordinary_limit)
+            ):
                 await reject(429, ErrorCode.RATE_LIMITED, "Request capacity exceeded")
                 return
             self.active += 1
+            self.active_health += int(health)
             try:
+                encodings = headers.getlist("content-encoding")
+                if encodings and (len(encodings) != 1 or encodings[0].lower() != "identity"):
+                    await reject(400, ErrorCode.INVALID_REQUEST, "Unsupported content encoding")
+                    return
                 sizes = headers.getlist("content-length")
                 if sizes and (len(sizes) != 1 or not sizes[0].isascii() or not sizes[0].isdigit()):
                     await reject(400, ErrorCode.INVALID_REQUEST, "Invalid content length")
@@ -75,6 +103,21 @@ class RequestBoundary:
                     if not chunk.get("more_body"):
                         break
 
+                if sizes and int(sizes[0]) != len(body):
+                    await reject(400, ErrorCode.INVALID_REQUEST, "Content length mismatch")
+                    return
+
+                if body and scope.get("method") == "POST":
+                    types = headers.getlist("content-type")
+                    if len(types) != 1 or types[0].partition(";")[0].strip().lower() != "application/json":
+                        await reject(400, ErrorCode.INVALID_REQUEST, "Expected a JSON request body")
+                        return
+                    try:
+                        json.loads(body.decode("utf-8"), object_pairs_hook=_unique_object, parse_constant=_invalid_constant)
+                    except (UnicodeError, ValueError, RecursionError):
+                        await reject(400, ErrorCode.INVALID_REQUEST, "Malformed JSON")
+                        return
+
                 replayed = False
 
                 async def replay():
@@ -87,6 +130,7 @@ class RequestBoundary:
                 await self.app(scope, replay, send_headers)
             finally:
                 self.active -= 1
+                self.active_health -= int(health)
         except ClientDisconnect:
             return
         except Exception:

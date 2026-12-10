@@ -14,6 +14,15 @@ CORE_COLUMNS = {
         "outcome", "request_id", "metadata", "created_at",
     },
 }
+AUDIT_RESOURCES = {
+    "foundation_verify": "foundation",
+    "login": "session",
+    "logout": "session",
+    "account_provision": "account",
+    "account_reset": "account",
+    "account_deactivate": "account",
+    "account_role": "account",
+}
 
 
 def core_ready(database):
@@ -37,23 +46,25 @@ def core_ready(database):
 
 def write_audit(session, *, action, outcome, actor_id=None, resource_id=None, request_id=None):
     # Deliberately no arbitrary metadata. Add reviewed action codes and DTOs with their use cases.
-    if action not in {"foundation_verify"} or outcome not in {"success", "denied", "failed"}:
+    if action not in AUDIT_RESOURCES or outcome not in {"success", "denied", "failed"}:
         raise ValueError("Unknown audit action or outcome")
     session.execute(text(
         "INSERT INTO public.audit_events "
         "(id, actor_id, action, resource_type, resource_id, outcome, request_id, metadata) "
-        "VALUES (:id, :actor, :action, 'foundation', :resource, :outcome, :request, '{}'::jsonb)"
+        "VALUES (:id, :actor, :action, :resource_type, :resource, :outcome, :request, '{}'::jsonb)"
     ), {
-        "id": uuid4(), "action": action, "outcome": outcome,
+        "id": uuid4(), "action": action, "outcome": outcome, "resource_type": AUDIT_RESOURCES[action],
         "actor": UUID(str(actor_id)) if actor_id is not None else None,
         "resource": str(UUID(str(resource_id))) if resource_id is not None else None,
         "request": str(UUID(str(request_id))) if request_id is not None else None,
     })
 
 
-def audit_denial(database, *, action, request_id=None):
+def audit_denial(database, *, action, request_id=None, outcome="denied"):
+    if outcome not in {"denied", "failed"}:
+        raise ValueError("Invalid best-effort audit outcome")
     try:
         with database.transaction() as session:
-            write_audit(session, action=action, outcome="denied", request_id=request_id)
+            write_audit(session, action=action, outcome=outcome, request_id=request_id)
     except (SQLAlchemyError, DatabaseTargetError, ValueError):
         logger.warning('{"event":"denial_audit_unavailable"}')

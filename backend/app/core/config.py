@@ -89,6 +89,12 @@ class Settings(BaseSettings):
             or self.db_max_overflow != 0
             or self.db_lock_timeout_ms >= self.db_statement_timeout_ms
             or self.log_level not in {"INFO", "WARNING", "ERROR"}
+            or (self.cookie_name, self.cookie_path) != ("rm_session", "/api/v1")
+            or (self.session_ttl_seconds, self.session_token_bytes) != (28800, 32)
+            or (self.argon2_memory_kib, self.argon2_time_cost, self.argon2_parallelism) != (19456, 2, 1)
+            or (self.login_attempts_per_username_per_60s, self.login_attempts_per_ip_per_60s,
+                self.auth_requests_per_user_per_60s, self.rate_limit_max_keys) != (5, 20, 120, 10000)
+            or (self.default_page_size, self.max_page_size, self.max_offset) != (50, 100, 1000000)
         ):
             raise ValueError("Unsafe or incompatible local profile")
         try:

@@ -6,9 +6,14 @@ from sqlalchemy.exc import DBAPIError, TimeoutError
 from starlette.exceptions import HTTPException
 
 from app.core.config import Settings, load_settings
+from app.core.contract import add_security_and_disabled_schemas
 from app.core.database import Database, DatabaseTargetError, is_dependency_failure
-from app.core.errors import ErrorCode, failure
+from app.core.errors import ApiProblem, ErrorCode, failure
+from app.core.rate_limit import RateLimiter
 from app.core.request_context import RequestBoundary
+from app.modules.access.router import router as access_router
+from app.modules.access.service import Access
+from app.modules.ml.router import router as disabled_ml_router
 from app.modules.operations.router import router
 
 
@@ -18,7 +23,10 @@ def create_app(settings: Settings | None = None):
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         app.state.database = Database(settings)
+        app.state.settings = settings
         try:
+            app.state.access = Access(app.state.database)
+            app.state.rate_limiter = RateLimiter(settings.rate_limit_max_keys)
             yield
         finally:
             app.state.database.engine.dispose()
@@ -29,6 +37,24 @@ def create_app(settings: Settings | None = None):
     )
     app.add_middleware(RequestBoundary, settings=settings)
     app.include_router(router, prefix="/api/v1")
+    app.include_router(access_router, prefix="/api/v1")
+    app.include_router(disabled_ml_router, prefix="/api/v1")
+
+    generate = app.openapi
+
+    def openapi():
+        document = generate()
+        add_security_and_disabled_schemas(document)
+        return document
+
+    app.openapi = openapi
+
+    @app.exception_handler(ApiProblem)
+    async def api_problem(request: Request, error):
+        request.state.safe_error_code = error.code
+        return failure(
+            error.status, error.code, error.message, request.state.request_id, retry_after=error.retry_after,
+        )
 
     @app.exception_handler(DBAPIError)
     @app.exception_handler(TimeoutError)
@@ -36,19 +62,25 @@ def create_app(settings: Settings | None = None):
     async def database_error(request: Request, error):
         request_id = request.state.request_id
         if is_dependency_failure(error):
-            request.state.database_error_code = ErrorCode.DEPENDENCY_UNAVAILABLE
+            request.state.safe_error_code = ErrorCode.DEPENDENCY_UNAVAILABLE
             return failure(503, ErrorCode.DEPENDENCY_UNAVAILABLE, "Core dependency unavailable", request_id)
-        request.state.database_error_code = ErrorCode.INTERNAL_ERROR
+        request.state.safe_error_code = ErrorCode.INTERNAL_ERROR
         return failure(500, ErrorCode.INTERNAL_ERROR, "Unexpected application failure", request_id)
 
     @app.exception_handler(RequestValidationError)
-    async def validation_error(request: Request, _error):
+    async def validation_error(request: Request, error):
+        if any(item["type"] == "json_invalid" for item in error.errors()):
+            request.state.safe_error_code = ErrorCode.INVALID_REQUEST
+            return failure(400, ErrorCode.INVALID_REQUEST, "Malformed JSON", request.state.request_id)
+        request.state.safe_error_code = ErrorCode.VALIDATION_FAILED
         return failure(422, ErrorCode.VALIDATION_FAILED, "Invalid request fields", request.state.request_id)
 
     @app.exception_handler(HTTPException)
     async def http_error(request: Request, error):
         if error.status_code == 404:
+            request.state.safe_error_code = ErrorCode.NOT_FOUND
             return failure(404, ErrorCode.NOT_FOUND, "Resource unavailable", request.state.request_id)
+        request.state.safe_error_code = ErrorCode.INVALID_REQUEST
         return failure(error.status_code, ErrorCode.INVALID_REQUEST, "Request rejected", request.state.request_id)
 
     return app
