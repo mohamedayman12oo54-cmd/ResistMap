@@ -1,0 +1,10 @@
+﻿gate_id,milestone,scope,required_evidence,failed_disposition,status
+RG-00,M0,PF-01–15 applicable,"Repository, host, authorization, revised cutoff, fixture and lock plan; optional PF-08/10/12 clearly scoped",HOLD implementation,NOT_CLEARED
+RG-01,M1,WP01–02,"6 P0; startup/migrations; auth, CSRF, roles, disabled ML; no optional tables",HOLD expansion,NOT_CLEARED
+RG-02,M2,WP03–05,"16 cumulative P0; import exact replay/rollback, rights, case and attachment end-to-end",HOLD expansion,NOT_CLEARED
+RG-03,M3,WP06–11,"31 cumulative P0; identity, notes/dispute, report and denied disclosure, dashboard; both branches accepted",HOLD expansion,NOT_CLEARED
+RG-04,M4,WP12–14,39 P0 implemented and accepted; all 24 core tables; no claim of release,HOLD release verification or explicit partial route,NOT_CLEARED
+RG-05,M5,WP15,"66 mandatory scenarios incl six ML boundary scenarios; 39 P0/24 tables; actual semantic spec, grants, restore, reproducible start, performance, scan and review evidence",NO-GO full core if any applicable required obligation fails/unrun/blocked,NOT_CLEARED
+RG-06,Integrated,API-22; OPS-23,"G5 plus actual frontend commit/browser tests, approved consumer deltas",API-only label if absent; integrated NO-GO,NOT_CLEARED
+RG-07,ML extension,WP16; DB-17; API-19; OPS-21 + boundary regression,Independent trust/runtime/science/rights gates; real golden tests and repeat full regression,ML remains disabled,NOT_CLEARED
+RG-08,Institutional,Original gates; AC/QS; OPS-28/29,"Independent owners, real evidence and authorization; engineering review cannot close them",NO-GO institutional/public/clinical,NOT_CLEARED
