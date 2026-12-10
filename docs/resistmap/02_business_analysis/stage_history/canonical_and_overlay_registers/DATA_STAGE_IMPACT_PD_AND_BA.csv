@@ -1,0 +1,20 @@
+Stage,Impact,Focus,Required_Correction,Original_Approval_Changed,Implemented_In_Historical_File
+PD-01,LOW,Source inventory and hypothesis framing,Annotate old evidence as prior saved-output and new export as distinct snapshot; no user validation,NO,NO
+PD-02,MEDIUM,Scientific evidence/uncertainty,"Add observed AMR conflicting classifications, compound measurements, standard gaps; do not infer lab error",NO,NO
+PD-03,MEDIUM,Roles/JTBD,Include source-curator ID repair and multi-stakeholder evidence interpretation as candidate tasks; no observed workflow,NO,NO
+PD-04,MEDIUM,Existing tools/O0,BV-BRC itself already provides genome and AST exports; correct competitive and source-provenance discussion,NO,NO
+PD-05,CRITICAL,"Data, Science, AI feasibility",Replace no-raw-data characterization with three audited user-provided files; highlight ID truncation and missing sequences,NO,NO
+PD-06,HIGH,MVP option framing,Keep M1 provisional; qualify eligible-case prerequisites and note that files do not enable genomic predictor training,NO,NO
+PD-07,HIGH,Rights and adoption,"Cite provider general public-use statement; check exact file origin, exported clinical fields and allowed hosting/redistribution",NO,NO
+PD-08,HIGH,Validation plan,Add 22 proposed audit issue worklist; 913 crosswalk review cases; freeze data snapshot and comparators,NO,NO
+BA-01,MEDIUM,Discovery to BA framing,Attach new evidence overlay and risk; no claim prior analyst interviews or validations,NO,NO
+BA-02,MEDIUM,Stakeholders/authority,Source data curator + qualified microbiologist + rights holder roles for ID provenance/data use remain unconfirmed,NO,NO
+BA-03,MEDIUM,Current State,Add source-ID corruption as proposed exception; no change to actual-as-is observation status,NO,NO
+BA-04,CRITICAL,Information and data context,Revise candidate identity semantics: Genome ID is textual and corrupted in provided metadata; source-backed link required,NO,NO
+BA-05,CRITICAL,Rules and decisions,Add candidate do-not-numeric-coerce/do-not-auto-dedup/compound-MIC/label-conflict gates; remain candidate not approved policy,NO,NO
+BA-06,HIGH,Needs / gaps / impact,"Quantified data defect becomes supported source gap, not user pain or product ROI",NO,NO
+BA-07,HIGH,Options and future state,O0 must include competent source re-export/clean join; I1 may be focused repair; M1 not automatically justified,NO,NO
+BA-08,HIGH,Draft requirements,"Review FR-05,06,08,09,11,12,23; QR-03,12; TR-02,05; do not apply changes to original 66",NO,NO
+BA-09,HIGH,Verification/validation,"Add new negative scenarios for trailing zeros, collision, slash MIC and missing DNA; original 39 proposals remain unchanged",NO,NO
+BA-10,HIGH,Priority/governance,"Raise audit HOLD POINT in investigation order, not build priority; preserve unassigned priorities and 151 issue snapshot",NO,NO
+BA-11,CRITICAL,Baseline handoff,Include evidence quarantine addendum and detailed gate; no design authorization; original 151 remains immutable,NO,NO

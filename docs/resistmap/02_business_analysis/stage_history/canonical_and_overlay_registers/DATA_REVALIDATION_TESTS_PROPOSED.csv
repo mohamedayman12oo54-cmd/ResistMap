@@ -1,0 +1,16 @@
+Test_ID,Case,Test_Data_or_Condition,Expected_Candidate_Outcome,Executed,Approved_By_Science
+DQ-T01,ID preserved with trailing zero,"Input `562.100540`, roundtrip as string",The exact string remains unchanged; no numeric cast,NO,NO
+DQ-T02,Collision quarantine,Metadata `562.10054` linked to two distinct Genome Names,Both preserved as unresolved; no automatic pairing,NO,NO
+DQ-T03,Crosswalk triad,Genome Name + SRA + full text Genome ID,Conflicting mapping requires source validation; not assumed isolate,NO,NO
+DQ-T04,Compound measurement,Value `<=8/4` for combination agent,"Retain original ratio as text, do not float cast",NO,NO
+DQ-T05,Double equals,Measurement `==6`,Preserve original and require source parser review,NO,NO
+DQ-T06,Contradictory AST,Same Genome/Drug marked Resistant and Susceptible,"Keep two source observations, no overwrite",NO,NO
+DQ-T07,Missing category,"MIC present, Resistant Phenotype blank",Mark class unavailable; no derived S/I/R,NO,NO
+DQ-T08,Label-only,"Resistant Phenotype present, Measurement empty",No invented MIC,NO,NO
+DQ-T09,Missing genomic sequence,Metadata+AMR+SRA crosswalk only,Prediction training blocked pending sequence/features,NO,NO
+DQ-T10,Missing AMR test date,No observation date in exported AMR schema,No trend claim or temporal holdout by test date,NO,NO
+DQ-T11,Egypt metadata,143 Egypt records; 0 joined AMR records,No Egyptian paired-data generalization,NO,NO
+DQ-T12,Deprecated / Plasmid,Genome Status Deprecated or Plasmid,No silent valid-isolate filtering,NO,NO
+DQ-T13,Input privacy check,Host Age/Health fields nonempty,Perform rights/privacy check before export/release,NO,NO
+DQ-T14,Unverified export age,Date Modified max May 2024 and May31 filename,Do not claim current snapshot without provider manifest,NO,NO
+DQ-T15,Fair alternatives,O0 improves ID ingestion without new platform,Compare O0/I1/M1 without predetermined build preference,NO,NO
