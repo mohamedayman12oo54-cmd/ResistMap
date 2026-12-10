@@ -1,0 +1,17 @@
+Scenario_ID,Scenario,Suggested_Research_Review,Evidence_or_Authority_Needed,Status
+EX07-01,AST absent; genome present,Prevent fabricated paired comparison,Data/biology review,HYPOTHETICAL_NOT_TESTED
+EX07-02,Multiple runs per BioSample,Do not infer independent isolates,AI/Data join audit,HYPOTHETICAL_NOT_TESTED
+EX07-03,Ambiguous isolate to AST link,"Record uncertainty, seek source confirmation",Source steward + AI/Data,HYPOTHETICAL_NOT_TESTED
+EX07-04,AST method/edition unknown,No unsupported reinterpretation,Lab + microbiologist,HYPOTHETICAL_NOT_TESTED
+EX07-05,MIC qualifier < or >,Preserve inequality sign and unit,Microbiology reviewer,HYPOTHETICAL_NOT_TESTED
+EX07-06,Historic I with unknown standard,No blind EUCAST reinterpretation,Laboratory + microbiologist,HYPOTHETICAL_NOT_TESTED
+EX07-07,Genotype–phenotype conflict,Review; no automatic assignment of error,Microbiology reviewer,HYPOTHETICAL_NOT_TESTED
+EX07-08,Different genomic tool results,Show tool/version distinct; no forced agreement,Bioinformatician + microbiologist,HYPOTHETICAL_NOT_TESTED
+EX07-09,Low quality genome,Limit conclusions until evidence is reviewed,AI/Data + qualified scientist,HYPOTHETICAL_NOT_TESTED
+EX07-10,Reviewer without institutional mandate,Not a formal laboratory authorization,PI + institution,HYPOTHETICAL_NOT_TESTED
+EX07-11,Scientific reviewer disagreement,"Record disputed, escalate per verified policy",PI + authorized reviewers,HYPOTHETICAL_NOT_TESTED
+EX07-12,Source record correction,Version/provenance of correction captured,Source steward,HYPOTHETICAL_NOT_TESTED
+EX07-13,Export/derivative sharing not permitted,Do not release case report or underlying data,Rights holder / legal,HYPOTHETICAL_NOT_TESTED
+EX07-14,Report mistaken for clinical output,Comprehension study and risk response required,Domain / legal / PO,HYPOTHETICAL_NOT_TESTED
+EX07-15,O0 scientifically equal to M1,No-build remains eligible to win,PO + independent reviewer,HYPOTHETICAL_NOT_TESTED
+EX07-16,Apparent temporal MIC shift,Not an outbreak or validated alert,Surveillance specialist - deferred,HYPOTHETICAL_NOT_TESTED

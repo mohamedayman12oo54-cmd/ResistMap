@@ -1,0 +1,12 @@
+Stage,Current_Status,Scope_Limit
+Product Discovery,OWNER_APPROVED_DOCUMENTARY_BASELINE,"Original hypotheses, tests, expert/legal reviews unresolved"
+BA-01,OWNER_APPROVED,Discovery handoff and BA framing only
+BA-02,OWNER_APPROVED_CONDITIONAL,Desk stakeholder/authority analysis; field elicitation not performed
+BA-03,OWNER_APPROVED_CONDITIONAL,Desk-derived current state; no institutional As-Is verified
+BA-04,OWNER_APPROVED_CONDITIONAL,Conceptual information semantics only; no schema/AST/AI/Data rights approved
+BA-05,OWNER_APPROVED_CONDITIONAL,Candidate rules and decision examples; no operational authority signed
+BA-06,OWNER_APPROVED_CONDITIONAL_2026-11-05,Needs/gaps/impact desk study; user and benefits validation absent
+BA-07,OWNER_APPROVED_CONDITIONAL_ANALYSIS_2026-11-05,"O0,I1,M1 options; approval of analysis only, no implementation or final To-Be"
+BA-07 DOCUMENTARY PACKAGE,PREPARED_FOR_OWNER_DOCUMENT_REVIEW,Newly assembled files and traceability require distinct owner file/baseline acceptance
+BA-08,NOT_STARTED,Explicit separate owner authorization required
+BA-09 through BA-11,NOT_STARTED,"No requirements baseline, architecture or delivery authorization"
