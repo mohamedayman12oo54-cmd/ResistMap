@@ -1,0 +1,427 @@
+{
+  "baseline_sha256": "c33feccb74e7075072c3fbd0977bd50a55b2868e71ba9cc296fd169cd885e441",
+  "baseline_contract": "0.5.0",
+  "decision": "IP-DEC-002 accepted; IP-DEC-004 applied at task level, edges unchanged",
+  "packages": [
+    {
+      "id": "WP-00",
+      "slice": "G0",
+      "name": "Repository and execution preflight",
+      "depends_on": [],
+      "operation_ids": [],
+      "new_tables": [],
+      "illustrative_weight": 2,
+      "exit_evidence": "Read-only repository/host inspection only after permission; signed final plan, canonical target, branch/HEAD, ownership, available capacity/cutoff, native/Compose route, fixture rights, execution GO. Stop on unresolved core blocker. No installs or writes in the read-only probe; provisioning is WP01.",
+      "status": "NOT_STARTED",
+      "execution_authorized": false,
+      "illustrative_earliest_start": 0,
+      "illustrative_earliest_finish": 2,
+      "illustrative_slack": 0
+    },
+    {
+      "id": "WP-01",
+      "slice": "S0",
+      "name": "Runtime scaffold and migration foundation",
+      "depends_on": [
+        "WP-00"
+      ],
+      "operation_ids": [
+        "live",
+        "ready"
+      ],
+      "new_tables": [
+        "users",
+        "sessions",
+        "audit_events"
+      ],
+      "illustrative_weight": 3,
+      "exit_evidence": "Approved workspace; lock core deps, provision isolated synthetic PostgreSQL/test DB and roles, migrations, safe config, error/audit plumbing, readiness and liveness; verify clean install, migration, restart, no superuser.",
+      "status": "NOT_STARTED",
+      "execution_authorized": false,
+      "illustrative_earliest_start": 2,
+      "illustrative_earliest_finish": 5,
+      "illustrative_slack": 0
+    },
+    {
+      "id": "WP-02",
+      "slice": "S0",
+      "name": "Access, authorization and capability guards",
+      "depends_on": [
+        "WP-01"
+      ],
+      "operation_ids": [
+        "login",
+        "me",
+        "logout",
+        "capabilities"
+      ],
+      "new_tables": [],
+      "illustrative_weight": 3,
+      "exit_evidence": "Provision accounts via operator CLI, Argon2id sessions, origin/CSRF, rate limits, audit atomicity, request bounds; mount contract-consistent disabled P1 behavior (503 where unavailable) without optional tables; negative auth/security tests. S0 exit.",
+      "status": "NOT_STARTED",
+      "execution_authorized": false,
+      "illustrative_earliest_start": 5,
+      "illustrative_earliest_finish": 8,
+      "illustrative_slack": 0
+    },
+    {
+      "id": "WP-03",
+      "slice": "S1",
+      "name": "Evidence foundation and offline import",
+      "depends_on": [
+        "WP-02"
+      ],
+      "operation_ids": [],
+      "new_tables": [
+        "data_sources",
+        "dataset_releases",
+        "usage_decisions",
+        "import_runs",
+        "source_records",
+        "identifier_claims",
+        "genome_metadata",
+        "ast_observations",
+        "data_quality_flags",
+        "source_corrections"
+      ],
+      "illustrative_weight": 5,
+      "exit_evidence": "Synthetic-only fixtures and manifest; denied rights before artifact read, raw strings and duplicate occurrences preserved, exact replay, transaction rollback, source history; typed genome projection now even though its public endpoint is later.",
+      "status": "NOT_STARTED",
+      "execution_authorized": false,
+      "illustrative_earliest_start": 8,
+      "illustrative_earliest_finish": 13,
+      "illustrative_slack": 0
+    },
+    {
+      "id": "WP-04",
+      "slice": "S1",
+      "name": "Permitted evidence explorer",
+      "depends_on": [
+        "WP-03"
+      ],
+      "operation_ids": [
+        "sources",
+        "releases",
+        "records",
+        "recordDetail",
+        "astObservations"
+      ],
+      "new_tables": [],
+      "illustrative_weight": 3,
+      "exit_evidence": "Source/release/record/AST reads; wire-kind mapping, allowlisted DTOs, rights before counts, stable offset pagination, exact MIC and opaque IDs; test revoked/unknown rights.",
+      "status": "NOT_STARTED",
+      "execution_authorized": false,
+      "illustrative_earliest_start": 13,
+      "illustrative_earliest_finish": 16,
+      "illustrative_slack": 0
+    },
+    {
+      "id": "WP-05",
+      "slice": "S1",
+      "name": "Research case and evidence attachments",
+      "depends_on": [
+        "WP-04"
+      ],
+      "operation_ids": [
+        "cases",
+        "createCase",
+        "caseDetail",
+        "attach",
+        "caseEvidence"
+      ],
+      "new_tables": [
+        "research_cases",
+        "case_members",
+        "case_evidence"
+      ],
+      "illustrative_weight": 4,
+      "exit_evidence": "Owner/member scope from first case, composite constraints, active attachment uniqueness, If-Match where contract requires, release-before-case locks, audit. Fixture members controlled; login→browse→case→attach→reload passes on PG. S1 exit.",
+      "status": "NOT_STARTED",
+      "execution_authorized": false,
+      "illustrative_earliest_start": 16,
+      "illustrative_earliest_finish": 20,
+      "illustrative_slack": 0
+    },
+    {
+      "id": "WP-06",
+      "slice": "S2",
+      "name": "Genome and identity investigation",
+      "depends_on": [
+        "WP-05"
+      ],
+      "operation_ids": [
+        "genomes",
+        "investigate",
+        "investigation"
+      ],
+      "new_tables": [
+        "identity_investigations",
+        "identity_links"
+      ],
+      "illustrative_weight": 4,
+      "exit_evidence": "Genome metadata, exact-text diagnostic, bounded candidate states; no automatic verified biological links; current rights on all inspected releases; ambiguous/capped and no-match outcomes tested.",
+      "status": "NOT_STARTED",
+      "execution_authorized": false,
+      "illustrative_earliest_start": 20,
+      "illustrative_earliest_finish": 24,
+      "illustrative_slack": 0
+    },
+    {
+      "id": "WP-07",
+      "slice": "S2",
+      "name": "Case lifecycle and eligibility",
+      "depends_on": [
+        "WP-05"
+      ],
+      "operation_ids": [
+        "updateCase",
+        "eligibility"
+      ],
+      "new_tables": [],
+      "illustrative_weight": 2,
+      "exit_evidence": "Owner-only versioned updates/archive, eligibility is demo not scientific clearance; stale/missing If-Match and archived writes tested.",
+      "status": "NOT_STARTED",
+      "execution_authorized": false,
+      "illustrative_earliest_start": 20,
+      "illustrative_earliest_finish": 22,
+      "illustrative_slack": 2
+    },
+    {
+      "id": "WP-08",
+      "slice": "S2",
+      "name": "Comparison and attributed reviews",
+      "depends_on": [
+        "WP-06",
+        "WP-07"
+      ],
+      "operation_ids": [
+        "comparison",
+        "notes",
+        "createNote"
+      ],
+      "new_tables": [
+        "review_notes",
+        "review_evidence"
+      ],
+      "illustrative_weight": 4,
+      "exit_evidence": "Bounded selected attachments, no missing-optional-table queries, preserve review revisions and author-only updates; cross-case and revocation tests.",
+      "status": "NOT_STARTED",
+      "execution_authorized": false,
+      "illustrative_earliest_start": 24,
+      "illustrative_earliest_finish": 28,
+      "illustrative_slack": 0
+    },
+    {
+      "id": "WP-09",
+      "slice": "S2",
+      "name": "Dispute trail",
+      "depends_on": [
+        "WP-08"
+      ],
+      "operation_ids": [
+        "disputes",
+        "createDispute"
+      ],
+      "new_tables": [
+        "disputes",
+        "dispute_notes"
+      ],
+      "illustrative_weight": 2,
+      "exit_evidence": "Distinct same-case permitted notes, no automated winner, history and version/audit transaction tests.",
+      "status": "NOT_STARTED",
+      "execution_authorized": false,
+      "illustrative_earliest_start": 28,
+      "illustrative_earliest_finish": 30,
+      "illustrative_slack": 0
+    },
+    {
+      "id": "WP-10",
+      "slice": "S2",
+      "name": "Report drafts and disclosure assessment",
+      "depends_on": [
+        "WP-09"
+      ],
+      "operation_ids": [
+        "reports",
+        "createReport",
+        "report",
+        "assessDisclosure"
+      ],
+      "new_tables": [
+        "research_reports",
+        "disclosure_decisions"
+      ],
+      "illustrative_weight": 4,
+      "exit_evidence": "Immutable internal report snapshot, current source rights and staleness checks, denied external disclosure; report/assessment semantics per REC-03, no ML report contents. Critical journey integration evidence.",
+      "status": "NOT_STARTED",
+      "execution_authorized": false,
+      "illustrative_earliest_start": 30,
+      "illustrative_earliest_finish": 34,
+      "illustrative_slack": 0
+    },
+    {
+      "id": "WP-11",
+      "slice": "S2",
+      "name": "Authorized dashboard overview",
+      "depends_on": [
+        "WP-05"
+      ],
+      "operation_ids": [
+        "analyticsOverview"
+      ],
+      "new_tables": [],
+      "illustrative_weight": 2,
+      "exit_evidence": "Read-only descriptive source-row denominator; current rights before aggregation; no biological isolate counts. S2 exit requires WP10 and WP11 and journey tests.",
+      "status": "NOT_STARTED",
+      "execution_authorized": false,
+      "illustrative_earliest_start": 20,
+      "illustrative_earliest_finish": 22,
+      "illustrative_slack": 12
+    },
+    {
+      "id": "WP-12",
+      "slice": "S3",
+      "name": "Case membership lifecycle and detach",
+      "depends_on": [
+        "WP-10",
+        "WP-11"
+      ],
+      "operation_ids": [
+        "members",
+        "setMember",
+        "revokeMember",
+        "detach"
+      ],
+      "new_tables": [],
+      "illustrative_weight": 3,
+      "exit_evidence": "Owner/membership lifecycle, revocation, detach history, version/locks/audit; verify rights after access removal. No deferral of prior membership checks.",
+      "status": "NOT_STARTED",
+      "execution_authorized": false,
+      "illustrative_earliest_start": 34,
+      "illustrative_earliest_finish": 37,
+      "illustrative_slack": 0
+    },
+    {
+      "id": "WP-13",
+      "slice": "S3",
+      "name": "Identifier search and remaining analytics",
+      "depends_on": [
+        "WP-10",
+        "WP-11"
+      ],
+      "operation_ids": [
+        "identifierSearch",
+        "astDistribution",
+        "qualityDistribution"
+      ],
+      "new_tables": [],
+      "illustrative_weight": 3,
+      "exit_evidence": "Exact opaque search, rights-filtered distributions, bounded groups and stable pagination; negative scope tests.",
+      "status": "NOT_STARTED",
+      "execution_authorized": false,
+      "illustrative_earliest_start": 34,
+      "illustrative_earliest_finish": 37,
+      "illustrative_slack": 0
+    },
+    {
+      "id": "WP-14",
+      "slice": "S3",
+      "name": "Restricted audit retrieval",
+      "depends_on": [
+        "WP-10",
+        "WP-11"
+      ],
+      "operation_ids": [
+        "audit"
+      ],
+      "new_tables": [],
+      "illustrative_weight": 1,
+      "exit_evidence": "Restricted sanitized audit read; writes already mandatory since WP01/02; no secret/AST payload exposure. S3 exit requires WP12–14 and coverage checks.",
+      "status": "NOT_STARTED",
+      "execution_authorized": false,
+      "illustrative_earliest_start": 34,
+      "illustrative_earliest_finish": 35,
+      "illustrative_slack": 2
+    },
+    {
+      "id": "WP-15",
+      "slice": "G1",
+      "name": "Release verification and evidence pack",
+      "depends_on": [
+        "WP-12",
+        "WP-13",
+        "WP-14"
+      ],
+      "operation_ids": [],
+      "new_tables": [],
+      "illustrative_weight": 5,
+      "exit_evidence": "Real PG full applicable tests, OpenAPI semantic and generated contract validation, dependency scan, failure injection, backup/restore/session invalidation, performance baseline, reproducible startup, coverage report. Conditional FE verification separate; no release if critical failure. Partial route only via owner-approved scope and re-evaluated gates.",
+      "status": "NOT_STARTED",
+      "execution_authorized": false,
+      "illustrative_earliest_start": 37,
+      "illustrative_earliest_finish": 42,
+      "illustrative_slack": 0
+    },
+    {
+      "id": "WP-16",
+      "slice": "S4",
+      "name": "Conditional genuine ML extension",
+      "depends_on": [
+        "WP-15"
+      ],
+      "operation_ids": [
+        "models",
+        "predictions",
+        "infer"
+      ],
+      "new_tables": [
+        "model_versions",
+        "predictions"
+      ],
+      "illustrative_weight": 4,
+      "exit_evidence": "HOLD; separate trust, runtime, feature/classes, OS isolation, rights, scientific coverage and explicit authorization. Optional migrations and genuine runner tests, no fallback. Core route guards are delivered in WP02; P1 live operations are not counted as complete. Separate release verification if activated.",
+      "status": "BLOCKED_GATED",
+      "execution_authorized": false,
+      "illustrative_earliest_start": null,
+      "illustrative_earliest_finish": null,
+      "illustrative_slack": null
+    }
+  ],
+  "topological_order": [
+    "WP-00",
+    "WP-01",
+    "WP-02",
+    "WP-03",
+    "WP-04",
+    "WP-05",
+    "WP-06",
+    "WP-07",
+    "WP-11",
+    "WP-08",
+    "WP-09",
+    "WP-10",
+    "WP-12",
+    "WP-13",
+    "WP-14",
+    "WP-15",
+    "WP-16"
+  ],
+  "illustrative_critical_path": [
+    "WP-00",
+    "WP-01",
+    "WP-02",
+    "WP-03",
+    "WP-04",
+    "WP-05",
+    "WP-06",
+    "WP-08",
+    "WP-09",
+    "WP-10",
+    "WP-12",
+    "WP-15"
+  ],
+  "illustrative_path_weight": 42,
+  "illustrative_serial_weight": 50,
+  "weight_unit": "arbitrary relative planning units, not hours or measured duration",
+  "gates": "No actual CPM until durations, resource availability, authorization, actual host and deadline hour verified; hold WP-16 separately. Partial release branch not preapproved."
+}

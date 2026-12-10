@@ -1,0 +1,42 @@
+flowchart TD
+    WP00["WP-00 Repository and execution preflight"]
+    WP01["WP-01 Runtime scaffold and migration foundation"]
+    WP02["WP-02 Access, authorization and capability guards"]
+    WP03["WP-03 Evidence foundation and offline import"]
+    WP04["WP-04 Permitted evidence explorer"]
+    WP05["WP-05 Research case and evidence attachments"]
+    WP06["WP-06 Genome and identity investigation"]
+    WP07["WP-07 Case lifecycle and eligibility"]
+    WP08["WP-08 Comparison and attributed reviews"]
+    WP09["WP-09 Dispute trail"]
+    WP10["WP-10 Report drafts and disclosure assessment"]
+    WP11["WP-11 Authorized dashboard overview"]
+    WP12["WP-12 Case membership lifecycle and detach"]
+    WP13["WP-13 Identifier search and remaining analytics"]
+    WP14["WP-14 Restricted audit retrieval"]
+    WP15["WP-15 Release verification and evidence pack"]
+    WP16["WP-16 Conditional genuine ML extension"]
+    WP00 --> WP01
+    WP01 --> WP02
+    WP02 --> WP03
+    WP03 --> WP04
+    WP04 --> WP05
+    WP05 --> WP06
+    WP05 --> WP07
+    WP06 --> WP08
+    WP07 --> WP08
+    WP08 --> WP09
+    WP09 --> WP10
+    WP05 --> WP11
+    WP10 --> WP12
+    WP11 --> WP12
+    WP10 --> WP13
+    WP11 --> WP13
+    WP10 --> WP14
+    WP11 --> WP14
+    WP12 --> WP15
+    WP13 --> WP15
+    WP14 --> WP15
+    WP15 -.-> WP16
+    classDef gated stroke-dasharray: 5 5;
+    class WP16 gated;
