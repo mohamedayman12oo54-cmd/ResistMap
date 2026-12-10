@@ -1,0 +1,22 @@
+Source_ID,Title,Exact_Path_or_URL,Evidence_Status,Use_And_Caveat
+SRC01,User-approved discovery baseline,ResistMap_Final_Product_Discovery_Documentation_v1.0_RC1/documents/01_MASTER_DISCOVERY_BASELINE.md,OWNER_APPROVED_DOCUMENTARY,Current owner approval supersedes historical RC1 pending status inside archived text; hypotheses/permissions unchanged
+SRC02,BA-01 Discovery Handoff & Analysis Charter,ResistMap_Business_Analysis_Kickoff_v0.1/02_BA01_Discovery_Handoff_Review_v0.1.md,OWNER_APPROVED_DESK,Context and outstanding issues only
+SRC03,BA-02 Stakeholder roles and authority,ResistMap_BA02_Stakeholders_Authority_Elicitation_v0.1/02_Stakeholder_Roles_and_Decision_Authority_v0.1.md,OWNER_APPROVED_CONDITIONAL,No actual interviews or authority signatures
+SRC04,BA-03 Current-State Assessment,ResistMap_BA03_Current_State_Existing_Workflows_v0.1/01_BA03_Current_State_Assessment_v0.1.md,OWNER_APPROVED_DESK,Tool-documented steps; composite As-Is unverified
+SRC05,BA-03 Measurement Plan,ResistMap_BA03_Current_State_Existing_Workflows_v0.1/MEASUREMENT_PLAN.csv,UNEXECUTED_MEASURE_PLAN,No observed baseline or targets
+SRC06,BA-03 Exception Case Register,ResistMap_BA03_Current_State_Existing_Workflows_v0.1/EXCEPTION_CASE_REGISTER.csv,HYPOTHETICAL_SCENARIOS,Not actual ResistMap incidents
+SRC07,BA-04 Information Assessment,ResistMap_BA04_Business_Information_Data_Context_v0.1/01_BA04_Business_Information_Assessment_v0.1.md,OWNER_APPROVED_DESK,Conceptual information only; schema unapproved
+SRC08,BA-04 Information Audit Brief,ResistMap_BA04_Business_Information_Data_Context_v0.1/04_Identifier_Identity_Join_Audit_Brief_v0.1.md,UNVERIFIED_NOTEBOOK_OUTPUTS,Counts not independently recomputed
+SRC09,BA-05 Rule and Decision Assessment,ResistMap_BA05_Business_Rules_Decision_Analysis_v0.1/01_BA05_Business_Rules_and_Decision_Assessment.md,OWNER_APPROVED_CONDITIONAL,No institutional rule approval
+SRC10,BA-05 Rule Register,ResistMap_BA05_Business_Rules_Decision_Analysis_v0.1/BUSINESS_RULE_REGISTER.csv,CANDIDATE_RULES,"8 source, 8 owner scope, 34 candidate, 17 TBD policies"
+SRC11,BA-05 Decision Catalogue,ResistMap_BA05_Business_Rules_Decision_Analysis_v0.1/DECISION_CATALOGUE.csv,UNVERIFIED_DECISIONS,"12 families, no institution signoffs"
+SRC12,BA-05 Open Issue Register,ResistMap_BA05_Business_Rules_Decision_Analysis_v0.1/BA05_OPEN_ISSUES.csv,OPEN_67,Preserve all exact original records
+SRC13,PD-08 Validation Strategy,ResistMap_PD08_Validation_Strategy_Discovery_Decision_v0.1.md,APPROVED_PLAN_UNEXECUTED,"9 planned protocols, none executed"
+SRC14,Official NCBI AST Browser Docs,https://www.ncbi.nlm.nih.gov/pathogens/docs/ast/,EXTERNAL_PROVIDER_FACT,"Submitted phenotypic AST, row granularity, no vetting of relationships"
+SRC15,EUCAST Definition of S/I/R,https://www.eucast.org/bacteria/clinical-breakpoints-and-interpretation/definition-of-s-i-and-r/,EXTERNAL_STANDARD_FACT,2019 definition for I; not retrospective reinterpretation permission
+SRC16,EUCAST Clinical Breakpoints,https://www.eucast.org/bacteria/clinical-breakpoints-and-interpretation/clinical-breakpoint-tables/,EXTERNAL_VERSIONED_STANDARD,"v16.1 effective 24 June to 31 Dec 2026, no blanket application"
+SRC17,WHO GLASS-AMR Manual,https://www.who.int/publications/i/item/9789240076600,EXTERNAL_SURVEILLANCE_GUIDANCE,"Only for surveillance methodology context, not Track B feasibility"
+SRC18,IIBA Business Analysis Standard,https://www.iiba.org/knowledgehub/the-business-analysis-standard/,METHODOLOGY,Value and need before technology; no fixed score invented
+SRC19,BA Skill supplied by user,Business-Analysis-Skill.md,METHODOLOGY,"Need->gap->impact->outcome; status, traceability and authority preserved"
+SRC20,ResistMap Proposal,ResistMap_Proposal.pdf,ORIGINAL_PROPOSAL,"Original core prediction vision historical, superseded only provisionally for M1"
+SRC21,IIBA Outcomes and Value Creation,https://www.iiba.org/knowledgehub/the-business-analysis-standard/2-understanding-business-analysis/2-5-outcomes-and-value-creation/,METHODOLOGY,Outcome and value separated from feature output
