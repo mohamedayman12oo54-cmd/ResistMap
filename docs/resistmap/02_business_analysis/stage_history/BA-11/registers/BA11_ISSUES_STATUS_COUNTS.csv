@@ -1,0 +1,19 @@
+﻿Status_Original,Count,Editorial_Interpretation
+BLOCKED,16,Preserve original meaning; not a closure instruction
+BLOCKED FOR DATA TRANSFER,1,Preserve original meaning; not a closure instruction
+BLOCKED_FOR_DATA_SHARING,1,Preserve original meaning; not a closure instruction
+BLOCKED_FOR_DATA_USE,1,Preserve original meaning; not a closure instruction
+BLOCKED_FOR_EXPORT,1,Preserve original meaning; not a closure instruction
+BLOCKED_FOR_INTERPRETATION,1,Preserve original meaning; not a closure instruction
+BLOCKED_FOR_JOIN_POLICY,1,Preserve original meaning; not a closure instruction
+BLOCKED_FOR_M2,1,Preserve original meaning; not a closure instruction
+BLOCKED_FOR_SCIENCE_CLAIMS,1,Preserve original meaning; not a closure instruction
+BLOCKED_FOR_SENSITIVE_PROCESSING,1,Preserve original meaning; not a closure instruction
+BLOCKED_WHERE_APPLICABLE,1,Preserve original meaning; not a closure instruction
+DEFERRED,2,Preserve original meaning; not a closure instruction
+NOT EXECUTED,1,Preserve original meaning; not a closure instruction
+OPEN,99,Preserve original meaning; not a closure instruction
+OPEN / NOT AUTHORIZED,1,Preserve original meaning; not a closure instruction
+OPEN_DOCUMENTARY,1,Preserve original meaning; not a closure instruction
+OPEN_REVIEW_OR_BLOCKED,20,Preserve original meaning; not a closure instruction
+UNKNOWN,1,Preserve original meaning; not a closure instruction

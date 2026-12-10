@@ -1,0 +1,16 @@
+﻿Decision_ID,Question,Status,Date,Basis,Consequence
+D-01,Approve BA-10 documentary analysis,OWNER_APPROVED_CONDITIONAL,2026-11-05,Product Owner explicit current message,No priority/build/specialist rights implied
+D-02,Authorize BA-11 desk analysis now,OWNER_AUTHORIZED_STAGE_START,2026-11-05,Product Owner explicit current message,Only analysis and documentation
+D-03,Do not start System Design without new explicit authorization,OWNER_INSTRUCTION_ACTIVE,2026-11-05,Product Owner explicit current message,Handoff is an informational packet
+D-04,Approve BA-11 documentary baseline,PENDING_OWNER,TBD,BA-11 signoff page,No requirements implementation release
+D-05,"Select O0, I1 or M1",UNRESOLVED,TBD,Fair option study and owner decision,O0 remains valid winner
+D-06,Approve requirements for implementation,NOT_AUTHORIZED,TBD,"Real validation, corrections, authority, selected option",All 66 unapproved
+D-07,Apply 39 BA09 change proposals,NOT_APPLIED,TBD,Per-change approval and impact propagation,Original requirement source remains frozen
+D-08,Approve numeric acceptance and quality thresholds,TBD,TBD,Owner/experts/scientific metrics,12 QR thresholds not set
+D-09,Adopt AST / MIC reinterpretation policy,NOT_AUTHORIZED,TBD,Qualified microbiologist and lab policy owner,Preserve original values
+D-10,Accept isolate-to-phenotype labels and joins,NOT_AUTHORIZED,TBD,AI/Data and qualified domain validation,Notebook discrepancies unresolved
+D-11,"Grant source, operation and recipient permissions",NOT_AUTHORIZED,TBD,Rights holder and legal/privacy owner,Public data ≠ unrestricted use
+D-12,Assign real institutional review and correction owners,TBD,TBD,Institutional/lab/PI authority,Candidate roles not signed
+D-13,Authorize M2 prediction model,BLOCKED,TBD,AI/Data domain evidence and owner scope approval,M2 out of scope
+D-14,Authorize Track B surveillance,DEFERRED,TBD,Separately validated surveillance program,No early-warning claims
+D-15,Start System Design,NOT_AUTHORIZED,TBD,Separate explicit Product Owner instruction after relevant gates,Current stage cannot initiate design

@@ -1,0 +1,16 @@
+﻿Stage,Owner_Decision,Evidence,Source_Artifact,Remaining_Limit,Design_Authorization
+Product Discovery,APPROVED_DOCUMENTARY_BASELINE,User explicit approval on 2026-11-05,ResistMap_Final_Product_Discovery_Documentation_v1.0_RC1.zip,Scientific validation/data rights/clinical/regulatory approvals absent,NO
+BA-01,OWNER_APPROVED_CONDITIONAL_DOCUMENTARY,User explicit conditional owner approval for BA-01 (current conversation),ResistMap_Business_Analysis_Kickoff_v0.1.zip,Framing approved; technical/scientific validation absent,NO
+BA-02,OWNER_APPROVED_CONDITIONAL_DOCUMENTARY,User explicit conditional owner approval for BA-02 (current conversation),ResistMap_BA02_Stakeholders_Authority_Elicitation_v0.1.zip,"Elicitation plan approved, no actual interviews",NO
+BA-03,OWNER_APPROVED_CONDITIONAL_DOCUMENTARY,User explicit conditional owner approval for BA-03 (current conversation),ResistMap_BA03_Current_State_Existing_Workflows_v0.1.zip,"Desk-derived As-Is, not institutionally verified",NO
+BA-04,OWNER_APPROVED_CONDITIONAL_DOCUMENTARY,User explicit conditional owner approval for BA-04 (current conversation),ResistMap_BA04_Business_Information_Data_Context_v0.1.zip,Conceptual information semantics and rights unapproved,NO
+BA-05,OWNER_APPROVED_CONDITIONAL_DOCUMENTARY,User explicit conditional owner approval for BA-05 (current conversation),ResistMap_BA05_Business_Rules_Decision_Analysis_v0.1.zip,Rules/decision tables are not institutional or AST policy,NO
+BA-06,OWNER_APPROVED_CONDITIONAL_DOCUMENTARY,User explicit conditional owner approval for BA-06 (current conversation),ResistMap_BA06_Business_Needs_Gaps_Impact_v0.1.zip,Value and needs not field validated,NO
+BA-07,OWNER_APPROVED_CONDITIONAL_DOCUMENTARY,User explicit conditional owner approval for BA-07 (current conversation),ResistMap_BA07_Future_State_Solution_Options_v0.1.zip,O0/I1/M1 only for fair comparison; no option selected,NO
+BA-08,OWNER_APPROVED_CONDITIONAL_DOCUMENTARY,User explicit conditional owner approval for BA-08 (current conversation),ResistMap_BA08_Requirements_Definition_Modeling_v0.1.zip,66 draft requirements not accepted for implementation,NO
+BA-09,OWNER_APPROVED_CONDITIONAL_DOCUMENTARY,User explicit conditional owner approval for BA-09 (current conversation),ResistMap_BA09_Requirements_Verification_Validation_v0.1.zip,Documentary verification; real validation not executed,NO
+BA-10,OWNER_APPROVED_CONDITIONAL_DOCUMENTARY,User explicit conditional owner approval for BA-10 (current conversation),ResistMap_BA10_Prioritization_Traceability_Governance_v0.1.zip,"151 issues retained, 39 edits pending, priority unassigned",NO
+BA-11,DRAFT_AWAITING_OWNER,User authorized start of BA-11 only; has not approved its result,Current package v0.1,Documentary baseline candidate; no implementation handoff signed,NO
+Final BA Cross-Stage Audit,NOT_STARTED,Separate roadmap quality activity; not requested,BA Roadmap,Separate approval/authorization may be requested,NO
+System Design,NOT_STARTED_NOT_AUTHORIZED,User explicitly forbade start until separate explicit approval,Current owner instruction,"No architecture, UML, SRS, technical design",NO
+Implementation,NOT_STARTED_NOT_AUTHORIZED,No owner or domain approval,Current owner instruction,No code/build/production,NO
