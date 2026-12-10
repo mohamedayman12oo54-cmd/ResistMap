@@ -1,0 +1,13 @@
+Gate_ID,Decision_Question,Proposed_Authority_Not_Confirmed,Evidence_Required,Gate_Status,Change_Impact,Implementation_Authorization
+GATE-01,Research-only vs clinical misuse boundary,Product Owner; domain/legal review,Qualified interpretation and non-clinical communication policy,NOT_SIGNED,"Affected language, BR, SR, FR, QR, acceptance and release",NO
+GATE-02,"Rights for access, processing, hosting and export","Real rights holder, data steward, privacy/legal",Source- and purpose-specific documented permissions,NOT_CONFIRMED,"Any case processing, FR-02/FR-19, BR-07, QR-05, TR-02",NO
+GATE-03,Isolate–genome–AST linkage and usable cohort,AI/Data Engineers + data source specialist + domain reviewer,Independent join and source provenance audit,NOT_EXECUTED,FR-05/FR-06; QR-03; option studies,NO
+GATE-04,AST/MIC/SIR and evidence comparability rules,Qualified microbiologist; lab/source authority,Standard/version-specific reviewed interpretation rubric,NOT_APPROVED,FR-07–FR-14; QR-01/QR-04; scientific signoff,NO
+GATE-05,Scientific review and institutional signoff,PI; institution; source laboratory as applicable,"Actual role delegation, permissions and dispute policy",NOT_CONFIRMED,FR-15–FR-17/FR-29; QR-06; report claims,NO
+GATE-06,Quality and acceptance thresholds,"Qualified domain/scientific, study and product owners",Pre-registered scientifically credible measures; baseline and negative tests,NOT_SET,"All QR, AC, BA09 review",NO
+GATE-07,Real representative researcher workflow,Authorized actual users; Product Owner,Observed permitted use cases and confirmed current state,NOT_EXECUTED,Business need necessity; option design,NO
+GATE-08,Fair option choice O0/I1/M1,Product Owner; qualified scientific and user reviewers,Matched case evaluation + total resource view,NOT_EXECUTED,No build choice and feature priority,NO
+GATE-09,Scope and exclusion M2 and Track B,Product Owner and scientific/AI/Data authority where relevant,Separate formal change decision and gate evidence,EXCLUDED_PENDING_APPROVAL,Avoid silent predictive/alert capabilities,NO
+GATE-10,"Versioning, change approval and notification ownership",Product Owner; named institutional/process owner TBD,Governance agreement and concrete signoff routes,NOT_CONFIRMED,Every future requirement change and handoff,NO
+GATE-11,"Transition readiness, sponsor and support burden",PI; sponsor; owners of selected workflow,Validated transition and maintenance accountabilities,NOT_CONFIRMED,TR-01–TR-06; no build or software change,NO
+GATE-12,BA09 wording corrections and classification,Product Owner plus affected specialist,Approve/reject each change and issue versioned downstream updates,PENDING_39_PROPOSALS,Original 66 requirement drafts unchanged,NO

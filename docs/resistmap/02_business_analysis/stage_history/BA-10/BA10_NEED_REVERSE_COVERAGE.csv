@@ -1,0 +1,21 @@
+Need_ID,Need_Title,BA08_Requirement_Count,Need_Evidence_Status,Coverage_Interpretation,Option_Scope,Required_Action
+NEED-01,Traceable multi-source case evidence,5,HYPOTHESIS_SUPPORTED_BY_TOOL_CONTEXT,TRACE_PRESENT_NOT_VALUE_VALIDATED,RESEARCH_CANDIDATE,Confirm need with actual stakeholder and assess value vs O0
+NEED-02,Reliable isolate-to-AST/genome identity,6,DOCUMENTED_DATA_RISK_UNVERIFIED_IN_CASES,TRACE_PRESENT_NOT_VALUE_VALIDATED,RESEARCH_CANDIDATE,Confirm need with actual stakeholder and assess value vs O0
+NEED-03,"Distinguish phenotype, genotype and derived claims",9,DOCUMENTED_SOURCE_DISTINCTION,TRACE_PRESENT_NOT_VALUE_VALIDATED,RESEARCH_CANDIDATE,Confirm need with actual stakeholder and assess value vs O0
+NEED-04,Preserve original AST/MIC context,5,DOCUMENTED_SCIENTIFIC_CONTEXT_NEED,TRACE_PRESENT_NOT_VALUE_VALIDATED,RESEARCH_CANDIDATE,Confirm need with actual stakeholder and assess value vs O0
+NEED-05,Explicit scientific uncertainty and non-comparability,8,CANDIDATE_NEED,TRACE_PRESENT_NOT_VALUE_VALIDATED,RESEARCH_CANDIDATE,Confirm need with actual stakeholder and assess value vs O0
+NEED-06,Qualified review with attribution and unresolved disputes,9,CANDIDATE_NEED_AUTHORITY_UNCONFIRMED,TRACE_PRESENT_NOT_VALUE_VALIDATED,RESEARCH_CANDIDATE,Confirm need with actual stakeholder and assess value vs O0
+NEED-07,Permission-bounded access and use,7,DOCUMENTED_GOVERNANCE_DEPENDENCY,TRACE_PRESENT_NOT_VALUE_VALIDATED,RESEARCH_CANDIDATE,Confirm need with actual stakeholder and assess value vs O0
+NEED-08,Reproducible research interpretation,6,CANDIDATE_VALUE_UNPROVEN,TRACE_PRESENT_NOT_VALUE_VALIDATED,RESEARCH_CANDIDATE,Confirm need with actual stakeholder and assess value vs O0
+NEED-09,Evidence-review task clarity,4,UNVALIDATED_USER_NEED,TRACE_PRESENT_NOT_VALUE_VALIDATED,RESEARCH_CANDIDATE,Confirm need with actual stakeholder and assess value vs O0
+NEED-10,Defensible research-case eligibility,5,CANDIDATE_NEED,TRACE_PRESENT_NOT_VALUE_VALIDATED,RESEARCH_CANDIDATE,Confirm need with actual stakeholder and assess value vs O0
+NEED-11,Efficient work without quality compromise,7,UNTESTED_VALUE_HYPOTHESIS,TRACE_PRESENT_NOT_VALUE_VALIDATED,RESEARCH_CANDIDATE,Confirm need with actual stakeholder and assess value vs O0
+NEED-12,Evidence-based build versus no-build decision,8,APPROVED_COMPARATOR_UNTESTED,TRACE_PRESENT_NOT_VALUE_VALIDATED,RESEARCH_CANDIDATE,Confirm need with actual stakeholder and assess value vs O0
+NEED-13,Unambiguous source corrections and version changes,10,CANDIDATE_NEED,TRACE_PRESENT_NOT_VALUE_VALIDATED,RESEARCH_CANDIDATE,Confirm need with actual stakeholder and assess value vs O0
+NEED-14,Safe research-only communication,13,APPROVED_PROJECT_BOUNDARY,TRACE_PRESENT_NOT_VALUE_VALIDATED,RESEARCH_CANDIDATE,Confirm need with actual stakeholder and assess value vs O0
+NEED-15,Viable organizational adoption and operations,6,UNTESTED_ADOPTION_HYPOTHESIS,TRACE_PRESENT_NOT_VALUE_VALIDATED,RESEARCH_CANDIDATE,Confirm need with actual stakeholder and assess value vs O0
+NEED-16,Coverage of exceptions and cross-role handoffs,6,HYPOTHETICAL_PROCESS_NEED,TRACE_PRESENT_NOT_VALUE_VALIDATED,RESEARCH_CANDIDATE,Confirm need with actual stakeholder and assess value vs O0
+NEED-17,Auditable evidence limitations and correction history,13,CANDIDATE_NEED,TRACE_PRESENT_NOT_VALUE_VALIDATED,RESEARCH_CANDIDATE,Confirm need with actual stakeholder and assess value vs O0
+NEED-18,Usable study case pool with lawful data basis,7,PROJECT_EVIDENCE_GAP,TRACE_PRESENT_NOT_VALUE_VALIDATED,RESEARCH_CANDIDATE,Confirm need with actual stakeholder and assess value vs O0
+NEED-19,Scientific predictive reliability if M2 reconsidered,0,FUTURE_CONDITIONAL_M2_BLOCKED,INTENTIONALLY_EXCLUDED_DEFERRED_SCOPE,M2_BLOCKED,Maintain exclusion and separate owner authorization
+NEED-20,Surveillance representativeness if Track B reconsidered,0,FUTURE_DEFERRED_TRACK_B,INTENTIONALLY_EXCLUDED_DEFERRED_SCOPE,TRACK_B_DEFERRED,Maintain exclusion and separate owner authorization
