@@ -9,6 +9,7 @@ from app.core.logging import logger
 from app.modules.evidence.models import EVIDENCE_TABLES
 from app.modules.identity.models import IDENTITY_TABLES
 from app.modules.operations.schemas import Capabilities
+from app.modules.output.models import OUTPUT_TABLES
 from app.modules.research.models import RESEARCH_TABLES
 from app.modules.review.models import REVIEW_TABLES
 
@@ -22,7 +23,7 @@ CORE_COLUMNS = {
 }
 CORE_COLUMNS.update({
     entity.__tablename__: {column.name for column in entity.__table__.columns}
-    for entity in (*EVIDENCE_TABLES, *RESEARCH_TABLES, *IDENTITY_TABLES, *REVIEW_TABLES)
+    for entity in (*EVIDENCE_TABLES, *RESEARCH_TABLES, *IDENTITY_TABLES, *REVIEW_TABLES, *OUTPUT_TABLES)
 })
 CATALOG_COLUMNS = text(
     "SELECT cols.table_name, cols.column_name FROM information_schema.columns cols "
@@ -47,6 +48,8 @@ AUDIT_RESOURCES = {
     "identity_investigate": "investigation",
     "review_note_create": "note",
     "dispute_create": "dispute",
+    "report_create": "report",
+    "disclosure_assess": "disclosure_decision",
 }
 
 

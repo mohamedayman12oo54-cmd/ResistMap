@@ -97,6 +97,7 @@ def require_rights(
         raise EvidenceError("RIGHTS_DENIED")
     if release.file_sha256 != fixture.digest:
         raise EvidenceError("SNAPSHOT_CONFLICT")
+    return current.id
 
 
 def append_decision(session, fixture, release_id, actor, operation, status):
