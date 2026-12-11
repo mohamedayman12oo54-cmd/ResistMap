@@ -1,6 +1,6 @@
 # ResistMap backend
 
-The backend provides a local synthetic foundation for PostgreSQL 18 and Python 3.13 on Windows x64. The six P0 operations cover health, login, session identity, logout, and capabilities. Three conditional ML operations expose the disabled boundary. The 13 domain tables include access, audit, and evidence. WP-03 evidence ingestion runs offline. Real data, genuine ML, external disclosure, and non-loopback operation are disabled.
+The backend provides a local synthetic foundation for PostgreSQL 18 and Python 3.13 on Windows x64. Eleven P0 operations cover health, session access, capabilities, and permitted evidence browsing. Three conditional ML operations expose the disabled boundary. The 13 domain tables include access, audit, and evidence. Evidence ingestion runs offline. Real data, genuine ML, external disclosure, and non-loopback operation are disabled.
 
 Run the following commands in PowerShell from `backend/`. Use the trusted installed CPython executable directly if the Python launcher has no registered installation.
 
@@ -156,6 +156,45 @@ $new = Read-Host 'Approved new synthetic record UUID'
 & $run -B -m app.cli.import_data --profile test --actor $actor correction --old $old --new $new
 ```
 
+## Permitted evidence explorer
+
+Use one profile for the account, evidence import, and HTTP server. For an interactive smoke test in the disposable profile, start or verify the existing dedicated cluster and use an active technical admin to prepare the three approved fixtures. Start the API in its own PowerShell window.
+
+```powershell
+$run = '.\.venv\Scripts\python.exe'
+& $run -B -m app.cli.cluster start
+& $run -B -m app.cli.cluster verify
+# Provision only if an approved test operator does not already exist.
+& $run -B -m app.cli.accounts --profile test provision synthetic-operator --role admin
+$actor = Read-Host 'Approved test operator username'
+foreach ($fixture in 'genome', 'ast', 'crosswalk') {
+    & $run -B -m app.cli.fixtures --profile test --actor $actor register $fixture
+    & $run -B -m app.cli.import_data --profile test --actor $actor import $fixture
+}
+& $run -B -m app.cli.serve --profile test
+```
+
+From a second window, sign in as an active researcher or admin using the login and in-memory cookie jar above. Add these calls after login and before logout in that example. The release and record UUIDs come from permitted responses.
+
+```powershell
+$purpose = 'engineering_demo'
+$sources = Invoke-RestMethod "$base/sources?purpose=$purpose&limit=1&offset=0" -WebSession $jar
+$releases = Invoke-RestMethod "$base/releases?purpose=$purpose" -WebSession $jar
+$astRelease = ($releases.items | Where-Object snapshot_key -eq 'ast-v1').id
+if (!$astRelease) { throw 'The approved AST fixture is unavailable' }
+$records = Invoke-RestMethod "$base/records?release_id=$astRelease&purpose=$purpose&record_kind=ast" -WebSession $jar
+$record = $records.items[0].id
+$detail = Invoke-RestMethod "$base/records/${record}?purpose=$purpose" -WebSession $jar
+$label = [uri]::EscapeDataString('synthetic-agent-a')
+$observations = Invoke-RestMethod "$base/ast-observations?release_id=$astRelease&purpose=$purpose&antibiotic_raw=$label&phenotype_raw=" -WebSession $jar
+```
+
+All five GETs require the cookie and `purpose=engineering_demo`. Pages use `limit` 1–100 (default 50) and `offset` 0–1,000,000 (default 0). Sources and releases sort by UUID, occurrences and AST observations by row ordinal then UUID. A permitted release with no matches returns an empty page. A missing, unpublished, or unpermitted release or record returns the same `404 NOT_FOUND` envelope. `has_more` is based on the next permitted result. The authorized set can change between page requests.
+
+Record kinds are `genome`, `ast`, and `crosswalk`. The wire value `genome` maps to stored `genome_metadata`. Detail returns the original record, exact identifier claims, safe flags, and the applicable typed projection. Crosswalk detail has two null projections. A candidate correction appears only when both original occurrences are visible in the same authorization snapshot and the candidate has the project-authored reason. AST filters are exact and case-sensitive. An omitted filter applies no predicate, and an explicit empty value matches only a blank string. Dates reported by the source stay text. Decimal projections are JSON strings.
+
+The HTTP runtime uses a read-only PostgreSQL repeatable-read transaction. Its first MVCC statement is the release authorization point. The snapshot fixes both evidence and rights for the response, including both sides of a correction. A revocation committed before this point takes effect on the request. A read that acquired its authorized snapshot first can finish from it. All five operations browse originals and require current internal view rights. The analyze grant is reserved for operations that perform analysis. No release row locks, privilege migration, or per-read audit inserts are needed.
+
 ## Verification
 
 ```powershell
@@ -164,7 +203,7 @@ $new = Read-Host 'Approved new synthetic record UUID'
 & $run -I -B -m pip_audit --strict --no-deps --disable-pip -r requirements.lock --progress-spinner off
 ```
 
-The full suite requires the provisioned disposable test database at `0002_evidence`. It includes a guarded dedicated restart and evidence replay. Run it with the API port free and with no active development session on that cluster. For a DB-free run use `pytest tests/unit tests/contract` through the same Python executable. Contract tests verify semantic validity, exact canonical Git bytes, and the generated six-P0 and three-disabled-P1 subset.
+The full suite requires the provisioned disposable test database at `0002_evidence`. It includes a guarded dedicated restart, evidence replay, and a native explorer smoke test. Run it with the API port free, with no active development session on that cluster, and with the pinned fixture namespace absent from the disposable database. Tests seed and remove their own synthetic occurrences. For a DB-free run use `pytest tests/unit tests/contract` through the same Python executable. Contract tests verify semantic validity, exact canonical Git bytes, and the generated eleven-P0 and three-disabled-P1 subset.
 
 With the API port free and no active development session, the lifecycle verifier starts its own API process and briefly stops **only** the guarded ResistMap cluster. Run it separately from the suite.
 
