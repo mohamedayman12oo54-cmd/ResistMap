@@ -1,0 +1,15 @@
+from app.core.errors import ApiProblem
+from app.modules.operations.service import audit_denial
+
+AUDIT_ATTEMPTS_PER_ACTION = 20
+
+
+def audit_rejected_write(request, *, action, outcome="denied"):
+    state = request.app.state
+    try:
+        # Only fixed, allowlisted route actions reach this separate write
+        # budget. Admission here never changes the original HTTP rejection.
+        state.rejection_audit_limiter.check(("audit", action, AUDIT_ATTEMPTS_PER_ACTION))
+    except ApiProblem:
+        return
+    audit_denial(state.database, action=action, request_id=request.state.request_id, outcome=outcome)

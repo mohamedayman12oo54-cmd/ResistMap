@@ -31,31 +31,45 @@ def normalize(schema, components):
         return schema
     if "$ref" in schema:
         return normalize(components[schema["$ref"].split("/")[-1]], components)
-    return {
+    normalized = {
         key: normalize(value, components)
         for key, value in schema.items()
-        if key not in {"title"}
+        if key not in {"title", "description"} and not (key == "format" and value == "password")
     }
+    if "const" in normalized:
+        normalized["enum"] = [normalized.pop("const")]
+    return normalized
 
 
-def test_generated_contract_matches_two_implemented_operations(local_settings):
+def test_generated_contract_matches_p0_and_disabled_subset(local_settings):
     expected = json.loads((BACKEND / "contracts/BE-06_OpenAPI_Baseline.json").read_bytes())
     actual = create_app(local_settings).openapi()
     validate(actual)
     assert actual["info"]["version"] == "0.5.0"
     prefix = expected["servers"][0]["url"]
-    assert set(actual["paths"]) == {f"{prefix}/health/live", f"{prefix}/health/ready"}
-    for path in ("live", "ready"):
-        documented = expected["paths"][f"/health/{path}"]["get"]
-        assert set(actual["paths"][f"{prefix}/health/{path}"]) == {"get"}
-        emitted = actual["paths"][f"{prefix}/health/{path}"]["get"]
+    implemented = {
+        "/health/live": {"get"}, "/health/ready": {"get"},
+        "/auth/login": {"post"}, "/auth/me": {"get"}, "/auth/logout": {"post"},
+        "/capabilities": {"get"}, "/models": {"get"},
+        "/cases/{case_id}/predictions": {"get", "post"},
+    }
+    assert actual["components"]["securitySchemes"] == expected["components"]["securitySchemes"]
+    assert {path.removeprefix(prefix): set(methods) for path, methods in actual["paths"].items()} == implemented
+    for path, method in ((path, method) for path, methods in implemented.items() for method in methods):
+        documented = expected["paths"][path][method]
+        emitted = actual["paths"][prefix + path][method]
         for key in ("operationId", "tags", "security", "parameters", "x-access", "x-release-gate"):
-            assert emitted[key] == documented[key]
+            assert normalize(emitted[key], actual["components"]["schemas"]) == normalize(
+                documented[key], expected["components"]["schemas"]
+            ), (path, method, key)
+        assert normalize(emitted.get("requestBody"), actual["components"]["schemas"]) == normalize(
+            documented.get("requestBody"), expected["components"]["schemas"]
+        )
         assert set(emitted["responses"]) == set(documented["responses"])
         for code, response in emitted["responses"].items():
             target = documented["responses"][code]
             assert response["headers"] == target["headers"]
             assert response["description"] == target["description"]
-            assert normalize(response["content"], actual["components"]["schemas"]) == normalize(
-                target["content"], expected["components"]["schemas"]
-            )
+            assert normalize(response.get("content"), actual["components"]["schemas"]) == normalize(
+                target.get("content"), expected["components"]["schemas"]
+            ), (path, method, code)

@@ -42,7 +42,16 @@ class Error(BaseModel):
     details: list[ErrorDetail]
 
 
-def failure(status: int, code: ErrorCode, message: str, request_id: str):
+class ApiProblem(Exception):
+    def __init__(self, status, code, message, *, retry_after=1):
+        super().__init__(message)
+        self.status = status
+        self.code = code
+        self.message = message
+        self.retry_after = retry_after
+
+
+def failure(status: int, code: ErrorCode, message: str, request_id: str, *, retry_after=1):
     payload = Error(code=code, message=message, request_id=request_id, details=[])
-    headers = {"Retry-After": "1"} if status == 429 else {}
+    headers = {"Retry-After": str(retry_after)} if status == 429 else {}
     return JSONResponse(payload.model_dump(mode="json"), status_code=status, headers=headers)

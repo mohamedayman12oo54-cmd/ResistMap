@@ -6,7 +6,11 @@ from app.core.errors import ErrorCode
 
 logger = logging.getLogger("resistmap")
 SAFE_METHODS = frozenset({"GET", "POST", "PATCH", "PUT", "DELETE", "HEAD", "OPTIONS"})
-SAFE_ROUTES = frozenset({"/api/v1/health/live", "/api/v1/health/ready"})
+SAFE_ROUTES = frozenset({
+    "/api/v1/health/live", "/api/v1/health/ready", "/api/v1/auth/login",
+    "/api/v1/auth/me", "/api/v1/auth/logout", "/api/v1/capabilities",
+    "/api/v1/models", "/api/v1/cases/{case_id}/predictions",
+})
 
 
 def request_event(request_id, scope, status, started, elapsed_ms):
@@ -20,7 +24,7 @@ def request_event(request_id, scope, status, started, elapsed_ms):
         "method": method if method in SAFE_METHODS else "OTHER",
         "status": status, "elapsed_ms": elapsed_ms,
     }
-    database_error = scope.get("state", {}).get("database_error_code")
-    if isinstance(database_error, ErrorCode):
-        fields["error_code"] = database_error.value
+    error_code = scope.get("state", {}).get("safe_error_code")
+    if isinstance(error_code, ErrorCode):
+        fields["error_code"] = error_code.value
     logger.info("%s", json.dumps(fields, separators=(",", ":")))

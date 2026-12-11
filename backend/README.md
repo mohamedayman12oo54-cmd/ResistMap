@@ -1,6 +1,6 @@
 # ResistMap backend
 
-WP-01 provides the local synthetic foundation for PostgreSQL 18 and Python 3.13 on Windows x64. The API exposes two public loopback operations, `GET /api/v1/health/live` and `GET /api/v1/health/ready`. Users, sessions, and audit events are the only domain tables. Authentication and application account provisioning belong to WP-02. Real data, genuine ML, external disclosure, and non-loopback operation are disabled.
+The backend provides a local synthetic foundation for PostgreSQL 18 and Python 3.13 on Windows x64. The six P0 operations cover health, login, session identity, logout, and capabilities. Three conditional ML operations expose the disabled boundary. Users, sessions, and audit events are the only domain tables. Real data, genuine ML, external disclosure, and non-loopback operation are disabled.
 
 Run the following commands in PowerShell from `backend/`. Use the trusted installed CPython executable directly if the Python launcher has no registered installation.
 
@@ -66,6 +66,53 @@ Stop the foreground API using Ctrl+C in its terminal. Stop PostgreSQL using the 
 ```powershell
 & $run -B -m app.cli.cluster stop
 ```
+
+## Account operator and browser flow
+
+Run the account CLI from the backend directory while the guarded cluster is running. The following is a synthetic account name example. Provision and reset prompt twice without echo. Passwords are 15–1024 characters. Username handling applies NFKC, trims surrounding whitespace, and case-folds, then accepts 1–100 letters a–z, digits, dots, underscores, or hyphens, starting with a letter or digit. Login and the limiter use the same key. Password whitespace and case are preserved.
+
+```powershell
+& $run -B -m app.cli.cluster verify
+& $run -B -m app.cli.accounts --profile dev provision local-operator-example --role researcher
+# Run the following only when the corresponding operation is intended.
+& $run -B -m app.cli.accounts --profile dev reset local-operator-example
+& $run -B -m app.cli.accounts --profile dev role local-operator-example --role admin
+& $run -B -m app.cli.accounts --profile dev deactivate local-operator-example
+```
+
+The CLI uses the selected database's migration identity through the verified cluster connection. Password reset, role change, and deactivation revoke that account's sessions in the same transaction as the audit record. Login releases its initial lookup connection before Argon2id verification. It then acquires transaction advisory locks for the account and any presented prior session owner in ascending signed key order, rechecks account state, rotates the session, and commits the audit record. Logout rechecks session state under the same account lock before revocation. Later source and case operations must also perform their own resource checks and maintain their release/case lock order.
+
+Start the backend with `& $run -B -m app.cli.serve --profile dev`. From a second PowerShell window, use the exact configured Origin and a cookie jar in memory. Run the login example against an active account. Keep the assigned response variables private.
+
+```powershell
+$origin = 'http://127.0.0.1:8000'
+$base = "$origin/api/v1"
+$account = Read-Host 'Provisioned username'
+$secret = Read-Host 'Password' -AsSecureString
+$credential = [pscredential]::new($account, $secret)
+try {
+    $body = @{username=$account; password=$credential.GetNetworkCredential().Password} | ConvertTo-Json -Compress
+    $signedIn = Invoke-RestMethod "$base/auth/login" -Method Post -Headers @{Origin=$origin} -ContentType 'application/json; charset=utf-8' -Body $body -SessionVariable jar
+    $current = Invoke-RestMethod "$base/auth/me" -WebSession $jar
+    Invoke-RestMethod "$base/capabilities" -WebSession $jar
+    Invoke-RestMethod "$base/models?limit=2&offset=0" -WebSession $jar
+    $syntheticCase = [guid]::NewGuid()
+    try {
+        Invoke-RestMethod "$base/cases/$syntheticCase/predictions" -WebSession $jar
+    } catch {
+        "Predictions HTTP status: $([int]$_.Exception.Response.StatusCode)"
+    }
+    $null = Invoke-WebRequest "$base/auth/logout" -Method Post -WebSession $jar -Headers @{Origin=$origin; 'X-CSRF-Token'=$current.csrf_token}
+} finally {
+    Remove-Variable credential,secret,body,signedIn,current,jar -ErrorAction SilentlyContinue
+}
+```
+
+The browser integration uses same-origin credentials. It keeps the CSRF token from login or me in memory and sends it as `X-CSRF-Token` on authenticated writes, along with the exact configured Origin. Local HTTP cookies are host-only, HttpOnly, SameSite=Lax, scoped to `/api/v1`, and valid for at most eight hours. HTTPS uses Secure cookies. Cross-origin credentialed CORS stays disabled. The actual frontend handoff remains pending.
+
+Login limits count attempts admitted for password verification, regardless of outcome. Both sliding-window budgets must admit the request: five per normalized username and twenty per actual peer address in 60 seconds. Authenticated requests have a separate 120-per-user window. The single process evicts expired keys and rejects new buckets at 10,000 tracked keys. Restart clears the limiter. The request boundary reserves two of sixteen slots for health probes and bounds simultaneous password checks. Authentication success is committed before a cookie is issued or cleared.
+
+The model registry returns an authenticated empty page. Prediction reads return 503 after path and pagination validation. Inference validates the Origin, current session, CSRF, request DTO, and If-Match before returning 503 for a valid envelope. These paths do not establish case membership or scientific eligibility. Optional storage and genuine ML remain disabled.
 
 ## Verification
 
