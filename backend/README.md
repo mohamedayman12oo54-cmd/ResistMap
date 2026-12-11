@@ -1,6 +1,6 @@
 # ResistMap backend
 
-The backend runs locally on PostgreSQL 18 and Python 3.13 on Windows x64. Its 21 P0 operations cover health, session access, capabilities, permitted evidence browsing, research cases, evidence attachments, identity diagnostics, case lifecycle, and demo eligibility. Three conditional ML operations expose the disabled boundary. The 18 domain tables cover access, audit, evidence, research, and identity. Evidence ingestion runs offline. Real data, genomic findings, genuine ML, external disclosure, and non-loopback operation are disabled.
+The backend runs locally on PostgreSQL 18 and Python 3.13 on Windows x64. Its 30 P0 operations cover health, session access, permitted evidence, research cases, identity diagnostics, reviews, disputes, internal reports, and disclosure assessments. Three conditional ML operations expose the disabled boundary. The 24 domain tables cover access, audit, evidence, research, identity, review, and output. Evidence ingestion runs offline. Real data, genomic findings, genuine ML, external disclosure, and non-loopback operation are disabled.
 
 Run the following commands in PowerShell from `backend/`. Use the trusted installed CPython executable directly if the Python launcher has no registered installation.
 
@@ -450,6 +450,57 @@ The focused checks run with:
 & $run -B -m pytest -q -s -p no:cacheprovider tests/contract/test_baseline.py tests/integration/test_dispute_schema.py tests/integration/test_disputes.py tests/integration/test_dispute_transactions.py
 ```
 
+## Internal reports and disclosure assessments
+
+WP-10 adds the forward-only `0008_output` migration. From `backend`, verify the dedicated PostgreSQL target, upgrade the disposable test profile, and rehearse the migration chain through the focused schema tests. Before upgrading development from `0007_disputes`, take a restricted backup and verify the archive inventory and independent SHA-256.
+
+```powershell
+$run = (Resolve-Path '.\.venv\Scripts\python.exe').Path
+& $run -B -m app.cli.cluster verify
+if ($LASTEXITCODE -ne 0) { throw 'Dedicated cluster verification failed' }
+& $run -B -m app.cli.cluster migrate --profile test
+if ($LASTEXITCODE -ne 0) { throw 'Test migration failed' }
+$candidate = (git rev-parse HEAD).Trim() # Set this to the verified implementation SHA if HEAD adds evidence only.
+$backup = & $run -B -m app.cli.evidence_backup --revision 0007_disputes --candidate $candidate
+if ($LASTEXITCODE -ne 0) { throw 'Restricted backup failed' }
+$receipt = $backup | Select-Object -Last 1 | ConvertFrom-Json
+$backupRoot = Join-Path $env:LOCALAPPDATA 'ResistMap\postgresql18\backups'
+$archive = Join-Path $backupRoot "$($receipt.archive_folder)\$($receipt.archive_name)"
+if ($receipt.archive_listing -ne 'verified' -or
+    (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ne $receipt.sha256) {
+    throw 'Backup verification failed'
+}
+& $run -B -m app.cli.cluster migrate --profile dev
+if ($LASTEXITCODE -ne 0) { throw 'Development migration failed' }
+```
+
+Use the approved offline synthetic fixture commands, test profile, and secure session example above. Follow the case, notes, and dispute examples to build an authorized draft case. An active owner or contributor can capture a report with a **bodyless** POST. The server captures the current version and returns the same ETag. An owner can record a disclosure assessment without If-Match. Neither operation changes the case version or timestamp.
+
+```powershell
+$detail = Invoke-WebRequest "$base/cases/$caseId" -WebSession $jar
+$etag = [string]($detail.Headers['ETag'] | Select-Object -First 1)
+$headers = @{Origin=$origin; 'X-CSRF-Token'=$current.csrf_token; 'If-Match'=$etag}
+$response = Invoke-WebRequest "$base/cases/$caseId/reports" -Method Post -WebSession $jar -Headers $headers
+$draft = $response.Content | ConvertFrom-Json
+Invoke-RestMethod "$base/cases/$caseId/reports?limit=50&offset=0" -WebSession $jar
+Invoke-RestMethod "$base/cases/$caseId/reports/$($draft.id)" -WebSession $jar
+$assessor = @{Origin=$origin; 'X-CSRF-Token'=$current.csrf_token}
+$intent = @{purpose='research_distribution'; audience='external'} | ConvertTo-Json -Compress
+Invoke-RestMethod "$base/cases/$caseId/reports/$($draft.id)/disclosure-assessments" -Method Post -WebSession $jar -Headers $assessor -ContentType 'application/json' -Body $intent
+```
+
+The immutable snapshot includes authorized active attachments, authorized historical notes and disputes, necessary historical attachment references, exact source and release references, and fixed limitations. A permitted candidate correction can contribute both exact source endpoints when one is attached to the case. A report may include creator-only identity links whose endpoints are attached, with the full authorized investigation scope. Another case member must have access to every dependency to receive a report. Reads verify current rights, case and identity scope, and snapshot integrity. A hidden dependency withholds the entire report. Rights restoration can recover the original snapshot.
+
+The digest is SHA-256 over the `1.0.0` manifest serialized as compact UTF-8 JSON with sorted keys, UUID arrays, and limitations. Read-time staleness and disclosure status are outside the hash. A changed case version or a newly applicable authorized correction touching a captured attachment source makes a report stale without rewriting it. Hidden correction counterparts have no effect on the returned stale flag. Local bounds are 128 references and 16 KiB per manifest, 128 candidate manifests per list authorization pass, and 32,768 relationship edges per batched verification query. Overflows fail closed with `422 SCOPE_TOO_BROAD`. Within these bounds, list pagination uses authorized rows ordered by descending creation time and ascending UUID.
+
+An authorized assessment returns HTTP 201 with `status: denied` under the disabled disclosure policy. A revoked or inaccessible report returns generic 404 without an assessment. The operation records current internal view/analyze decision IDs as its private basis. Report `disclosure_status` stays `not_authorized`. The API has no export or delivery operation. Archived cases permit authorized reads and reject new reports and assessments.
+
+After a 412 or a lost report response, reload the case and the authorized report pages. Check the report ID, digest, timestamp, and the request correlation when available before submitting another capture. The same current ETag can create a separate draft. An uncertain assessment conveys no authority to share. Reconcile through authorized operator or audit evidence when available. The canonical API has no assessment-history endpoint.
+
+```powershell
+& $run -B -m pytest -q -s -p no:cacheprovider tests/contract/test_baseline.py tests/integration/test_output_schema.py tests/integration/test_reports.py tests/integration/test_disclosure.py tests/integration/test_output_transactions.py tests/integration/test_output_recovery.py tests/integration/test_research_journey.py
+```
+
 ## Verification
 
 ```powershell
@@ -458,7 +509,7 @@ The focused checks run with:
 & $run -I -B -m pip_audit --strict --no-deps --disable-pip -r requirements.lock --progress-spinner off
 ```
 
-The full suite requires the provisioned disposable test database at `0007_disputes`. It includes controlled dedicated restarts, evidence replay, the native case, lifecycle, dispute and identity checkpoints, and the OPS-22 review workload. Run it with the API port free, with no active development session on that cluster, and with the pinned fixture namespace absent from the disposable database. Tests seed and remove their own synthetic evidence, cases, reviews, disputes and diagnostics. For a DB-free run use `pytest tests/unit tests/contract` through the same Python executable. Contract tests verify semantic validity, exact canonical Git bytes, and the generated 26-P0 and three-disabled-P1 subset.
+The full suite requires the provisioned disposable test database at `0008_output`. It includes controlled dedicated restarts, evidence replay, the native case, lifecycle, dispute, Output and identity checkpoints, the critical research journey, and the OPS-22 review workload. Run it with the API port free, with no active development session on that cluster, and with the pinned fixture namespace absent from the disposable database. Tests seed and remove their own synthetic fixtures. For a DB-free run use `pytest tests/unit tests/contract` through the same Python executable. Contract tests verify semantic validity, exact canonical Git bytes, and the generated 30-P0 and three-disabled-P1 subset.
 
 With the API port free and no active development session, the lifecycle verifier starts its own API process and briefly stops **only** the guarded ResistMap cluster. Run it separately from the suite.
 
