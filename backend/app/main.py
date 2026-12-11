@@ -19,6 +19,11 @@ from app.modules.ml.router import router as disabled_ml_router
 from app.modules.operations.rejection_audit import REJECTION_ACTIONS
 from app.modules.operations.router import router
 from app.modules.research.router import router as research_router
+from app.modules.review.router import router as review_router
+
+
+def disabled_comparison_predictions(_case_id, _attachments, capabilities):
+    return capabilities.ml, [], False
 
 
 def create_app(settings: Settings | None = None):
@@ -32,6 +37,7 @@ def create_app(settings: Settings | None = None):
             app.state.access = Access(app.state.database)
             app.state.rate_limiter = RateLimiter(settings.rate_limit_max_keys)
             app.state.rejection_audit_limiter = RateLimiter(len(REJECTION_ACTIONS))
+            app.state.read_comparison_predictions = disabled_comparison_predictions
             yield
         finally:
             app.state.database.engine.dispose()
@@ -46,6 +52,7 @@ def create_app(settings: Settings | None = None):
     app.include_router(evidence_router, prefix="/api/v1")
     app.include_router(identity_router, prefix="/api/v1")
     app.include_router(research_router, prefix="/api/v1")
+    app.include_router(review_router, prefix="/api/v1")
     app.include_router(disabled_ml_router, prefix="/api/v1")
 
     generate = app.openapi

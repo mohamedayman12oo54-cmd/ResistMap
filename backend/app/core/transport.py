@@ -32,7 +32,20 @@ Limit = Annotated[int, Query(ge=1, le=100), BeforeValidator(_integer)]
 Offset = Annotated[int, Query(ge=0, le=1000000), BeforeValidator(_integer)]
 
 
-def validate_query(request, path, allowed):
+def valid_text(value):
+    if "\x00" in value:
+        raise ValueError("Invalid text")
+    value.encode("utf-8", errors="strict")
+    return value
+
+
+def unique_items(values):
+    if len(values) != len(set(values)):
+        raise ValueError("Expected unique values")
+    return values
+
+
+def validate_query(request, path, allowed, *, repeatable=()):
     request.state.route_template = "/api/v1" + path
     raw = request.scope["query_string"]
     try:
@@ -42,7 +55,7 @@ def validate_query(request, path, allowed):
     except ValueError:
         raise ApiProblem(400, ErrorCode.INVALID_REQUEST, "Malformed query") from None
     for key in request.query_params:
-        if key not in allowed or len(request.query_params.getlist(key)) != 1:
+        if key not in allowed or (key not in repeatable and len(request.query_params.getlist(key)) != 1):
             raise ApiProblem(422, ErrorCode.VALIDATION_FAILED, "Invalid request fields")
 
 

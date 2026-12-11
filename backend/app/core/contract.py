@@ -42,3 +42,9 @@ def add_security_and_disabled_schemas(document):
     components["securitySchemes"] = source["securitySchemes"]
     for name in ("Prediction", "PredictionPage"):
         components["schemas"][name] = source["schemas"][name]
+
+    # FastAPI leaves the default query style implicit. The approved array
+    # parameter documents the repeated-key encoding explicitly.
+    comparison = document["paths"]["/api/v1/cases/{case_id}/comparison"]["get"]
+    attachment = next(param for param in comparison["parameters"] if param["name"] == "attachment_id")
+    attachment.update(style="form", explode=True)

@@ -4,6 +4,7 @@ from app.modules.operations.service import audit_denial
 AUDIT_ATTEMPTS_PER_ACTION = 20
 REJECTION_ACTIONS = frozenset({
     "login", "logout", "infer_disabled", "case_create", "case_attach", "case_update", "identity_investigate",
+    "review_note_create",
 })
 
 

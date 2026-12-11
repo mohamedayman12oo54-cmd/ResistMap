@@ -18,6 +18,7 @@ ROLE = "rm_dev_backup"
 BACKUP_PREFIX = {
     "0001_foundation": "wp03-pre-", "0002_evidence": "wp05-pre-",
     "0003_research": "wp06-pre-", "0004_identity": "wp07-pre-",
+    "0005_case_lifecycle": "wp08-pre-",
 }
 
 

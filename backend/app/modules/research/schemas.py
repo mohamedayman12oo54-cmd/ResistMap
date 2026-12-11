@@ -4,20 +4,12 @@ from uuid import UUID
 
 from pydantic import AfterValidator, AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
-from app.core.transport import UUIDInput
-
-
-def _valid_text(value):
-    if "\x00" in value:
-        raise ValueError("Invalid text")
-    # JSON permits lone surrogate escapes that PostgreSQL cannot store.
-    value.encode("utf-8", errors="strict")
-    return value
+from app.core.transport import UUIDInput, valid_text
 
 
 Timestamp = Annotated[AwareDatetime, AfterValidator(lambda stamp: stamp.astimezone(UTC))]
-Title = Annotated[str, Field(min_length=1, max_length=200), AfterValidator(_valid_text)]
-Question = Annotated[str, Field(min_length=1, max_length=4000), AfterValidator(_valid_text)]
+Title = Annotated[str, Field(min_length=1, max_length=200), AfterValidator(valid_text)]
+Question = Annotated[str, Field(min_length=1, max_length=4000), AfterValidator(valid_text)]
 
 
 class ResearchDTO(BaseModel):

@@ -159,6 +159,13 @@ def _duplicate():
     return ApiProblem(409, ErrorCode.STATE_CONFLICT, "Evidence is already attached")
 
 
+def advance_case_version(tx, case_id):
+    """Advance an already locked draft case after the caller checks version and capacity."""
+    return tx.scalar(update(ResearchCase).where(ResearchCase.id == case_id).values(
+        version=ResearchCase.version + 1, updated_at=func.clock_timestamp(),
+    ).returning(ResearchCase.version))
+
+
 def attach(database, access, principal, case_id, record_id, expected, request_id):
     approved = approved_catalog()
     try:
@@ -195,9 +202,7 @@ def attach(database, access, principal, case_id, record_id, expected, request_id
             attached = tx.execute(insert(CaseEvidence).values(
                 id=uuid4(), case_id=case_id, source_record_id=record_id, added_by=principal.user_id,
             ).returning(*ATTACH_COLUMNS)).mappings().one()
-            version = tx.scalar(update(ResearchCase).where(ResearchCase.id == case_id).values(
-                version=ResearchCase.version + 1, updated_at=func.clock_timestamp(),
-            ).returning(ResearchCase.version))
+            version = advance_case_version(tx, case_id)
             write_audit(tx, action="case_attach", outcome="success", actor_id=principal.user_id,
                         resource_id=attached["id"], request_id=request_id)
             return Attachment(**attached), version

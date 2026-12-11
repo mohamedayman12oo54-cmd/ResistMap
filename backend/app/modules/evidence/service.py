@@ -115,12 +115,28 @@ def ast_observations(tx, permitted, release_id, antibiotic_raw, phenotype_raw, l
         if value is not None:
             stmt = stmt.where(column.collate("C") == value)
 
-    def observation(row):
-        if row["projection_version"] is None:
-            raise integrity_error()
-        return ast_dto(row, record_dto(row, kind))
+    return page(tx, stmt, ASTPage, lambda row: observation_dto(row, kind), limit, offset)
 
-    return page(tx, stmt, ASTPage, observation, limit, offset)
+
+def observation_dto(row, kind):
+    if row["projection_version"] is None:
+        raise integrity_error()
+    return ast_dto(row, record_dto(row, kind))
+
+
+def selected_ast(tx, authorized_ast_ids):
+    """Project bounded AST occurrences already authorized in the caller's snapshot."""
+    if not authorized_ast_ids:
+        return []
+    rows = tx.execute(
+        select(*RECORD_COLUMNS, *AST_COLUMNS).select_from(SourceRecord)
+        .outerjoin(ASTObservation, ASTObservation.source_record_id == SourceRecord.id)
+        .where(SourceRecord.id.in_(authorized_ast_ids), SourceRecord.record_kind == "ast")
+    ).mappings()
+    by_id = {row["id"]: observation_dto(row, "ast") for row in rows}
+    if len(by_id) != len(authorized_ast_ids):
+        raise integrity_error()
+    return [by_id[key] for key in authorized_ast_ids]
 
 
 def genomes(tx, permitted, release_id, organism_raw, country_raw, limit, offset):
