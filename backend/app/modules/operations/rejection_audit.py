@@ -2,9 +2,12 @@ from app.core.errors import ApiProblem
 from app.modules.operations.service import audit_denial
 
 AUDIT_ATTEMPTS_PER_ACTION = 20
+REJECTION_ACTIONS = frozenset({"login", "logout", "infer_disabled", "case_create", "case_attach"})
 
 
 def audit_rejected_write(request, *, action, outcome="denied"):
+    if action not in REJECTION_ACTIONS:
+        raise ValueError("Unknown rejection audit action")
     state = request.app.state
     try:
         # Only fixed, allowlisted route actions reach this separate write

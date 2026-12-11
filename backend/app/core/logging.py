@@ -12,6 +12,7 @@ SAFE_ROUTES = frozenset({
     "/api/v1/models", "/api/v1/cases/{case_id}/predictions",
     "/api/v1/sources", "/api/v1/releases", "/api/v1/records",
     "/api/v1/records/{record_id}", "/api/v1/ast-observations",
+    "/api/v1/cases", "/api/v1/cases/{case_id}", "/api/v1/cases/{case_id}/evidence",
 })
 
 

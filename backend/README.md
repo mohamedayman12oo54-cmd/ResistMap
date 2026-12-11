@@ -1,6 +1,6 @@
 # ResistMap backend
 
-The backend provides a local synthetic foundation for PostgreSQL 18 and Python 3.13 on Windows x64. Eleven P0 operations cover health, session access, capabilities, and permitted evidence browsing. Three conditional ML operations expose the disabled boundary. The 13 domain tables include access, audit, and evidence. Evidence ingestion runs offline. Real data, genuine ML, external disclosure, and non-loopback operation are disabled.
+The backend runs locally on PostgreSQL 18 and Python 3.13 on Windows x64. Its 16 P0 operations cover health, session access, capabilities, permitted evidence browsing, research cases, and evidence attachments. Three conditional ML operations expose the disabled boundary. The 16 domain tables cover access, audit, evidence, and research. Evidence ingestion runs offline. Real data, genuine ML, external disclosure, and non-loopback operation are disabled.
 
 Run the following commands in PowerShell from `backend/`. Use the trusted installed CPython executable directly if the Python launcher has no registered installation.
 
@@ -195,6 +195,49 @@ Record kinds are `genome`, `ast`, and `crosswalk`. The wire value `genome` maps 
 
 The HTTP runtime uses a read-only PostgreSQL repeatable-read transaction. Its first MVCC statement is the release authorization point. The snapshot fixes both evidence and rights for the response, including both sides of a correction. A revocation committed before this point takes effect on the request. A read that acquired its authorized snapshot first can finish from it. All five operations browse originals and require current internal view rights. The analyze grant is reserved for operations that perform analysis. No release row locks, privilege migration, or per-read audit inserts are needed.
 
+## Research migration
+
+Before upgrading an existing development database from `0002_evidence`, verify the dedicated cluster and take the restricted custom-format backup using the development backup identity. Record the SHA, archive inventory, and predecessor revision from the receipt. Keep the backup outside Git. Apply the same forward chain to the separate, provisioned disposable profile for integration tests.
+
+```powershell
+$run = '.\.venv\Scripts\python.exe'
+& $run -B -m app.cli.cluster start
+& $run -B -m app.cli.cluster verify
+$candidate = (git rev-parse HEAD).Trim()
+& $run -B -m app.cli.evidence_backup --revision 0002_evidence --candidate $candidate
+if ($LASTEXITCODE -ne 0) { throw 'Pre-migration backup failed' }
+& $run -B -m app.cli.cluster migrate --profile dev
+& $run -B -m app.cli.cluster migrate --profile test
+```
+
+The backup command requires an exact predecessor revision. For a profile already migrated to `0003_research`, use the verify or migration command as appropriate. The archive inventory confirms it can be read. A restore rehearsal requires a newly provisioned and independently verified disposable database.
+
+## Research cases and attachments
+
+For the local checkpoint, provision a synthetic test account and prepare the pinned fixtures in the disposable profile using the preceding sections. Start `& $run -B -m app.cli.serve --profile test`. Sign in with the secure prompt and in-memory cookie jar from the account example. Run the case calls before that example signs out. Obtain a permitted `$record` UUID from the explorer in the same profile.
+
+```powershell
+Invoke-RestMethod "$base/cases?limit=50&offset=0" -WebSession $jar
+$writeHeaders = @{Origin=$origin; 'X-CSRF-Token'=$current.csrf_token}
+$payload = @{title='Synthetic case'; question='Review the original synthetic evidence'; purpose='engineering_demo'}
+$created = Invoke-WebRequest "$base/cases" -Method Post -WebSession $jar -Headers $writeHeaders -ContentType 'application/json' -Body ($payload | ConvertTo-Json -Compress)
+$caseId = ($created.Content | ConvertFrom-Json).id
+$detail = Invoke-WebRequest "$base/cases/$caseId" -WebSession $jar
+$etag = [string]($detail.Headers['ETag'] | Select-Object -First 1)
+$attachHeaders = $writeHeaders + @{'If-Match'=$etag}
+$reference = @{source_record_id=$record} | ConvertTo-Json -Compress
+$attached = Invoke-WebRequest "$base/cases/$caseId/evidence" -Method Post -WebSession $jar -Headers $attachHeaders -ContentType 'application/json' -Body $reference
+$newETag = [string]($attached.Headers['ETag'] | Select-Object -First 1)
+Invoke-RestMethod "$base/cases/$caseId" -WebSession $jar
+Invoke-RestMethod "$base/cases/$caseId/evidence?limit=50&offset=0" -WebSession $jar
+```
+
+Case creation returns version 1 and ETag `"1"`. A successful attachment returns the next committed ETag. Use the quoted ETag verbatim. After a lost response or 412, reload the case and permitted attachments and reconcile the stored reference before submitting another mutation. A missing If-Match returns 428, malformed or repeated values return 422, and a stale version returns 412. An active duplicate at the current version or a write to an archived case returns 409. A viewer write returns 403. A foreign case or unavailable evidence returns the same 404 as a missing resource. Revoked rights hide the active reference on reads while retaining its stored history.
+
+Case scope requires ownership or active membership. An owner or contributor can attach to a draft case only when both current view and analyze grants apply. Membership does not itself grant source access. Writes acquire the existing account lock, then the relevant release row, then the case. The service rechecks current session, membership, publication, source rights, and version before committing the reference, version update, and success audit together.
+
+Malformed ingress, invalid fields, rate limits, and version conflicts do not create rejection-audit writes. Applicable authorization denials and database failures use the separate bounded audit budget after rollback. Re-reads use a consistent read-only snapshot without acquiring the write locks.
+
 ## Verification
 
 ```powershell
@@ -203,7 +246,7 @@ The HTTP runtime uses a read-only PostgreSQL repeatable-read transaction. Its fi
 & $run -I -B -m pip_audit --strict --no-deps --disable-pip -r requirements.lock --progress-spinner off
 ```
 
-The full suite requires the provisioned disposable test database at `0002_evidence`. It includes a guarded dedicated restart, evidence replay, and a native explorer smoke test. Run it with the API port free, with no active development session on that cluster, and with the pinned fixture namespace absent from the disposable database. Tests seed and remove their own synthetic occurrences. For a DB-free run use `pytest tests/unit tests/contract` through the same Python executable. Contract tests verify semantic validity, exact canonical Git bytes, and the generated eleven-P0 and three-disabled-P1 subset.
+The full suite requires the provisioned disposable test database at `0003_research`. It includes controlled dedicated restarts, evidence replay, and the native evidence-to-case checkpoint. Run it with the API port free, with no active development session on that cluster, and with the pinned fixture namespace absent from the disposable database. Tests seed and remove their own synthetic occurrences and cases. For a DB-free run use `pytest tests/unit tests/contract` through the same Python executable. Contract tests verify semantic validity, exact canonical Git bytes, and the generated sixteen-P0 and three-disabled-P1 subset.
 
 With the API port free and no active development session, the lifecycle verifier starts its own API process and briefly stops **only** the guarded ResistMap cluster. Run it separately from the suite.
 
