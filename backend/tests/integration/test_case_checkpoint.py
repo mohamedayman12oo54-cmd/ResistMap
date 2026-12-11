@@ -12,6 +12,7 @@ from app.cli.cluster import Cluster
 from app.core.database import REVISION
 from test_disputes import dispute, dispute_state, disputes, list_disputes
 from test_evidence_reads import HIDDEN, ok, problem, revoke
+from test_reports import assess, create_report, output, output_state, report
 from test_research_cases import cases, reject_insert
 from test_reviews import attach, body, created, new_case, note, notes, reviews
 from tools.verify_lifecycle import wait_for
@@ -30,7 +31,7 @@ def offline(module, lab, command):
     return json.loads(result.stdout)
 
 
-def test_native_evidence_to_case_journey_survives_dedicated_restart(cases, disputes):
+def test_native_evidence_to_case_journey_survives_dedicated_restart(cases, disputes, output):
     lab, auth = cases.evidence, cases.auth
     cluster = Cluster()
     identity = cluster.verify_live()
@@ -110,6 +111,12 @@ def test_native_evidence_to_case_journey_survives_dedicated_restart(cases, dispu
                 disputes, client, headers, trail, version, [original_note["id"], revised_note["id"]],
             ))
             persisted_trail = dispute_state(disputes, trail)
+            draft, unchanged = created(create_report(output, client, headers, trail, trail_version))
+            assert unchanged == trail_version
+            assert draft["snapshot"]["dispute_ids"] == [disagreement["id"]]
+            assessed = assess(output, client, headers, trail, draft["id"])
+            assert assessed.status_code == 201 and assessed.json()["status"] == "denied"
+            persisted_output = output_state(output, trail)
 
             cluster.stop()
             stopped = True
@@ -132,16 +139,21 @@ def test_native_evidence_to_case_journey_survives_dedicated_restart(cases, dispu
             assert ok(notes(disputes, client, trail))["items"] == [original_note, revised_note]
             assert ok(list_disputes(disputes, client, trail))["items"] == [disagreement]
             assert dispute_state(disputes, trail) == persisted_trail
+            assert ok(report(output, client, trail, draft["id"])) == draft
+            assert output_state(output, trail) == persisted_output
             revoke(lab, "genome", "analyze")
             assert ok(cases.request(client, "GET", f"/cases/{case}/evidence"))["items"] == []
             assert ok(list_disputes(disputes, client, trail))["items"] == []
             assert dispute_state(disputes, trail) == persisted_trail
+            problem(report(output, client, trail, draft["id"]), 404, *HIDDEN)
+            assert output_state(output, trail) == persisted_output
             problem(cases.attach(client, headers, case, second["id"], '"2"'), 403, "CSRF_INVALID")
             problem(cases.attach(client, current_headers, case, second["id"], '"2"'), 404, *HIDDEN)
             assert cases.state(case) == before
             print("Native synthetic S1 checkpoint: replay, case and attachment persisted; revoked reference hidden")
             print("Native lifecycle checkpoint: archived version 4 and permitted attachment survived restart")
             print("Native dispute checkpoint: exact original and revised note references survived restart; revoked trail hidden")
+            print("Native Output checkpoint: report digest, references, and denied assessment persisted; revoked report hidden")
     finally:
         if process.poll() is None:
             process.terminate()

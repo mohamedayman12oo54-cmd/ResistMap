@@ -111,9 +111,9 @@ def test_dispute_function_acl_and_optional_storage(dedicated_test):
             "SELECT relname,pg_get_userbyid(relowner) FROM pg_class "
             "WHERE relnamespace='public'::regnamespace AND relkind='r'",
         ))
-        assert len(names) == 23
+        assert len(names) == 25
         assert all(names[name] == "rm_test_migration" for name in ("disputes", "dispute_notes"))
-        assert not {"genomic_findings", "predictions", "model_versions", "reports"} & names.keys()
+        assert not {"genomic_findings", "predictions", "model_versions"} & names.keys()
         assert db.execute(
             "SELECT pg_get_userbyid(proowner),prosecdef,proconfig,"
             "has_function_privilege('rm_test_runtime',oid,'EXECUTE'),"

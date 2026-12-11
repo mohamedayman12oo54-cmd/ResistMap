@@ -67,10 +67,8 @@ def _hidden_notes(case_id, permitted, selected):
 
 
 def visible_notes(tx, case_id, permitted, limit, offset=0, *, selected=None):
-    hidden = _hidden_notes(case_id, permitted, selected)
-    statement = select(*ReviewNote.__table__.columns).where(
-        ReviewNote.case_id == case_id,
-        ~select(hidden.c.id).where(hidden.c.id == ReviewNote.id).exists(),
+    statement = authorized_note_metadata(case_id, permitted, selected=selected).with_only_columns(
+        *ReviewNote.__table__.columns
     )
     if selected is not None:
         statement = statement.where(select(ReviewEvidence.note_id).where(
@@ -90,6 +88,26 @@ def visible_notes(tx, case_id, permitted, limit, offset=0, *, selected=None):
         for note_id, evidence_id in rows_of_refs:
             references[note_id].append(evidence_id)
     return [Note(**row, case_evidence_ids=references[row["id"]]) for row in rows_for_dto], len(rows) > limit
+
+
+def authorized_note_metadata(case_id, permitted, *, selected=None):
+    hidden = _hidden_notes(case_id, permitted, selected)
+    return select(ReviewNote.id, ReviewNote.supersedes_id).where(
+        ReviewNote.case_id == case_id,
+        ~select(hidden.c.id).where(hidden.c.id == ReviewNote.id).exists(),
+    )
+
+
+def note_reference_metadata(case_id, note_ids):
+    return select(ReviewEvidence.note_id, ReviewEvidence.case_evidence_id).where(
+        ReviewEvidence.case_id == case_id, ReviewEvidence.note_id.in_(note_ids),
+    )
+
+
+def dispute_reference_metadata(case_id, dispute_ids):
+    return select(DisputeNote.dispute_id, DisputeNote.note_id).where(
+        DisputeNote.case_id == case_id, DisputeNote.dispute_id.in_(dispute_ids),
+    )
 
 
 def authorized_disputes(case_id, permitted):

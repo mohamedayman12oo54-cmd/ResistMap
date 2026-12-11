@@ -164,24 +164,34 @@ def genomes(tx, permitted, release_id, organism_raw, country_raw, limit, offset)
     )
 
 
-def _corrections(tx, permitted, record_id):
+def _correction_scope(permitted, source_ids, *columns):
     old, new = aliased(SourceRecord), aliased(SourceRecord)
     scope = [(release, run, kind) for release, (run, kind) in permitted.items()]
-    stmt = (
-        select(*columns(SourceCorrection, Correction))
+    return (
+        select(*columns, old.release_id.label("old_release_id"), new.release_id.label("new_release_id"))
         .select_from(SourceCorrection)
         .join(old, old.id == SourceCorrection.old_record_id)
         .join(new, new.id == SourceCorrection.new_record_id)
         .where(
-            or_(old.id == record_id, new.id == record_id),
+            or_(old.id.in_(source_ids), new.id.in_(source_ids)),
             tuple_(old.release_id, old.import_run_id, old.record_kind).in_(scope),
             tuple_(new.release_id, new.import_run_id, new.record_kind).in_(scope),
             SourceCorrection.status == "candidate", SourceCorrection.reason.collate("C") == CANDIDATE_REASON,
             SourceCorrection.authority_ref.is_(None),
         )
-        .order_by(SourceCorrection.recorded_at, SourceCorrection.id)
     )
-    return [Correction(**row) for row in tx.execute(stmt).mappings()]
+
+
+def correction_reference_metadata(permitted, source_ids):
+    return _correction_scope(permitted, source_ids, SourceCorrection.id, SourceCorrection.old_record_id,
+                             SourceCorrection.new_record_id)
+
+
+def _corrections(tx, permitted, record_id):
+    stmt = _correction_scope(permitted, (record_id,), *columns(SourceCorrection, Correction)).order_by(
+        SourceCorrection.recorded_at, SourceCorrection.id
+    )
+    return [Correction(**field_values(Correction, row)) for row in tx.execute(stmt).mappings()]
 
 
 def _projection(tx, entity, dto, record):

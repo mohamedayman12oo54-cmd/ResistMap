@@ -31,7 +31,7 @@ def authorized_snapshot(database, purpose):
         yield tx, permitted_publications(tx, approved, purpose, as_of)
 
 
-def permitted_publications(tx, approved, purpose, as_of, *, require_analyze=False, release_ids=None):
+def permitted_publications(tx, approved, purpose, as_of, *, require_analyze=False, release_ids=None, decision_ids=None):
     operations = ("view", "analyze") if require_analyze else ("view",)
     query = (
         select(DatasetRelease, DataSource.namespace, DataSource.provider_name,
@@ -65,14 +65,18 @@ def permitted_publications(tx, approved, purpose, as_of, *, require_analyze=Fals
         if (parser, row_count) != (fixture.parser, fixture.expected["source"]):
             continue
         try:
-            for operation in operations:
+            basis = [
                 require_rights(
                     tx, fixture, release, operation, purpose=purpose, audience=AUDIENCE,
                     decisions=decisions[release.id, operation], as_of=as_of,
                 )
+                for operation in operations
+            ]
         except EvidenceError as error:
             if error.code not in {"RIGHTS_DENIED", "SNAPSHOT_CONFLICT"}:
                 raise
             continue
         permitted[release.id] = (run_id, fixture.kind)
+        if decision_ids is not None:
+            decision_ids[release.id] = tuple(basis)
     return permitted

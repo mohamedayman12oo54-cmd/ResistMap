@@ -18,6 +18,7 @@ from app.modules.identity.router import router as identity_router
 from app.modules.ml.router import router as disabled_ml_router
 from app.modules.operations.rejection_audit import REJECTION_ACTIONS
 from app.modules.operations.router import router
+from app.modules.output.router import router as output_router
 from app.modules.research.router import router as research_router
 from app.modules.review.router import router as review_router
 
@@ -53,6 +54,7 @@ def create_app(settings: Settings | None = None):
     app.include_router(identity_router, prefix="/api/v1")
     app.include_router(research_router, prefix="/api/v1")
     app.include_router(review_router, prefix="/api/v1")
+    app.include_router(output_router, prefix="/api/v1")
     app.include_router(disabled_ml_router, prefix="/api/v1")
 
     generate = app.openapi

@@ -24,3 +24,10 @@ def publication_scope(permitted):
 
 def permitted_attachments(case_id, permitted, *columns):
     return active_attachments(case_id, *columns).where(publication_scope(permitted))
+
+
+def report_attachments(case_id, permitted, *, active=False):
+    select_attachments = active_attachments if active else attachment_sources
+    return select_attachments(case_id, CaseEvidence.id, CaseEvidence.source_record_id, SourceRecord.release_id).where(
+        publication_scope(permitted)
+    )

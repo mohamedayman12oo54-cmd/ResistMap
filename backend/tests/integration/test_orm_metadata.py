@@ -17,6 +17,7 @@ from app.modules.access.models import Session, User
 from app.modules.evidence.models import EVIDENCE_TABLES
 from app.modules.identity.models import IDENTITY_TABLES
 from app.modules.operations.models import AuditEvent
+from app.modules.output.models import OUTPUT_TABLES
 from app.modules.research.models import RESEARCH_TABLES
 from app.modules.review.models import REVIEW_TABLES
 
@@ -26,7 +27,8 @@ TABLES = {"users", "sessions", "audit_events"}
 
 def test_metadata_matches_dictionary_and_catalog(dedicated_test):
     assert set(Base.metadata.tables) == {f"public.{name}" for name in TABLES} | {
-        entity.__table__.fullname for entity in (*EVIDENCE_TABLES, *RESEARCH_TABLES, *IDENTITY_TABLES, *REVIEW_TABLES)
+        entity.__table__.fullname
+        for entity in (*EVIDENCE_TABLES, *RESEARCH_TABLES, *IDENTITY_TABLES, *REVIEW_TABLES, *OUTPUT_TABLES)
     }
     path = Path(__file__).resolve().parents[3] / (
         "docs/resistmap/04_backend_architecture/BE-03_Physical_Schema_Dictionary.csv"
