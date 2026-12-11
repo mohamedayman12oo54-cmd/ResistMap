@@ -7,6 +7,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from app.core.database import DatabaseTargetError, REVISION
 from app.core.logging import logger
 from app.modules.evidence.models import EVIDENCE_TABLES
+from app.modules.identity.models import IDENTITY_TABLES
 from app.modules.research.models import RESEARCH_TABLES
 
 CORE_COLUMNS = {
@@ -19,7 +20,7 @@ CORE_COLUMNS = {
 }
 CORE_COLUMNS.update({
     entity.__tablename__: {column.name for column in entity.__table__.columns}
-    for entity in (*EVIDENCE_TABLES, *RESEARCH_TABLES)
+    for entity in (*EVIDENCE_TABLES, *RESEARCH_TABLES, *IDENTITY_TABLES)
 })
 CATALOG_COLUMNS = text(
     "SELECT cols.table_name, cols.column_name FROM information_schema.columns cols "
@@ -40,6 +41,7 @@ AUDIT_RESOURCES = {
     "evidence_rights": "evidence",
     "case_create": "case",
     "case_attach": "attachment",
+    "identity_investigate": "investigation",
 }
 
 

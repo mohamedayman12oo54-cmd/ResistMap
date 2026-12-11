@@ -139,3 +139,7 @@ class RecordPage(Page):
 
 class ASTPage(Page):
     items: list[AST]
+
+
+class GenomePage(Page):
+    items: list[Genome]

@@ -8,7 +8,7 @@ from app.modules.access.service import require_role
 from app.modules.evidence import service
 from app.modules.evidence.queries import authorized_snapshot
 from app.modules.evidence.schemas import (
-    ASTPage, BrowseKind, Purpose, RawText, RecordDetail, RecordPage, ReleasePage, SourcePage,
+    ASTPage, BrowseKind, GenomePage, Purpose, RawText, RecordDetail, RecordPage, ReleasePage, SourcePage,
 )
 
 router = APIRouter(tags=["evidence"])
@@ -62,3 +62,12 @@ def ast_observations(request: Request, release_id: UUIDInput, purpose: Purpose, 
                      phenotype_raw: RawText = None, limit: Limit = 50, offset: Offset = 0):
     with authorized_snapshot(request.app.state.database, purpose) as (tx, permitted):
         return service.ast_observations(tx, permitted, release_id, antibiotic_raw, phenotype_raw, limit, offset)
+
+
+@router.get("/genomes", operation_id="genomes",
+            dependencies=[query_guard("/genomes", *PAGE_KEYS, "release_id", "organism_raw", "country_raw")],
+            **operation_metadata("/genomes", model=GenomePage))
+def genomes(request: Request, release_id: UUIDInput, purpose: Purpose, organism_raw: RawText = None,
+            country_raw: RawText = None, limit: Limit = 50, offset: Offset = 0):
+    with authorized_snapshot(request.app.state.database, purpose) as (tx, permitted):
+        return service.genomes(tx, permitted, release_id, organism_raw, country_raw, limit, offset)

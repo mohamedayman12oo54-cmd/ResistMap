@@ -9,7 +9,7 @@ from app.modules.evidence.models import (
     IdentifierClaim, SourceCorrection, SourceRecord,
 )
 from app.modules.evidence.schemas import (
-    AST, ASTPage, Claim, Correction, Flag, Genome, Record, RecordDetail, RecordPage,
+    AST, ASTPage, Claim, Correction, Flag, Genome, GenomePage, Record, RecordDetail, RecordPage,
     Release, ReleasePage, Source, SourcePage,
 )
 
@@ -42,6 +42,7 @@ def columns(entity, dto, *, derived=()):
 
 RECORD_COLUMNS = columns(SourceRecord, Record, derived=("source_kind",))
 AST_COLUMNS = columns(ASTObservation, AST, derived=("record",))
+GENOME_COLUMNS = columns(GenomeMetadata, Genome, derived=("record",))
 
 
 def field_values(dto, row, *, derived=()):
@@ -120,6 +121,31 @@ def ast_observations(tx, permitted, release_id, antibiotic_raw, phenotype_raw, l
         return ast_dto(row, record_dto(row, kind))
 
     return page(tx, stmt, ASTPage, observation, limit, offset)
+
+
+def genomes(tx, permitted, release_id, organism_raw, country_raw, limit, offset):
+    run_id, kind = selected_publication(permitted, release_id)
+    if kind != "genome_metadata":
+        return GenomePage(items=[], limit=limit, offset=offset, has_more=False)
+    scoped = (
+        select(*RECORD_COLUMNS, *GENOME_COLUMNS).select_from(SourceRecord)
+        .outerjoin(GenomeMetadata, GenomeMetadata.source_record_id == SourceRecord.id)
+        .where(SourceRecord.release_id == release_id, SourceRecord.import_run_id == run_id,
+               SourceRecord.record_kind == kind)
+    )
+    if tx.scalar(scoped.with_only_columns(SourceRecord.id).where(
+        GenomeMetadata.source_record_id.is_(None)
+    ).limit(1)) is not None:
+        raise integrity_error()
+    for column, value in ((GenomeMetadata.organism_raw, organism_raw), (GenomeMetadata.country_raw, country_raw)):
+        if value is not None:
+            scoped = scoped.where(column.collate("C") == value)
+    scoped = scoped.order_by(SourceRecord.row_ordinal, SourceRecord.id)
+    return page(
+        tx, scoped, GenomePage,
+        lambda row: Genome(record=record_dto(row, kind), **field_values(Genome, row, derived=("record",))),
+        limit, offset,
+    )
 
 
 def _corrections(tx, permitted, record_id):

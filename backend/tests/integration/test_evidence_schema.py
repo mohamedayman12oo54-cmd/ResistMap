@@ -38,7 +38,7 @@ def test_cumulative_schema_dictionary_and_exact_collation(dedicated_test):
              {"timestamp with time zone": "timestamptz"}.get(kind, kind), nullable)
             for table, column, kind, nullable, collation in columns
         }
-        assert len(CORE_COLUMNS) == 16 and len(actual) == 131 and actual == expected
+        assert len(CORE_COLUMNS) == 18 and len(actual) == 150 and actual == expected
         check = connection.execute(
             "SELECT pg_get_indexdef(indexrelid) FROM pg_index WHERE indexrelid='public.uq_import_success'::regclass"
         ).fetchone()[0]
@@ -108,7 +108,11 @@ def test_empty_dedicated_rehearsal_and_forward_upgrade():
                 engine = create_engine("postgresql+psycopg://", creator=lambda: raw, poolclass=StaticPool)
                 try:
                     marker = uuid4()
-                    for revision, count in (("0001_foundation", 4), ("0002_evidence", 14), (REVISION, 17)):
+                    case_marker = uuid4()
+                    owner_marker = uuid4()
+                    for revision, count in (
+                        ("0001_foundation", 4), ("0002_evidence", 14), ("0003_research", 17), (REVISION, 19),
+                    ):
                         with engine.begin() as connection:
                             config = Config(str(BACKEND / "alembic.ini"))
                             config.attributes.update(connection=connection, profile="test")
@@ -124,13 +128,27 @@ def test_empty_dedicated_rehearsal_and_forward_upgrade():
                                     "INSERT INTO public.data_sources (id,namespace,provider_name) VALUES (%s,%s,%s)",
                                     (marker, "synthetic-upgrade-marker", "Synthetic"),
                                 )
+                            if revision == "0003_research":
+                                connection.exec_driver_sql(
+                                    "INSERT INTO public.users (id,username,password_hash,role,is_active) "
+                                    "VALUES (%s,'synthetic-upgrade-user','disabled-marker','researcher',false)",
+                                    (owner_marker,),
+                                )
+                                connection.exec_driver_sql(
+                                    "INSERT INTO public.research_cases (id,owner_id,title,question,purpose) "
+                                    "VALUES (%s,%s,'Synthetic marker','Fixture question','engineering_demo')",
+                                    (case_marker, owner_marker),
+                                )
                             if revision == REVISION:
                                 assert connection.exec_driver_sql(
                                     "SELECT namespace FROM public.data_sources WHERE id=%s", (marker,),
                                 ).scalar_one() == "synthetic-upgrade-marker"
+                                assert connection.exec_driver_sql(
+                                    "SELECT owner_id,version FROM public.research_cases WHERE id=%s", (case_marker,),
+                                ).one() == (owner_marker, 1)
                 finally:
                     engine.dispose(close=False)
-            print("Isolated migration rehearsal: 0001_foundation -> 0002_evidence -> 0003_research; marker preserved")
+            print("Isolated migration rehearsal through 0004_identity; source and case markers preserved")
         finally:
             # Drop only the random, newly created and independently verified target.
             with cluster.connect(target, ADMIN) as cleanup:

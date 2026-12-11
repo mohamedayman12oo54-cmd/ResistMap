@@ -1,15 +1,8 @@
-from contextlib import contextmanager
-
 from fastapi import APIRouter, Depends, Request, Response
-from sqlalchemy.exc import SQLAlchemyError
 
 from app.core.contract import operation_metadata
-from app.core.database import DatabaseTargetError
-from app.core.errors import ApiProblem
-from app.core.security import require_csrf, require_origin
 from app.core.transport import Limit, Offset, UUIDInput, expected_version, validate_query
-from app.modules.access.router import CurrentPrincipal, current_principal
-from app.modules.operations.rejection_audit import audit_rejected_write
+from app.modules.access.router import CurrentPrincipal, write_guard
 from app.modules.research import service
 from app.modules.research.schemas import Attach, Attachment, AttachmentPage, Case, CaseCreate, CasePage
 
@@ -24,26 +17,6 @@ def strict_query(path, allowed=()):
     def check(request: Request):
         validate_query(request, path, allowed)
     return Depends(check)
-
-
-@contextmanager
-def write_guard(request, action):
-    # The handler is entered only after transport and DTO validation. Audit
-    # security denials and dependency failures after the mutation rolls back.
-    try:
-        require_origin(request)
-        principal = current_principal(request)
-        require_csrf(request, principal.session_id)
-        yield principal
-    except ApiProblem as error:
-        if error.status in {401, 403, 404}:
-            audit_rejected_write(request, action=action)
-        elif error.status == 503:
-            audit_rejected_write(request, action=action, outcome="failed")
-        raise
-    except (SQLAlchemyError, DatabaseTargetError):
-        audit_rejected_write(request, action=action, outcome="failed")
-        raise
 
 
 @router.get(CASES, operation_id="cases", dependencies=[strict_query(CASES, PAGE_KEYS)],
