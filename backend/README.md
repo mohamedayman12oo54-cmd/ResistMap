@@ -344,6 +344,61 @@ Eligibility uses one read-only snapshot of current case authorization, case vers
 
 The current runtime admits only `engineering_demo` and the synthetic demo profile. Eligibility covers the permitted subset and excludes removed or inaccessible references. It grants no scientific, clinical, export, genomic, surveillance, or ML authority. Future case mutation services must call the shared draft guard under their authorized case lock.
 
+## Comparison and attributed reviews
+
+WP-08 adds the forward-only `0006_reviews` revision. Rehearse and verify on the dedicated disposable profile before applying it to development. With other writers disconnected, use the restricted backup role through the existing backup command and independently verify the archive hash before migration. Set the candidate to the tested implementation commit.
+
+```powershell
+& $run -B -m app.cli.cluster verify
+if ($LASTEXITCODE -ne 0) { throw 'Dedicated cluster verification failed' }
+& $run -B -m app.cli.cluster migrate --profile test
+if ($LASTEXITCODE -ne 0) { throw 'Test migration failed' }
+$candidate = (git rev-parse HEAD).Trim()
+$backupOutput = & $run -B -m app.cli.evidence_backup --revision 0005_case_lifecycle --candidate $candidate
+if ($LASTEXITCODE -ne 0) { throw 'Restricted backup failed' }
+$receipt = $backupOutput | Select-Object -Last 1 | ConvertFrom-Json
+$backupRoot = Join-Path $env:LOCALAPPDATA 'ResistMap\postgresql18\backups'
+$archive = Join-Path $backupRoot "$($receipt.archive_folder)\$($receipt.archive_name)"
+if ($receipt.archive_listing -ne 'verified' -or
+    (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ne $receipt.sha256) {
+    throw 'Backup verification failed'
+}
+& $run -B -m app.cli.cluster migrate --profile dev
+if ($LASTEXITCODE -ne 0) { throw 'Development migration failed' }
+```
+
+Use the secure login prompt and in-memory session from the account example above. Use a draft synthetic case in the disposable profile. Resolve `$caseId` from your case and `$attachmentIds` from its permitted evidence list. Comparison requires 1–20 unique active case attachment IDs, encoded as repeated `attachment_id` keys. A mixed authorized and inaccessible selection returns a generic 404. AST results follow the selection order and carry original observations. Genome metadata and crosswalk selections have no AST projection. The comparison reports `comparability: not_determined`, `genomic_status: unavailable`, and disabled predictions.
+
+```powershell
+$attachments = Invoke-RestMethod "$base/cases/$caseId/evidence" -WebSession $jar
+$attachmentIds = @($attachments.items | Select-Object -First 2 -ExpandProperty id)
+if ($attachmentIds.Count -lt 1) { throw 'Select a case with permitted active evidence' }
+$query = ($attachmentIds | ForEach-Object { 'attachment_id=' + [Uri]::EscapeDataString($_) }) -join '&'
+Invoke-RestMethod "$base/cases/$caseId/comparison?$query" -WebSession $jar
+Invoke-RestMethod "$base/cases/$caseId/notes?limit=50&offset=0" -WebSession $jar
+```
+
+The notes endpoint defaults to 50, accepts 1–100 per page and offsets from 0 to 1,000,000, and returns `has_more` for additional authorized history. Both reads order notes by creation time and UUID. Comparison includes up to 100 authorized historical note versions whose own evidence is nonempty and whose complete dependency chain is within the selection. `notes_truncated` reports excess relevant authorized versions. The notes endpoint also returns authorized case-level notes and retains references to historical attachments while current rights permit them. Both reads withhold a complete note and dependent revisions when current rights to any dependency are lost. Archived cases remain readable under the same scope.
+
+Send all seven fields when creating an original note or revision. Supply explicit nulls for unset nullable fields. The body is 1–8,000 characters. Claimed capacity and uncertainty accept up to 200 and 4,000 characters respectively. Comparability, interpretation, and discordance notes require at least one evidence reference. Comment and non-conclusion notes can use an empty array. The array accepts at most 100 unique active case attachment UUIDs. The server attributes the note to the signed-in owner or contributor. Claimed capacity records a personal assertion. Only the author can revise a currently authorized chain tip of the same type. Historical and competing originals remain available under current rights.
+
+```powershell
+$detail = Invoke-WebRequest "$base/cases/$caseId" -WebSession $jar
+$etag = [string]($detail.Headers['ETag'] | Select-Object -First 1)
+$headers = @{Origin=$origin; 'X-CSRF-Token'=$current.csrf_token; 'If-Match'=$etag}
+$draft = @{
+    note_type='interpretation'; body='Synthetic observation for review'; claimed_capacity=$null
+    comparability=$null; uncertainty=$null; supersedes_id=$null; case_evidence_ids=@($attachmentIds)
+}
+$original = Invoke-WebRequest "$base/cases/$caseId/notes" -Method Post -WebSession $jar -Headers $headers -ContentType 'application/json' -Body ($draft | ConvertTo-Json -Compress)
+$draft.supersedes_id = ($original.Content | ConvertFrom-Json).id
+$draft.body = 'Revised synthetic observation for review'
+$headers['If-Match'] = [string]($original.Headers['ETag'] | Select-Object -First 1)
+$revision = Invoke-WebRequest "$base/cases/$caseId/notes" -Method Post -WebSession $jar -Headers $headers -ContentType 'application/json' -Body ($draft | ConvertTo-Json -Compress)
+```
+
+Each successful append returns HTTP 201 and the committed case ETag. Missing, malformed, and stale preconditions produce 428, 422, and 412 respectively. A terminal archive or used revision tip produces 409. If a response is lost, reload the case and the authorized notes pages. Match the intended note by author, original text, evidence and predecessor, using the request ID to correlate a receipt where available. Confirm whether the mutation already committed before making a new request with a freshly retrieved ETag. Rights revocation can make prior notes invisible, so an ambiguous result may require authorized audit reconciliation. Workflow results carry engineering-demo observations and attributed claims. Scientific approval remains unestablished.
+
 ## Verification
 
 ```powershell
@@ -352,7 +407,7 @@ The current runtime admits only `engineering_demo` and the synthetic demo profil
 & $run -I -B -m pip_audit --strict --no-deps --disable-pip -r requirements.lock --progress-spinner off
 ```
 
-The full suite requires the provisioned disposable test database at `0005_case_lifecycle`. It includes controlled dedicated restarts, evidence replay, and the native case, lifecycle, and identity checkpoints. Run it with the API port free, with no active development session on that cluster, and with the pinned fixture namespace absent from the disposable database. Tests seed and remove their own synthetic evidence, cases, and diagnostics. For a DB-free run use `pytest tests/unit tests/contract` through the same Python executable. Contract tests verify semantic validity, exact canonical Git bytes, and the generated 21-P0 and three-disabled-P1 subset.
+The full suite requires the provisioned disposable test database at `0006_reviews`. It includes controlled dedicated restarts, evidence replay, the native case, lifecycle, and identity checkpoints, and the OPS-22 review workload. Run it with the API port free, with no active development session on that cluster, and with the pinned fixture namespace absent from the disposable database. Tests seed and remove their own synthetic evidence, cases, reviews, and diagnostics. For a DB-free run use `pytest tests/unit tests/contract` through the same Python executable. Contract tests verify semantic validity, exact canonical Git bytes, and the generated 24-P0 and three-disabled-P1 subset.
 
 With the API port free and no active development session, the lifecycle verifier starts its own API process and briefly stops **only** the guarded ResistMap cluster. Run it separately from the suite.
 
