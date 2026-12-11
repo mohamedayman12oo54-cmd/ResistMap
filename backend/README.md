@@ -1,6 +1,6 @@
 # ResistMap backend
 
-The backend provides a local synthetic foundation for PostgreSQL 18 and Python 3.13 on Windows x64. The six P0 operations cover health, login, session identity, logout, and capabilities. Three conditional ML operations expose the disabled boundary. Users, sessions, and audit events are the only domain tables. Real data, genuine ML, external disclosure, and non-loopback operation are disabled.
+The backend provides a local synthetic foundation for PostgreSQL 18 and Python 3.13 on Windows x64. The six P0 operations cover health, login, session identity, logout, and capabilities. Three conditional ML operations expose the disabled boundary. The 13 domain tables include access, audit, and evidence. WP-03 evidence ingestion runs offline. Real data, genuine ML, external disclosure, and non-loopback operation are disabled.
 
 Run the following commands in PowerShell from `backend/`. Use the trusted installed CPython executable directly if the Python launcher has no registered installation.
 
@@ -42,7 +42,7 @@ For a running dedicated cluster initialized with the original WP-01 configuratio
 
 The command verifies the live cluster and recognized configuration, replaces its configuration atomically, and reloads it. New clusters receive the policy during initialization. PostgreSQL keeps lifecycle and other LOG-level diagnostics with terse messages and parameter logging disabled. Ordinary SQL errors stay out of the server log because PostgreSQL can include input values in the primary error message. The application logs the request ID, status, and safe code for mapped dependency errors. The disposable test suite inspects a bounded server-log interval between synthetic diagnostic markers.
 
-Each of `resistmap_dev` and the disposable `resistmap_test` has distinct migration, runtime, import, and backup credentials. The migration role owns the database and foundation objects. Runtime can read access state and the migration marker, manage session rows within its grants, and append audit events. Runtime has no DDL, role escalation, audit history updates, or audit deletion. The offline import identity has no current table privileges. Backup has read access to the four installed tables. PUBLIC database and schema grants are revoked.
+Each of `resistmap_dev` and the disposable `resistmap_test` has distinct migration, runtime, import, and backup credentials. The migration role owns the database and schema objects. Runtime can read access and evidence state, manage session rows within its grants, and append audit events. Runtime has no evidence mutation, DDL, role escalation, audit history update, or audit deletion. The offline importer reads evidence, appends publication and projection rows, and updates only import terminal-state columns. Its fixed audit function appends constrained import and correction events. Its operator lookup returns a UUID for an eligible selected account. Backup has restricted read access to the installed tables. PUBLIC database and schema grants are revoked.
 
 Provisioning generates the runtime database credentials and independent 32-byte CSRF keys and stores them in per-profile files under the restricted `runtime\` directory. `.env.example` documents the required fields. Keep credentials files and logs local. Use the guarded migration command instead of running Alembic directly.
 
@@ -114,6 +114,48 @@ Login limits count attempts admitted for password verification, regardless of ou
 
 The model registry returns an authenticated empty page. Prediction reads return 503 after path and pagination validation. Inference validates the Origin, current session, CSRF, request DTO, and If-Match before returning 503 for a valid envelope. These paths do not establish case membership or scientific eligibility. Optional storage and genuine ML remain disabled.
 
+## Offline synthetic evidence
+
+For an existing development database at `0001_foundation`, verify the dedicated cluster, take the restricted backup, then apply the forward migration. The backup command uses the development backup identity, stores the custom archive and digest record in the dedicated local `backups` folder, and verifies the archive listing. Use the exact accepted pre-migration base or candidate SHA. For an already migrated database, skip the one-time predecessor backup and use the verify or migration command as appropriate.
+
+```powershell
+& $run -B -m app.cli.cluster verify
+& $run -B -m app.cli.evidence_backup --candidate 804d395672336ade850b7356861468b37cc25e3f
+& $run -B -m app.cli.cluster migrate --profile dev
+& $run -B -m app.cli.cluster migrate --profile test
+```
+
+An archive listing is a structural check. A recovery rehearsal requires an independently verified, newly provisioned disposable database and auth/session invalidation before serving it. Keep archives outside Git and preserve development data. The evidence revision is forward-only.
+
+Select an existing active technical admin as the local operator. An operator with explicit authority can provision one through the account CLI above. Registration validates the pinned manifest and records release metadata and bounded grants without opening any CSV. The supplied namespace is project-authored and fictional. Set `--profile test` for the disposable workflow. Seeding development requires an explicit operator command.
+
+```powershell
+$actor = Read-Host 'Approved local operator username'
+& $run -B -m app.cli.fixtures --profile test --actor $actor register crosswalk
+& $run -B -m app.cli.import_data --profile test --actor $actor import crosswalk
+# Exact replay returns the same receipt and marks it as replayed.
+& $run -B -m app.cli.import_data --profile test --actor $actor import crosswalk
+```
+
+The other approved fixture keys are `genome` and `ast`. Each snapshot is pinned by file and manifest digest. Its exact UTF-8 CSV uses commas, the declared headers and mappings, and `\N` for null. Empty cells, literal `NA`, whitespace, quoted line breaks, and original identifier text are preserved. A doubled leading backslash escapes a literal leading backslash. The parser rejects BOM, invalid UTF-8, duplicate headers, row-shape mismatches, and values over the manifest bounds. The maximums are 65,536 bytes, 100 records, 16 columns, and 1,024 characters per cell. A logical row digest is SHA-256 over the compact UTF-8 JSON array of `[header, decoded cell]` pairs in manifest order. The file digest covers the original CSV bytes. Duplicate row digests retain separate occurrence IDs and ordinals.
+
+Rights apply to the exact release, `engineering_demo` purpose, `internal_engineering` audience, and one operation. The fixture policy allows internal import, view, and analyze decisions. It does not grant export, inference, or additional retention. Missing, conflicting, expired, denied, or untrusted current decisions close access. A denied import reads zero protected CSV bytes. The operator can append a denial or an explicitly authorized replacement for an approved fixture:
+
+```powershell
+& $run -B -m app.cli.fixtures --profile test --actor $actor rights crosswalk import denied
+& $run -B -m app.cli.fixtures --profile test --actor $actor rights crosswalk import allowed
+```
+
+The importer takes a session advisory lease for one release. Within each protected transaction it locks the selected operator account, then the applicable release rows in ascending UUID order. Rights changes use the same release locks. Publication checks rights again, inserts all occurrences and projections, completes the durable attempt, and writes the success audit before commit. An exact replay checks permission and the pinned bytes, then returns the prior success. A conflicting digest or parser version requires a separately approved new snapshot or derivation. The CLI emits a bounded failure code and request UUID. An authorized operator may inspect status, timestamps, or safe error codes in `import_runs` through the guarded dedicated database after checking the release scope. Repeat the same import to reconcile an abandoned attempt. A live lease returns `IMPORT_ACTIVE` and preserves the running attempt. No elapsed-time heuristic marks an attempt abandoned.
+
+Candidate corrections link verified existing, permitted occurrences of the same kind. Use UUIDs from the appropriate synthetic release. Existing records remain intact, and a serialized graph constraint rejects cycles.
+
+```powershell
+$old = Read-Host 'Approved old synthetic record UUID'
+$new = Read-Host 'Approved new synthetic record UUID'
+& $run -B -m app.cli.import_data --profile test --actor $actor correction --old $old --new $new
+```
+
 ## Verification
 
 ```powershell
@@ -122,7 +164,7 @@ The model registry returns an authenticated empty page. Prediction reads return 
 & $run -I -B -m pip_audit --strict --no-deps --disable-pip -r requirements.lock --progress-spinner off
 ```
 
-The full suite requires the provisioned disposable test database. For a DB-free run use `pytest tests/unit tests/contract` through the same Python executable. Contract tests verify semantic validity, exact canonical Git bytes, and the generated two-operation subset. The canonical response catalog is represented in the generated document. Authentication and other future operation behavior is verified in its assigned packages.
+The full suite requires the provisioned disposable test database at `0002_evidence`. It includes a guarded dedicated restart and evidence replay. Run it with the API port free and with no active development session on that cluster. For a DB-free run use `pytest tests/unit tests/contract` through the same Python executable. Contract tests verify semantic validity, exact canonical Git bytes, and the generated six-P0 and three-disabled-P1 subset.
 
 With the API port free and no active development session, the lifecycle verifier starts its own API process and briefly stops **only** the guarded ResistMap cluster. Run it separately from the suite.
 
