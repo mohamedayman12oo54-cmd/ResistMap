@@ -39,7 +39,7 @@ def test_cumulative_schema_dictionary_and_exact_collation(dedicated_test):
              {"timestamp with time zone": "timestamptz"}.get(kind, kind), nullable)
             for table, column, kind, nullable, collation, udt in columns
         }
-        assert len(CORE_COLUMNS) == 20 and len(actual) == 163 and actual == expected
+        assert len(CORE_COLUMNS) == 22 and len(actual) == 172 and actual == expected
         check = connection.execute(
             "SELECT pg_get_indexdef(indexrelid) FROM pg_index WHERE indexrelid='public.uq_import_success'::regclass"
         ).fetchone()[0]
@@ -112,9 +112,10 @@ def test_empty_dedicated_rehearsal_and_forward_upgrade():
                     case_marker = uuid4()
                     owner_marker = uuid4()
                     release, run, source, attachment, investigation, audit = (uuid4() for _ in range(6))
+                    note_id = uuid4()
                     for revision, count in (
                         ("0001_foundation", 4), ("0002_evidence", 14), ("0003_research", 17),
-                        ("0004_identity", 19), ("0005_case_lifecycle", 19), (REVISION, 21),
+                        ("0004_identity", 19), ("0005_case_lifecycle", 19), ("0006_reviews", 21), (REVISION, 23),
                     ):
                         with engine.begin() as connection:
                             config = Config(str(BACKEND / "alembic.ini"))
@@ -126,7 +127,7 @@ def test_empty_dedicated_rehearsal_and_forward_upgrade():
                             assert connection.exec_driver_sql(
                                 "SELECT version_num FROM public.alembic_version"
                             ).scalar_one() == revision
-                            if revision in {"0004_identity", "0005_case_lifecycle", REVISION}:
+                            if revision in {"0004_identity", "0005_case_lifecycle", "0006_reviews", REVISION}:
                                 writable = connection.exec_driver_sql(
                                     "SELECT attname FROM pg_attribute WHERE attrelid='public.research_cases'::regclass "
                                     "AND attnum>0 AND NOT attisdropped AND "
@@ -187,6 +188,16 @@ def test_empty_dedicated_rehearsal_and_forward_upgrade():
                                     "VALUES (%s,%s,'case_attach','attachment',%s,'success','{}')",
                                     (audit, owner_marker, str(attachment)),
                                 )
+                            if revision == "0006_reviews":
+                                connection.exec_driver_sql(
+                                    "INSERT INTO public.review_notes (id,case_id,author_id,note_type,body) "
+                                    "VALUES (%s,%s,%s,'interpretation','Synthetic predecessor marker')",
+                                    (note_id, case_marker, owner_marker),
+                                )
+                                connection.exec_driver_sql(
+                                    "INSERT INTO public.review_evidence (case_id,note_id,case_evidence_id) "
+                                    "VALUES (%s,%s,%s)", (case_marker, note_id, attachment),
+                                )
                             if revision == REVISION:
                                 assert connection.exec_driver_sql(
                                     "SELECT namespace FROM public.data_sources WHERE id=%s", (marker,),
@@ -200,6 +211,10 @@ def test_empty_dedicated_rehearsal_and_forward_upgrade():
                                     "JOIN public.identity_investigations i ON i.anchor_record_id=s.id "
                                     "JOIN public.audit_events e ON e.resource_id=a.id::text WHERE s.id=%s", (source,),
                                 ).one() == (source, attachment, investigation, audit)
+                                assert connection.exec_driver_sql(
+                                    "SELECT n.author_id,r.case_evidence_id FROM public.review_notes n "
+                                    "JOIN public.review_evidence r ON r.note_id=n.id WHERE n.id=%s", (note_id,),
+                                ).one() == (owner_marker, attachment)
                 finally:
                     engine.dispose(close=False)
             print(f"Isolated forward rehearsal through {REVISION}; grants verified and markers preserved")

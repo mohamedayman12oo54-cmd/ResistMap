@@ -399,6 +399,57 @@ $revision = Invoke-WebRequest "$base/cases/$caseId/notes" -Method Post -WebSessi
 
 Each successful append returns HTTP 201 and the committed case ETag. Missing, malformed, and stale preconditions produce 428, 422, and 412 respectively. A terminal archive or used revision tip produces 409. If a response is lost, reload the case and the authorized notes pages. Match the intended note by author, original text, evidence and predecessor, using the request ID to correlate a receipt where available. Confirm whether the mutation already committed before making a new request with a freshly retrieved ETag. Rights revocation can make prior notes invisible, so an ambiguous result may require authorized audit reconciliation. Workflow results carry engineering-demo observations and attributed claims. Scientific approval remains unestablished.
 
+## Dispute history
+
+WP-09 adds the forward-only `0007_disputes` revision. Verify the dedicated cluster and migrate the disposable test profile. Before migrating development from `0006_reviews`, take a restricted backup under the accepted backup identity and verify the archive inventory and independent SHA-256. Run these commands from `backend`, setting the candidate to the tested implementation SHA.
+
+```powershell
+$run = (Resolve-Path '.\.venv\Scripts\python.exe').Path
+& $run -B -m app.cli.cluster verify
+if ($LASTEXITCODE -ne 0) { throw 'Dedicated cluster verification failed' }
+& $run -B -m app.cli.cluster migrate --profile test
+if ($LASTEXITCODE -ne 0) { throw 'Test migration failed' }
+$candidate = (git rev-parse HEAD).Trim()
+$backupOutput = & $run -B -m app.cli.evidence_backup --revision 0006_reviews --candidate $candidate
+if ($LASTEXITCODE -ne 0) { throw 'Restricted backup failed' }
+$receipt = $backupOutput | Select-Object -Last 1 | ConvertFrom-Json
+$backupRoot = Join-Path $env:LOCALAPPDATA 'ResistMap\postgresql18\backups'
+$archive = Join-Path $backupRoot "$($receipt.archive_folder)\$($receipt.archive_name)"
+if ($receipt.archive_listing -ne 'verified' -or
+    (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ne $receipt.sha256) {
+    throw 'Backup verification failed'
+}
+& $run -B -m app.cli.cluster migrate --profile dev
+if ($LASTEXITCODE -ne 0) { throw 'Development migration failed' }
+```
+
+Use the approved synthetic fixture registration and import commands above with `--profile test`. Start `& $run -B -m app.cli.serve --profile test`, sign in through the secure prompt and in-memory session, and follow the preceding notes example to create an original and a revision. Their distinct IDs remain eligible while both exact note versions and their full historical dependency chains are currently authorized.
+
+```powershell
+$history = Invoke-RestMethod "$base/cases/$caseId/notes?limit=50&offset=0" -WebSession $jar
+$originalId = ($original.Content | ConvertFrom-Json).id
+$revisionId = ($revision.Content | ConvertFrom-Json).id
+$detail = Invoke-WebRequest "$base/cases/$caseId" -WebSession $jar
+$etag = [string]($detail.Headers['ETag'] | Select-Object -First 1)
+$headers = @{Origin=$origin; 'X-CSRF-Token'=$current.csrf_token; 'If-Match'=$etag}
+$draftDispute = @{reason='Synthetic disagreement for review'; note_ids=@($originalId,$revisionId)}
+$response = Invoke-WebRequest "$base/cases/$caseId/disputes" -Method Post -WebSession $jar -Headers $headers -ContentType 'application/json' -Body ($draftDispute | ConvertTo-Json -Compress)
+$committedETag = [string]($response.Headers['ETag'] | Select-Object -First 1)
+Invoke-RestMethod "$base/cases/$caseId/disputes?limit=50&offset=0" -WebSession $jar
+```
+
+An owner or active contributor can create a dispute with a reason of 1–4,000 characters and 2–100 unique note-version UUIDs. A successful creation returns 201 and the new committed case ETag. The server derives the opener, records the initial and only supported status `open`, and returns the exact note IDs in ascending UUID order. Later note revisions leave those links intact. A valid dispute records an attributed disagreement and provides no scientific resolution or signoff.
+
+Owners, contributors, and viewers can list current authorized disputes in ascending `opened_at,id` order. The page takes `limit` from 1 to 100 and `offset` from 0 to 1,000,000. `has_more` applies to authorized rows. A hidden note or predecessor dependency withholds the entire dispute before pagination. A later restoration of current rights can make the unchanged history readable again. Archived cases allow authorized reads and reject writes.
+
+If the reply is lost or the server returns 412, reload the case and page the authorized disputes. Match the opener, reason, exact note IDs, and request correlation where available. Determine whether the original write committed before issuing another write with a fresh ETag. A deliberate write using the new version can create another disagreement with the same note IDs. If a rights change makes reconciliation ambiguous, use authorized audit correlation.
+
+The focused checks run with:
+
+```powershell
+& $run -B -m pytest -q -s -p no:cacheprovider tests/contract/test_baseline.py tests/integration/test_dispute_schema.py tests/integration/test_disputes.py tests/integration/test_dispute_transactions.py
+```
+
 ## Verification
 
 ```powershell
@@ -407,7 +458,7 @@ Each successful append returns HTTP 201 and the committed case ETag. Missing, ma
 & $run -I -B -m pip_audit --strict --no-deps --disable-pip -r requirements.lock --progress-spinner off
 ```
 
-The full suite requires the provisioned disposable test database at `0006_reviews`. It includes controlled dedicated restarts, evidence replay, the native case, lifecycle, and identity checkpoints, and the OPS-22 review workload. Run it with the API port free, with no active development session on that cluster, and with the pinned fixture namespace absent from the disposable database. Tests seed and remove their own synthetic evidence, cases, reviews, and diagnostics. For a DB-free run use `pytest tests/unit tests/contract` through the same Python executable. Contract tests verify semantic validity, exact canonical Git bytes, and the generated 24-P0 and three-disabled-P1 subset.
+The full suite requires the provisioned disposable test database at `0007_disputes`. It includes controlled dedicated restarts, evidence replay, the native case, lifecycle, dispute and identity checkpoints, and the OPS-22 review workload. Run it with the API port free, with no active development session on that cluster, and with the pinned fixture namespace absent from the disposable database. Tests seed and remove their own synthetic evidence, cases, reviews, disputes and diagnostics. For a DB-free run use `pytest tests/unit tests/contract` through the same Python executable. Contract tests verify semantic validity, exact canonical Git bytes, and the generated 26-P0 and three-disabled-P1 subset.
 
 With the API port free and no active development session, the lifecycle verifier starts its own API process and briefly stops **only** the guarded ResistMap cluster. Run it separately from the suite.
 
