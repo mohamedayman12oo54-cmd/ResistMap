@@ -27,6 +27,7 @@ def create_app(settings: Settings | None = None):
         try:
             app.state.access = Access(app.state.database)
             app.state.rate_limiter = RateLimiter(settings.rate_limit_max_keys)
+            app.state.rejection_audit_limiter = RateLimiter(3)
             yield
         finally:
             app.state.database.engine.dispose()

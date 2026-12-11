@@ -8,6 +8,7 @@ from app.core.contract import operation_metadata
 from app.core.errors import ApiProblem, ErrorCode
 from app.modules.access.router import CurrentPrincipal, WritePrincipal
 from app.modules.ml.schemas import ModelPage, PredictionInput
+from app.modules.operations.rejection_audit import audit_rejected_write
 
 router = APIRouter(tags=["ml"])
 PREDICTIONS = "/cases/{case_id}/predictions"
@@ -36,4 +37,5 @@ def infer(case_id: UUID, payload: PredictionInput, request: Request, _principal:
         raise ApiProblem(428, ErrorCode.PRECONDITION_REQUIRED, "If-Match required")
     if len(versions) != 1 or not re.fullmatch(r'"[1-9][0-9]*"', versions[0]):
         raise ApiProblem(422, ErrorCode.VALIDATION_FAILED, "Invalid If-Match")
+    audit_rejected_write(request, action="infer_disabled", outcome="failed")
     raise unavailable()

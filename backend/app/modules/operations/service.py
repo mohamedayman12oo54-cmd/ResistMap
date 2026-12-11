@@ -1,3 +1,4 @@
+import json
 from uuid import UUID, uuid4
 
 from sqlalchemy import text
@@ -18,6 +19,7 @@ AUDIT_RESOURCES = {
     "foundation_verify": "foundation",
     "login": "session",
     "logout": "session",
+    "infer_disabled": "capability",
     "account_provision": "account",
     "account_reset": "account",
     "account_deactivate": "account",
@@ -63,8 +65,12 @@ def write_audit(session, *, action, outcome, actor_id=None, resource_id=None, re
 def audit_denial(database, *, action, request_id=None, outcome="denied"):
     if outcome not in {"denied", "failed"}:
         raise ValueError("Invalid best-effort audit outcome")
+    correlation = None
     try:
+        correlation = str(UUID(str(request_id))) if request_id is not None else None
         with database.transaction() as session:
-            write_audit(session, action=action, outcome=outcome, request_id=request_id)
+            write_audit(session, action=action, outcome=outcome, request_id=correlation)
     except (SQLAlchemyError, DatabaseTargetError, ValueError):
-        logger.warning('{"event":"denial_audit_unavailable"}')
+        logger.warning("%s", json.dumps({
+            "event": "denial_audit_unavailable", "request_id": correlation,
+        }, separators=(",", ":")))

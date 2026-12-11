@@ -1,21 +1,26 @@
 from hashlib import sha256
+import json
 from time import monotonic, sleep
 from uuid import uuid4
 
 from fastapi.testclient import TestClient
 from psycopg import sql
 import pytest
+from sqlalchemy import event
 
 from app.cli.cluster import Cluster
 from app.main import create_app
+from app.modules.ml.schemas import FEATURE_NAMES
+from app.modules.operations.rejection_audit import AUDIT_ATTEMPTS_PER_ACTION
 
 pytestmark = pytest.mark.integration
 
 
-def test_login_origin_and_proxy_headers_have_no_authority(auth_lab):
+def test_login_origin_and_proxy_headers_have_no_authority(auth_lab, caplog):
     lab = auth_lab
     name, account = lab.create()
-    with lab.client() as client:
+    request_ids = set()
+    with caplog.at_level("INFO", logger="resistmap"), lab.client() as client:
         for rejected in (
             [], [("Origin", "null")], [("Origin", "not-an-origin")],
             [("Origin", lab.origin + "/")], [("Origin", lab.origin + ".invalid")],
@@ -23,11 +28,27 @@ def test_login_origin_and_proxy_headers_have_no_authority(auth_lab):
             [("X-Forwarded-Origin", lab.origin), ("X-Forwarded-Host", "127.0.0.1")],
         ):
             response = lab.login(client, name, headers=rejected)
-            assert response.status_code == 403 and response.json()["code"] == "FORBIDDEN"
+            request_id = response.headers["X-Request-ID"]
+            assert response.status_code == 403 and response.json() == {
+                "code": "FORBIDDEN", "message": "Origin not allowed", "request_id": request_id, "details": [],
+            }
             assert "set-cookie" not in response.headers
+            request_ids.add(request_id)
         with lab.connect("backup") as conn:
             assert conn.execute("SELECT count(*) FROM public.sessions WHERE user_id=%s", (account,)).fetchone() == (0,)
+            rows = conn.execute(
+                "SELECT request_id, action, resource_type, outcome, actor_id, resource_id, metadata "
+                "FROM public.audit_events WHERE request_id = ANY(%s)", (list(request_ids),),
+            ).fetchall()
+            assert len(rows) == len(request_ids)
+            assert {row[0] for row in rows} == request_ids
+            assert all(row[1:] == ("login", "session", "denied", None, None, {}) for row in rows)
         assert lab.login(client, name).status_code == 200
+    diagnostics = [json.loads(record.message) for record in caplog.records if record.name == "resistmap"]
+    assert request_ids <= {
+        row["request_id"] for row in diagnostics
+        if row.get("status") == 403 and row.get("error_code") == "FORBIDDEN"
+    }
 
 
 def test_cookie_sets_secure_on_https(auth_lab):
@@ -48,6 +69,7 @@ def test_cookie_sets_secure_on_https(auth_lab):
 def test_logout_cross_session_csrf_wrong_origin_and_replay(auth_lab):
     lab = auth_lab
     name, account = lab.create()
+    denials = set()
     with lab.client() as client:
         first = lab.login(client, name).json()["csrf_token"]
         first_cookie = client.cookies["rm_session"]
@@ -63,8 +85,17 @@ def test_logout_cross_session_csrf_wrong_origin_and_replay(auth_lab):
             response = lab.request(client, "POST", "/auth/logout", headers=bad)
             assert response.status_code == 403 and response.json()["code"] == denied_code
             assert "set-cookie" not in response.headers
+            denials.add(response.headers["X-Request-ID"])
         with lab.connect("backup") as conn:
             assert conn.execute("SELECT count(*) FROM public.sessions WHERE user_id=%s AND revoked_at IS NULL", (account,)).fetchone() == (1,)
+            records = conn.execute(
+                "SELECT request_id, action, outcome, actor_id, resource_id, metadata "
+                "FROM public.audit_events WHERE request_id = ANY(%s)", (list(denials),),
+            ).fetchall()
+            assert len(records) == len(denials)
+            assert {row[0] for row in records} == denials
+            assert all(row[1:] == ("logout", "denied", None, None, {}) for row in records)
+        assert lab.request(client, "GET", "/auth/me").status_code == 200
         replay = lab.request(client, "POST", "/auth/logout", headers={
             "Origin": lab.origin, "Cookie": "rm_session=" + first_cookie, "X-CSRF-Token": first,
         })
@@ -101,6 +132,95 @@ def test_login_rate_aliases_and_peer_spoofing_and_per_user_limit(auth_lab):
         me = lab.request(client, "GET", "/auth/me")
         assert me.status_code == 429 and int(me.headers["Retry-After"]) > 0
         assert lab.request(client, "GET", "/health/live").status_code == 200
+        ids = [response.headers["X-Request-ID"] for response in (alias, peer_limited, me)]
+    with lab.connect("backup") as conn:
+        assert conn.execute(
+            "SELECT count(*) FROM public.audit_events WHERE request_id = ANY(%s)", (ids,),
+        ).fetchone() == (0,)
+
+
+def test_origin_audit_budget_preserves_403_without_spending_login_quota(auth_lab, caplog):
+    lab = auth_lab
+    name, _ = lab.create()
+    with caplog.at_level("INFO", logger="resistmap"), lab.client(
+        login_attempts_per_username_per_60s=1, login_attempts_per_ip_per_60s=1,
+    ) as client:
+        rejected = [
+            lab.login(client, name, headers=[]) for _ in range(AUDIT_ATTEMPTS_PER_ACTION + 2)
+        ]
+        malformed = lab.request(
+            client, "POST", "/auth/login", content=b"{", headers={"Content-Type": "application/json"},
+        )
+        assert malformed.status_code == 400
+        assert all(item.status_code == 403 and item.json()["code"] == "FORBIDDEN" for item in rejected)
+        assert lab.login(client, name).status_code == 200
+    ids = [item.headers["X-Request-ID"] for item in rejected]
+    with lab.connect("backup") as conn:
+        records = conn.execute(
+            "SELECT request_id FROM public.audit_events WHERE request_id = ANY(%s)",
+            (ids + [malformed.headers["X-Request-ID"]],),
+        ).fetchall()
+    assert len(records) == AUDIT_ATTEMPTS_PER_ACTION
+    assert {row[0] for row in records} == set(ids[:AUDIT_ATTEMPTS_PER_ACTION])
+    for request_id in ids[-2:]:
+        assert request_id in caplog.text
+
+
+@pytest.mark.parametrize(
+    ("route", "status", "code"), [("logout", 403, "FORBIDDEN"), ("infer", 503, "FEATURE_DISABLED")],
+)
+def test_actual_audit_lock_failure_preserves_write_rejection(auth_lab, caplog, route, status, code):
+    lab = auth_lab
+    name, account = lab.create()
+    with lab.client(db_lock_timeout_ms=200) as client, caplog.at_level("INFO", logger="resistmap"):
+        signed_in = lab.login(client, name)
+        assert signed_in.status_code == 200
+        sqlstates = []
+
+        @event.listens_for(client.app.state.database.engine, "handle_error")
+        def observe(context):
+            sqlstates.append(context.original_exception.sqlstate)
+
+        with lab.connect("migration") as blocker:
+            blocker.execute("LOCK TABLE public.audit_events IN ACCESS EXCLUSIVE MODE")
+            if route == "logout":
+                response = lab.request(client, "POST", "/auth/logout", headers={"Origin": "null"})
+            else:
+                response = lab.request(
+                    client, "POST", f"/cases/{uuid4()}/predictions",
+                    headers={
+                        "Origin": lab.origin, "If-Match": '"1"',
+                        "X-CSRF-Token": signed_in.json()["csrf_token"],
+                    },
+                    json={
+                        "model_version_id": str(uuid4()), "input_origin": "user_asserted",
+                        "features": {min(FEATURE_NAMES): "S"},
+                    },
+                )
+        assert sqlstates == ["55P03"]
+        request_id = response.headers["X-Request-ID"]
+        assert response.status_code == status and response.json() == {
+            "code": code,
+            "message": "Origin not allowed" if route == "logout" else "Prediction capability is disabled",
+            "request_id": request_id, "details": [],
+        }
+        assert "set-cookie" not in response.headers
+        assert lab.request(client, "GET", "/auth/me").status_code == 200
+        assert all(value not in caplog.text + response.text for value in (
+            lab.secret, signed_in.json()["csrf_token"], client.cookies["rm_session"], "55P03", "INSERT INTO",
+        ))
+    records = [json.loads(record.message) for record in caplog.records if record.name == "resistmap"]
+    correlated = [record for record in records if record.get("request_id") == request_id]
+    assert len(correlated) == 2
+    assert {"event": "denial_audit_unavailable", "request_id": request_id} in correlated
+    assert any(record.get("status") == status and record.get("error_code") == code for record in correlated)
+    with lab.connect("backup") as conn:
+        assert conn.execute(
+            "SELECT count(*) FROM public.audit_events WHERE request_id=%s", (request_id,),
+        ).fetchone() == (0,)
+        assert conn.execute(
+            "SELECT count(*) FROM public.sessions WHERE user_id=%s AND revoked_at IS NULL", (account,),
+        ).fetchone() == (1,)
 
 
 def test_access_canaries_are_absent_from_application_audit_and_server_log(auth_lab, caplog):
@@ -127,14 +247,32 @@ def test_access_canaries_are_absent_from_application_audit_and_server_log(auth_l
             "Origin": lab.origin, "X-CSRF-Token": wrong_password,
         })
         assert denied_csrf.status_code == 403
-        request_ids = [response.headers["X-Request-ID"] for response in (denied, accepted, denied_csrf)]
+        case_id, model_id = str(uuid4()), str(uuid4())
+        feature = min(FEATURE_NAMES)
+        payload_canary = f"synthetic-envelope-{uuid4().hex}"
+        path_suffix = f"/cases/{case_id}/predictions"
+        headers = {"Origin": lab.origin, "X-CSRF-Token": csrf, "If-Match": '"1"'}
+        envelope = {"model_version_id": model_id, "input_origin": "user_asserted", "features": {feature: "S"}}
+        disabled = lab.request(client, "POST", path_suffix, headers=headers, json=envelope)
+        invalid = lab.request(client, "POST", path_suffix, headers=headers, json={**envelope, "probe": payload_canary})
+        assert disabled.status_code == 503 and invalid.status_code == 422
+        request_ids = [
+            response.headers["X-Request-ID"] for response in (denied, accepted, denied_csrf, disabled, invalid)
+        ]
     marker(finish)
     with lab.connect("backup") as conn:
         rows = conn.execute("SELECT action,outcome,metadata FROM public.audit_events WHERE request_id=ANY(%s)", (request_ids,)).fetchall()
-        assert sorted(rows) == [("login", "denied", {}), ("login", "success", {}), ("logout", "denied", {})]
+        assert sorted(rows) == [
+            ("infer_disabled", "failed", {}), ("login", "denied", {}),
+            ("login", "success", {}), ("logout", "denied", {}),
+        ]
         password_hash = conn.execute("SELECT password_hash FROM public.users WHERE id=%s", (account,)).fetchone()[0]
-    for value in name, lab.secret, wrong_password, cookie, csrf, password_hash, sha256(cookie.encode()).hexdigest():
-        if value in caplog.text + denied.text + denied_csrf.text + str(rows):
+    canaries = (
+        name, lab.secret, wrong_password, cookie, csrf, password_hash,
+        sha256(cookie.encode()).hexdigest(), case_id, model_id, feature, payload_canary,
+    )
+    for value in canaries:
+        if value in caplog.text + denied.text + denied_csrf.text + disabled.text + invalid.text + str(rows):
             pytest.fail("Sensitive value appeared in request or audit diagnostics", pytrace=False)
     if any(value in accepted.text for value in (lab.secret, wrong_password, cookie, password_hash)):
         pytest.fail("Unexpected credential value appeared in the successful login payload", pytrace=False)
@@ -151,7 +289,5 @@ def test_access_canaries_are_absent_from_application_audit_and_server_log(auth_l
         if monotonic() >= deadline:
             pytest.fail("Missing server-log probe markers", pytrace=False)
         sleep(0.05)
-    if any(value.encode() in data[begin:end] for value in (
-        name, lab.secret, wrong_password, cookie, csrf, password_hash, sha256(cookie.encode()).hexdigest(),
-    )):
+    if any(value.encode() in data[begin:end] for value in canaries):
         pytest.fail("Sensitive value appeared in the guarded server-log interval", pytrace=False)

@@ -68,5 +68,7 @@ def test_disabled_capabilities_and_optional_routes_never_query_optional_storage(
         assert backup.execute(
             "SELECT to_regclass('public.model_versions'),to_regclass('public.predictions'),to_regclass('public.cases')"
         ).fetchone() == (None, None, None)
-        assert backup.execute("SELECT count(*) FROM public.audit_events WHERE request_id=%s",
-                              (disabled.headers["X-Request-ID"],)).fetchone() == (0,)
+        assert backup.execute(
+            "SELECT request_id, action, resource_type, outcome, actor_id, resource_id, metadata "
+            "FROM public.audit_events WHERE request_id=%s", (disabled.headers["X-Request-ID"],),
+        ).fetchall() == [(disabled.headers["X-Request-ID"], "infer_disabled", "capability", "failed", None, None, {})]

@@ -53,3 +53,31 @@ The original service remained Running on port 5432 with wildcard IPv4/IPv6 PID 6
 | OPS-25 | PASS | Real audit insert errors roll back login and logout mutations. Predecessor tests preserve denial under a separate audit failure, and WP-02 covers separately recorded login dependency failure. Further business mutations remain assigned to their WPs. |
 
 The post-test evidence update is documentation only. Frontend reconciliation, business-resource authorization, full Core verification, genuine model and real-data authority, and owner/coordinator acceptance remain open. RG-01 is pending coordinator and owner acceptance.
+
+## Coordinator correction R1
+
+Reviewed candidate `73854be30b0a099d693102062870390c88abe909`. Login and logout previously checked Origin before entering their rejection-audit scope. The valid disabled inference path raised its error without recording the outcome. R1 keeps the existing check order and adds the following coverage.
+
+| Request outcome | Audit policy |
+|---|---|
+| Application-level login or logout 401/403, including missing or invalid Origin | One best-effort `denied` event with action `login` or `logout` and resource type `session`, subject to the separate audit budget. Invalid credentials and CSRF denials retain this behavior. |
+| Authentication mutation dependency failure or database exception | One best-effort `failed` event under the same action, after the failed operation releases or rolls back its transaction. The original HTTP result remains authoritative. |
+| Authenticated, fully validated disabled inference | One best-effort `failed` event with action `infer_disabled` and resource type `capability`. There is no case lookup or prediction write. |
+| Ingress or DTO rejection, 429, invalid inference request, disabled prediction read, or audit budget exhaustion | The correlated structured request diagnostic is the evidence. These paths add no rejection-audit database write. |
+| Successful authentication or account mutation | The existing success audit remains atomic with the mutation. |
+
+The rejection-audit budget allows at most 20 persistence attempts per action in a process-local rolling 60-second window. Its only keys are the three fixed route actions. It uses no input-controlled buckets and does not consume login or authenticated request quotas. Persistence uses the existing separately bounded runtime transaction, with no retry. If persistence fails, one bounded `denial_audit_unavailable` diagnostic carries the same server-generated request ID as the original HTTP response and request diagnostic. Authentication and disabled-inference rejection rows have null actor and resource IDs and empty metadata. They carry no case assertion, payload, feature value, or authentication secret.
+
+The focused regression verified one correlated denial row per tested login Origin rejection and logout guard rejection, no session mutation, and a single non-success disabled inference audit. It verified zero audit rows for rate and malformed-request rejections. After 20 Origin audit attempts, additional requests still returned 403 and the normal login quota remained available. Synthetic credential, session, CSRF, case, feature, and payload markers stayed out of the inspected diagnostics and audit metadata. PostgreSQL log verification read only the bounded test-generated interval.
+
+On the disposable test database, a migration connection held an exclusive lock on `public.audit_events` and both real API audit inserts timed out with SQLSTATE `55P03`. Logout retained `403 FORBIDDEN`, disabled inference retained `503 FEATURE_DISABLED`, both fallback diagnostics matched their original request IDs, and the existing session remained valid. Neither attempted audit left a row.
+
+| R1 command or verification | Outcome |
+|---|---|
+| `python -B -m pytest tests/integration/test_http_guards.py tests/integration/test_capabilities.py -q --tb=short -p no:cacheprovider` | Exit 0. 9 passed. |
+| `python -B -m pytest -q -s --tb=short -p no:cacheprovider` | Exit 0. 102 passed, 0 failed, 0 skipped, including native HTTP, generated OpenAPI comparison, and predecessor schema and grant checks. One inherited Starlette TestClient deprecation warning. |
+| `python -I -B -m openapi_spec_validator contracts/BE-06_OpenAPI_Baseline.json` | Exit 0. Canonical validation passed. |
+| `python -B -m app.cli.cluster verify` before and after tests | Exit 0 both times. Verified the same dedicated PostgreSQL 18.4 identity, hardened logging and SCRAM on `127.0.0.1:5434`, PID 24048. |
+| Git protected-path diff and blob comparison | Exit 0. Original migration, dependency lock, and both OpenAPI copies retain their exact Git bytes. |
+
+The existing service stayed Running on port 5432 with PID 6272 on both listener addresses. Neither cluster was restarted. The schema remains at three domain tables and 21 columns, plus Alembic revision `0001_foundation`. Six P0 and three conditional disabled P1 operations remain. This correction addresses the WP-02 portions of API-21 and OPS-25 and leaves RG-01 pending review and acceptance.

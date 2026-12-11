@@ -10,7 +10,7 @@ from app.core.errors import ApiProblem
 from app.core.security import cookie_token, csrf_token, normalized_username, peer_key, require_csrf, require_origin
 from app.modules.access.schemas import Login, Session, User
 from app.modules.access.service import Principal
-from app.modules.operations.service import audit_denial
+from app.modules.operations.rejection_audit import audit_rejected_write
 
 router = APIRouter(tags=["access"])
 
@@ -55,30 +55,26 @@ def _audit_rejection(request, action):
         yield
     except ApiProblem as error:
         if error.status in (401, 403):
-            audit_denial(request.app.state.database, action=action, request_id=request.state.request_id)
+            audit_rejected_write(request, action=action)
         elif error.status == 503:
-            audit_denial(
-                request.app.state.database, action=action, request_id=request.state.request_id, outcome="failed",
-            )
+            audit_rejected_write(request, action=action, outcome="failed")
         raise
     except (SQLAlchemyError, DatabaseTargetError):
-        audit_denial(
-            request.app.state.database, action=action, request_id=request.state.request_id, outcome="failed",
-        )
+        audit_rejected_write(request, action=action, outcome="failed")
         raise
 
 
 @router.post("/auth/login", operation_id="login", **operation_metadata("/auth/login", "post", model=Session))
 def login(payload: Login, request: Request, response: Response):
-    require_origin(request)
     state = request.app.state
     settings = state.settings
-    username = normalized_username(payload.username)
-    state.rate_limiter.check(
-        ("name", username, settings.login_attempts_per_username_per_60s),
-        ("peer", peer_key(request.client), settings.login_attempts_per_ip_per_60s),
-    )
     with _audit_rejection(request, "login"):
+        require_origin(request)
+        username = normalized_username(payload.username)
+        state.rate_limiter.check(
+            ("name", username, settings.login_attempts_per_username_per_60s),
+            ("peer", peer_key(request.client), settings.login_attempts_per_ip_per_60s),
+        )
         token, principal = state.access.login(
             username, payload.password.get_secret_value(), cookie_token(request), request.state.request_id,
         )
@@ -94,8 +90,8 @@ def me(request: Request, principal: CurrentPrincipal):
 @router.post("/auth/logout", operation_id="logout", status_code=204,
              **operation_metadata("/auth/logout", "post"))
 def logout(request: Request):
-    require_origin(request)
     with _audit_rejection(request, "logout"):
+        require_origin(request)
         principal = current_principal(request)
         require_csrf(request, principal.session_id)
         request.app.state.access.logout(principal, request.state.request_id)
