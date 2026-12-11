@@ -85,6 +85,7 @@ def test_database_candidate_orientation_authority_and_supersession(identity, lib
         headers = identity.login(client)
         first = created(identity.create(client, headers, records["ast"][2], [releases["crosswalk"]]))
         other = created(identity.create(client, headers, records["ast"][2], [releases["crosswalk"]]))
+        different_scope = created(identity.create(client, headers, records["ast"][2], [releases["genome"]]))
         link, = first["links"]
         inv, predecessor, left, right = (first["id"], link["id"], link["left_claim_id"], link["right_claim_id"])
         basis = Jsonb(link["basis"])
@@ -101,7 +102,8 @@ def test_database_candidate_orientation_authority_and_supersession(identity, lib
             )
             bad_basis = Jsonb({**link["basis"], "reason": "unapproved-raw-canary"})
             for values in ((uuid4(), inv, right, left, basis), (uuid4(), inv, left, extra, basis),
-                           (uuid4(), inv, left, left, basis), (uuid4(), inv, left, right, bad_basis)):
+                           (uuid4(), inv, left, left, basis), (uuid4(), inv, left, right, bad_basis),
+                           (uuid4(), different_scope["id"], left, right, basis)):
                 with pytest.raises(psycopg.errors.CheckViolation) as failure, db.transaction():
                     db.execute(attempt, values)
                 assert failure.value.sqlstate == "23514"

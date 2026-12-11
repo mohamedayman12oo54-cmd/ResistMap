@@ -122,6 +122,16 @@ def test_genomes_exact_filters_and_provenance(identity, library):
             problem(auth.request(client, "GET", "/genomes", params={**params, "release_id": str(release)}), 404, *HIDDEN)
 
 
+def test_registered_genome_release_without_publication_is_hidden(identity):
+    release = identity.evidence.register("genome")
+    with identity.auth.client() as client:
+        identity.login(client)
+        problem(identity.auth.request(client, "GET", "/genomes",
+                                      params={**PURPOSE, "release_id": str(release)}), 404, *HIDDEN)
+    with identity.evidence.connect("backup") as db:
+        assert db.execute("SELECT count(*) FROM public.import_runs WHERE release_id=%s", (release,)).fetchone() == (0,)
+
+
 def test_exact_outcomes_claims_and_immutable_history(identity, library):
     releases, records = library
     lab, auth = identity.evidence, identity.auth

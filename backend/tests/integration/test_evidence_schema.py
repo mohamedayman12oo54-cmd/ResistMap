@@ -30,13 +30,14 @@ def test_cumulative_schema_dictionary_and_exact_collation(dedicated_test):
     with connect("migration") as connection:
         assert connection.execute("SELECT version_num FROM public.alembic_version").fetchall() == [(REVISION,)]
         columns = connection.execute(
-            "SELECT table_name,column_name,data_type,is_nullable,collation_name FROM information_schema.columns "
+            "SELECT table_name,column_name,data_type,is_nullable,collation_name,udt_name FROM information_schema.columns "
             "WHERE table_schema='public' AND table_name<>'alembic_version'"
         ).fetchall()
         actual = {
             (table, column, "text COLLATE \"C\"" if collation == "C" else
+             "uuid[]" if (kind, udt) == ("ARRAY", "_uuid") else
              {"timestamp with time zone": "timestamptz"}.get(kind, kind), nullable)
-            for table, column, kind, nullable, collation in columns
+            for table, column, kind, nullable, collation, udt in columns
         }
         assert len(CORE_COLUMNS) == 18 and len(actual) == 150 and actual == expected
         check = connection.execute(
