@@ -1,0 +1,78 @@
+"""Create and inventory a restricted pre-migration backup of the dedicated development DB."""
+import argparse
+from datetime import UTC, datetime
+from hashlib import file_digest
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+from tempfile import mkdtemp
+
+from app.cli.cluster import Cluster, reject_reparse
+from app.core.database import DB_PORT, HOST, verify_target
+
+DATABASE = "resistmap_dev"
+ROLE = "rm_dev_backup"
+
+
+def backup(cluster, candidate):
+    identity = cluster.verify_live()
+    with cluster.connect(DATABASE, ROLE) as connection:
+        verify_target(connection, database=DATABASE, role=ROLE, system_identifier=identity)
+        revision = connection.execute("SELECT version_num FROM public.alembic_version").fetchall()
+        if revision != [("0001_foundation",)]:
+            raise ValueError("Expected predecessor revision")
+    parent = cluster.root / "backups"
+    reject_reparse(parent)
+    parent.mkdir(exist_ok=True)
+    folder = Path(mkdtemp(prefix="wp03-pre-", dir=parent))
+    target = folder / "resistmap-dev.dump"
+    pgpass = folder / "pgpass"
+    password = json.loads(cluster.keys.read_text(encoding="ascii"))["passwords"][ROLE]
+    if not re.fullmatch(r"[0-9a-f]{64}", password):
+        raise ValueError("Unexpected local credential")
+    pgpass.write_text(f"{HOST}:{DB_PORT}:{DATABASE}:{ROLE}:{password}\n", encoding="ascii")
+    env = {key: os.environ[key] for key in ("SystemRoot", "WINDIR") if key in os.environ}
+    env.update(PGPASSFILE=str(pgpass), PGCONNECT_TIMEOUT="3", PGSSLMODE="disable",
+               PGOPTIONS="-c statement_timeout=60000 -c lock_timeout=2000")
+    binary = cluster.bin / "pg_dump.exe"
+    reject_reparse(binary)
+    try:
+        result = subprocess.run(
+            [str(binary), "--host", HOST, "--port", str(DB_PORT), "--username", ROLE,
+             "--dbname", DATABASE, "--no-password", "--format", "custom", "--file", str(target)],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=75, env=env,
+        )
+    finally:
+        pgpass.unlink(missing_ok=True)
+    if result.returncode:
+        raise RuntimeError("Guarded pg_dump failed")
+    with target.open("rb") as stream:
+        digest = file_digest(stream, "sha256").hexdigest()
+    if not cluster.native("pg_restore", "--list", target):
+        raise RuntimeError("Backup archive could not be listed")
+    evidence = {
+        "archive_folder": folder.name, "archive_name": target.name, "sha256": digest,
+        "revision": revision[0][0], "candidate": candidate,
+        "created_at_utc": datetime.now(UTC).isoformat(), "archive_listing": "verified",
+    }
+    (folder / "evidence.json").write_text(json.dumps(evidence, indent=2), encoding="ascii")
+    return evidence
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--candidate", required=True)
+    args = parser.parse_args()
+    if not re.fullmatch(r"[0-9a-f]{40}", args.candidate):
+        sys.exit("Invalid candidate SHA")
+    try:
+        print(json.dumps(backup(Cluster(), args.candidate)))
+    except Exception:
+        sys.exit("Guarded pre-migration backup failed")
+
+
+if __name__ == "__main__":
+    main()

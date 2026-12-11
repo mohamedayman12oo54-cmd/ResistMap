@@ -1,11 +1,12 @@
 import json
 from uuid import UUID, uuid4
 
-from sqlalchemy import text
+from sqlalchemy import bindparam, text
 from sqlalchemy.exc import SQLAlchemyError
 
 from app.core.database import DatabaseTargetError, REVISION
 from app.core.logging import logger
+from app.modules.evidence.models import EVIDENCE_TABLES
 
 CORE_COLUMNS = {
     "users": {"id", "username", "password_hash", "role", "is_active", "created_at"},
@@ -15,6 +16,16 @@ CORE_COLUMNS = {
         "outcome", "request_id", "metadata", "created_at",
     },
 }
+CORE_COLUMNS.update({
+    entity.__tablename__: {column.name for column in entity.__table__.columns}
+    for entity in EVIDENCE_TABLES
+})
+CATALOG_COLUMNS = text(
+    "SELECT cols.table_name, cols.column_name FROM information_schema.columns cols "
+    "JOIN information_schema.tables tbl USING (table_catalog, table_schema, table_name) "
+    "WHERE cols.table_schema = 'public' AND tbl.table_type = 'BASE TABLE' "
+    "AND cols.table_name IN :names"
+).bindparams(bindparam("names", expanding=True))
 AUDIT_RESOURCES = {
     "foundation_verify": "foundation",
     "login": "session",
@@ -24,6 +35,8 @@ AUDIT_RESOURCES = {
     "account_reset": "account",
     "account_deactivate": "account",
     "account_role": "account",
+    "evidence_register": "evidence",
+    "evidence_rights": "evidence",
 }
 
 
@@ -33,12 +46,7 @@ def core_ready(database):
             revisions = session.execute(text("SELECT version_num FROM public.alembic_version")).scalars().all()
             if revisions != [REVISION]:
                 return False
-            columns = session.execute(text(
-                "SELECT cols.table_name, cols.column_name FROM information_schema.columns cols "
-                "JOIN information_schema.tables tbl USING (table_catalog, table_schema, table_name) "
-                "WHERE cols.table_schema = 'public' AND tbl.table_type = 'BASE TABLE' "
-                "AND cols.table_name IN ('users','sessions','audit_events')"
-            )).all()
+            columns = session.execute(CATALOG_COLUMNS, {"names": tuple(CORE_COLUMNS)}).all()
             return set(columns) == {
                 (table, column) for table, names in CORE_COLUMNS.items() for column in names
             }

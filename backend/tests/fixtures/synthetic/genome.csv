@@ -1,0 +1,7 @@
+genome_id,alternate_id,organism,strain,country,collection_date,submission_date,assembly
+562.5690,00017,Synthetic organism A,"draft
+sample A",  ,2026-01,2026-01-04,\N
+562.5690,00017,Synthetic organism A,"draft
+sample A",  ,2026-01,2026-01-04,\N
+562.56900,00017,Synthetic organism B,,\N,2026,NA,assembly-b
+562.5690,,Synthetic organism A,synthetic update,Test area,2026-01,2026-02,assembly-v2

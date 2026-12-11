@@ -1,0 +1,13 @@
+genome_id,antibiotic,phenotype,measurement,sign,unit,method,standard,standard_year,test_date
+562.5690,synthetic-agent-a,,4,,fictional-unit,synthetic-method-a,synthetic-standard,v1,2026-02
+562.5690,synthetic-agent-a,,4,,fictional-unit,synthetic-method-a,synthetic-standard,v1,2026-02
+562.56900,synthetic-agent-a,R,>16,\N,fictional-unit,synthetic-method-a,synthetic-standard,v1,2026-02
+562.56900,synthetic-agent-a,\N,<0.25,<,fictional-unit,synthetic-method-a,synthetic-standard,v1,2026-02
+562.5690,synthetic-agent-b,I,<=8/4,<=,fictional-unit,synthetic-method-a,synthetic-standard,v1,2026-02
+562.5690,synthetic-agent-b,NA,8/4,,fictional-unit,synthetic-method-a,NA,v1,2026-02
+562.5690,synthetic-agent-a,,==6,,fictional-unit,synthetic-method-a,synthetic-standard,v1,2026-02
+562.5690,synthetic-agent-a,S,,,fictional-unit,synthetic-method-a,synthetic-standard,v1,2026-02
+562.5690,synthetic-agent-a,\N,\N,,fictional-unit,synthetic-method-a,synthetic-standard,v1,2026-02
+562.5690,synthetic-agent-a,\N,Infinity,,fictional-unit,synthetic-method-a,synthetic-standard,v1,2026-02
+562.5690,synthetic-agent-a,R,>8,<,fictional-unit,synthetic-method-b,synthetic-standard,v1,2026-02
+562.5690,unsupported-synthetic-label,S,4,=,fictional-unit,synthetic-method-a,synthetic-standard,v1,2026-02

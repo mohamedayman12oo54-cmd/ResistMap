@@ -2,6 +2,7 @@ from alembic import context
 
 from app.core.models import Base
 from app.modules.access import models as access_models
+from app.modules.evidence import models as evidence_models
 from app.modules.operations import models as operations_models
 
 connection = context.config.attributes.get("connection")

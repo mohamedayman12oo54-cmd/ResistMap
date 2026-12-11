@@ -217,10 +217,10 @@ class Cluster:
             options="-c statement_timeout=10000 -c lock_timeout=2000 -c search_path=pg_catalog",
         )
 
-    def verify_live(self):
-        return self._verify_live(expected_config=CONFIG, require_logging=True)
+    def verify_live(self, *, announce=True):
+        return self._verify_live(expected_config=CONFIG, require_logging=True, announce=announce)
 
-    def _verify_live(self, *, expected_config, require_logging):
+    def _verify_live(self, *, expected_config, require_logging, announce=True):
         system_identifier = self.local_identity(expected_config=expected_config)
         state = (self.data / "postmaster.pid").read_text().splitlines()
         pid = int(state[0])
@@ -256,7 +256,8 @@ class Cluster:
                 ).fetchall())
                 if effective != LOG_POLICY:
                     raise LoggingPolicyError("The dedicated server log policy is not effective")
-        print(f"Verified PostgreSQL {version} at {HOST}:{DB_PORT}, dedicated PID {pid}, SCRAM")
+        if announce:
+            print(f"Verified PostgreSQL {version} at {HOST}:{DB_PORT}, dedicated PID {pid}, SCRAM")
         return system_identifier
 
     def harden_logging(self):
@@ -399,7 +400,7 @@ class Cluster:
                 command.upgrade(settings, "head")
         finally:
             engine.dispose()
-        print(f"Applied or confirmed the foundation migration for {database}")
+        print(f"Applied or confirmed the current migration chain for {database}")
 
 
 def main():
