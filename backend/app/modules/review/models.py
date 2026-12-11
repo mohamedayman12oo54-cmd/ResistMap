@@ -56,4 +56,38 @@ class ReviewEvidence(Base):
     case_evidence_id: Mapped[UUID] = mapped_column(Uuid, primary_key=True)
 
 
-REVIEW_TABLES = (ReviewNote, ReviewEvidence)
+class DisputeRecord(Base):
+    __tablename__ = "disputes"
+    __table_args__ = (
+        CheckConstraint("char_length(reason) BETWEEN 1 AND 4000", name="ck_dispute_reason"),
+        CheckConstraint("status = 'open'", name="ck_dispute_open"),
+        UniqueConstraint("case_id", "id", name="uq_dispute_identity"),
+        Index("ix_disputes_order", "case_id", "opened_at", "id"),
+        {"schema": "public"},
+    )
+
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True)
+    case_id: Mapped[UUID] = mapped_column(Uuid, ForeignKey("public.research_cases.id"))
+    opened_by: Mapped[UUID] = mapped_column(Uuid, ForeignKey("public.users.id"))
+    reason: Mapped[str] = mapped_column(Text)
+    status: Mapped[str] = mapped_column(Text, server_default=text("'open'"))
+    opened_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class DisputeNote(Base):
+    __tablename__ = "dispute_notes"
+    __table_args__ = (
+        ForeignKeyConstraint(("case_id", "dispute_id"), ("public.disputes.case_id", "public.disputes.id"),
+                             name="fk_dispute_notes_dispute"),
+        ForeignKeyConstraint(("case_id", "note_id"), ("public.review_notes.case_id", "public.review_notes.id"),
+                             name="fk_dispute_notes_note"),
+        Index("ix_dispute_notes_note", "note_id", "dispute_id"),
+        {"schema": "public"},
+    )
+
+    case_id: Mapped[UUID] = mapped_column(Uuid, ForeignKey("public.research_cases.id"))
+    dispute_id: Mapped[UUID] = mapped_column(Uuid, primary_key=True)
+    note_id: Mapped[UUID] = mapped_column(Uuid, primary_key=True)
+
+
+REVIEW_TABLES = (ReviewNote, ReviewEvidence, DisputeRecord, DisputeNote)

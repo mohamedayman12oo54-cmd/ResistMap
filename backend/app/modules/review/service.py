@@ -15,14 +15,17 @@ from app.modules.research.policies import (
 )
 from app.modules.research.service import advance_case_version, lock_case_releases, locked_case
 from app.modules.review.models import ReviewNote
-from app.modules.review.queries import active_scope, revision_dependencies, visible_notes
-from app.modules.review.schemas import COMPARISON_LIMIT, Comparison, Note, NotePage
+from app.modules.review.queries import active_scope, note_dependencies, revision_dependencies, visible_disputes, visible_notes
+from app.modules.review.schemas import COMPARISON_LIMIT, Comparison, Dispute, DisputePage, Note, NotePage
 
 APPEND_NOTE = text("""
     SELECT public.rm_append_review_note(
         :id, :case_id, :author_id, :note_type, :body, :claimed_capacity,
         :comparability, :uncertainty, :supersedes_id, CAST(:case_evidence_ids AS uuid[])
     )
+""")
+APPEND_DISPUTE = text("""
+    SELECT public.rm_append_dispute(:id, :case_id, :opened_by, :reason, CAST(:note_ids AS uuid[]))
 """)
 
 
@@ -72,6 +75,12 @@ def list_notes(database, access, principal, case_id, limit, offset):
     with _case_snapshot(database, access, principal, case_id) as (tx, _, permitted):
         items, has_more = visible_notes(tx, case_id, permitted, limit, offset)
         return NotePage(items=items, limit=limit, offset=offset, has_more=has_more)
+
+
+def list_disputes(database, access, principal, case_id, limit, offset):
+    with _case_snapshot(database, access, principal, case_id) as (tx, _, permitted):
+        items, has_more = visible_disputes(tx, case_id, permitted, limit, offset)
+        return DisputePage(items=items, limit=limit, offset=offset, has_more=has_more)
 
 
 def _conflict():
@@ -145,3 +154,37 @@ def create_note(database, access, principal, case_id, payload, expected, request
                 and error.orig.diag.constraint_name == "uq_review_note_successor"):
             raise _conflict() from None
         raise
+
+
+def create_dispute(database, access, principal, case_id, payload, expected, request_id):
+    approved = approved_catalog()
+    with database.transaction() as tx:
+        tx.execute(text("SET TRANSACTION ISOLATION LEVEL READ COMMITTED"))
+        _, principal = access.verify_for_write(tx, principal)
+        require_role(principal, "admin", "researcher")
+        require_writer(visible_case(tx, principal, case_id), principal)
+        preliminary = note_dependencies(tx, case_id, payload.note_ids)
+        releases = {row.release_id for row in preliminary}
+        lock_case_releases(tx, *releases)
+        case, principal = locked_case(tx, access, principal, case_id)
+        require_writer(case, principal)
+        dependencies = note_dependencies(tx, case_id, payload.note_ids)
+        if {row.release_id for row in dependencies} != releases:
+            raise _conflict()
+        if dependencies:
+            permitted = permitted_publications(
+                tx, approved, case["purpose"], tx.scalar(select(func.clock_timestamp())),
+                require_analyze=True, release_ids=tuple(sorted(releases)),
+            )
+            _require_publications(permitted, dependencies)
+        require_version(case, expected)
+        require_version_capacity(case)
+        values = {
+            "id": uuid4(), "case_id": case_id, "opened_by": principal.user_id,
+            "reason": payload.reason, "note_ids": sorted(payload.note_ids),
+        }
+        stamp = tx.scalar(APPEND_DISPUTE, values)
+        version = advance_case_version(tx, case_id)
+        write_audit(tx, action="dispute_create", outcome="success", actor_id=principal.user_id,
+                    resource_id=values["id"], request_id=request_id)
+        return Dispute(**values, opened_at=stamp, status="open"), version

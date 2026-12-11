@@ -10,8 +10,10 @@ import pytest
 
 from app.cli.cluster import Cluster
 from app.core.database import REVISION
+from test_disputes import dispute, dispute_state, disputes, list_disputes
 from test_evidence_reads import HIDDEN, ok, problem, revoke
 from test_research_cases import cases, reject_insert
+from test_reviews import attach, body, created, new_case, note, notes, reviews
 from tools.verify_lifecycle import wait_for
 from test_case_lifecycle import eligibility, patch, result, updated
 
@@ -28,7 +30,7 @@ def offline(module, lab, command):
     return json.loads(result.stdout)
 
 
-def test_native_evidence_to_case_journey_survives_dedicated_restart(cases):
+def test_native_evidence_to_case_journey_survives_dedicated_restart(cases, disputes):
     lab, auth = cases.evidence, cases.auth
     cluster = Cluster()
     identity = cluster.verify_live()
@@ -95,6 +97,20 @@ def test_native_evidence_to_case_journey_survives_dedicated_restart(cases):
             assert updated(patch(cases, client, headers, lifecycle_case, {"status": "archived"}, '"3"'), 4)["status"] == "archived"
             problem(cases.attach(client, headers, lifecycle_case, second["id"], '"4"'), 409, "STATE_CONFLICT")
 
+            trail, version = new_case(disputes, client, headers)
+            anchor, version = attach(disputes, client, headers, trail, version, first["id"])
+            original_note, version = created(note(disputes, client, headers, trail, version, body(
+                note_type="interpretation", case_evidence_ids=[anchor],
+            )))
+            revised_note, version = created(note(disputes, client, headers, trail, version, body(
+                note_type="interpretation", supersedes_id=original_note["id"],
+                case_evidence_ids=[anchor], body="A revised synthetic viewpoint",
+            )))
+            disagreement, trail_version = created(dispute(
+                disputes, client, headers, trail, version, [original_note["id"], revised_note["id"]],
+            ))
+            persisted_trail = dispute_state(disputes, trail)
+
             cluster.stop()
             stopped = True
             wait_for(client, process, "live", 200)
@@ -112,13 +128,20 @@ def test_native_evidence_to_case_journey_survives_dedicated_restart(cases):
             assert archived["status"] == "archived" and archived["title"] == "Native lifecycle"
             assert ok(cases.request(client, "GET", f"/cases/{lifecycle_case}/evidence"))["items"] == [lifecycle_link.json()]
             assert ok(eligibility(cases, client, lifecycle_case)) == result("blocked", "CASE_ARCHIVED", 4)
+            assert cases.request(client, "GET", f"/cases/{trail}").headers["ETag"] == trail_version
+            assert ok(notes(disputes, client, trail))["items"] == [original_note, revised_note]
+            assert ok(list_disputes(disputes, client, trail))["items"] == [disagreement]
+            assert dispute_state(disputes, trail) == persisted_trail
             revoke(lab, "genome", "analyze")
             assert ok(cases.request(client, "GET", f"/cases/{case}/evidence"))["items"] == []
+            assert ok(list_disputes(disputes, client, trail))["items"] == []
+            assert dispute_state(disputes, trail) == persisted_trail
             problem(cases.attach(client, headers, case, second["id"], '"2"'), 403, "CSRF_INVALID")
             problem(cases.attach(client, current_headers, case, second["id"], '"2"'), 404, *HIDDEN)
             assert cases.state(case) == before
             print("Native synthetic S1 checkpoint: replay, case and attachment persisted; revoked reference hidden")
             print("Native lifecycle checkpoint: archived version 4 and permitted attachment survived restart")
+            print("Native dispute checkpoint: exact original and revised note references survived restart; revoked trail hidden")
     finally:
         if process.poll() is None:
             process.terminate()

@@ -59,6 +59,7 @@ def test_generated_contract_matches_p0_and_disabled_subset(local_settings):
         "/cases/{case_id}/eligibility": {"get"},
         "/cases/{case_id}/evidence": {"get", "post"},
         "/cases/{case_id}/comparison": {"get"}, "/cases/{case_id}/notes": {"get", "post"},
+        "/cases/{case_id}/disputes": {"get", "post"},
         "/genomes": {"get"}, "/identity-investigations": {"post"},
         "/identity-investigations/{investigation_id}": {"get"},
     }
@@ -66,7 +67,7 @@ def test_generated_contract_matches_p0_and_disabled_subset(local_settings):
         "/models": {"get"},
         "/cases/{case_id}/predictions": {"get", "post"},
     }
-    assert sum(map(len, implemented.values())) == 24
+    assert sum(map(len, implemented.values())) == 26
     assert sum(map(len, disabled.values())) == 3
     operations = implemented | disabled
     assert actual["components"]["securitySchemes"] == expected["components"]["securitySchemes"]

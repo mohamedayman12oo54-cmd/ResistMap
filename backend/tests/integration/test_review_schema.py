@@ -106,8 +106,8 @@ def test_review_owner_and_absence_of_optional_storage(dedicated_test):
             "SELECT relname,pg_get_userbyid(relowner) FROM pg_class "
             "WHERE relnamespace='public'::regnamespace AND relkind='r'",
         ))
-        assert len(names) == 21 and all(names[name] == "rm_test_migration" for name in ("review_notes", "review_evidence"))
-        for optional in ("genomic_findings", "model_versions", "predictions", "disputes", "dispute_notes", "reports"):
+        assert len(names) == 23 and all(names[name] == "rm_test_migration" for name in ("review_notes", "review_evidence"))
+        for optional in ("genomic_findings", "model_versions", "predictions", "reports"):
             assert optional not in names
         expected = ("rm_test_migration", True, ["search_path=pg_catalog"], True, False, False)
         assert db.execute(

@@ -8,8 +8,8 @@ from app.modules.evidence.models import SourceRecord
 from app.modules.research.models import CaseEvidence
 from app.modules.research.policies import unavailable
 from app.modules.research.queries import active_attachments, attachment_sources, publication_scope
-from app.modules.review.models import ReviewEvidence, ReviewNote
-from app.modules.review.schemas import Note
+from app.modules.review.models import DisputeNote, DisputeRecord, ReviewEvidence, ReviewNote
+from app.modules.review.schemas import Note, Dispute
 
 SOURCE_SCOPE = (SourceRecord.release_id, SourceRecord.import_run_id, SourceRecord.record_kind)
 
@@ -31,11 +31,15 @@ def active_scope(tx, case_id, ids):
 def revision_dependencies(tx, case_id, predecessor):
     if predecessor is None:
         return []
-    if tx.scalar(select(ReviewNote.id).where(ReviewNote.case_id == case_id, ReviewNote.id == predecessor)) is None:
+    return note_dependencies(tx, case_id, (predecessor,))
+
+
+def note_dependencies(tx, case_id, note_ids):
+    """Resolve all selected notes and their ancestor publication metadata without reading note text."""
+    selected = select(ReviewNote.id).where(ReviewNote.case_id == case_id, ReviewNote.id.in_(note_ids))
+    if len(tx.scalars(selected).all()) != len(note_ids):
         raise unavailable()
-    anchor = select(ReviewNote.id, ReviewNote.supersedes_id).where(
-        ReviewNote.case_id == case_id, ReviewNote.id == predecessor,
-    ).cte("ancestors", recursive=True)
+    anchor = selected.add_columns(ReviewNote.supersedes_id).cte("ancestors", recursive=True)
     ancestor = aliased(ReviewNote)
     chain = anchor.union(
         select(ancestor.id, ancestor.supersedes_id).join(anchor, ancestor.id == anchor.c.supersedes_id)
@@ -86,3 +90,32 @@ def visible_notes(tx, case_id, permitted, limit, offset=0, *, selected=None):
         for note_id, evidence_id in rows_of_refs:
             references[note_id].append(evidence_id)
     return [Note(**row, case_evidence_ids=references[row["id"]]) for row in rows_for_dto], len(rows) > limit
+
+
+def authorized_disputes(case_id, permitted):
+    """Build the open-dispute scope in an already authorized case snapshot."""
+    hidden = _hidden_notes(case_id, permitted, None)
+    blocked = select(DisputeNote.note_id).join(hidden, hidden.c.id == DisputeNote.note_id).where(
+        DisputeNote.case_id == case_id, DisputeNote.dispute_id == DisputeRecord.id,
+    )
+    return select(*DisputeRecord.__table__.columns).where(
+        DisputeRecord.case_id == case_id, DisputeRecord.status == "open", ~blocked.exists(),
+    )
+
+
+def visible_disputes(tx, case_id, permitted, limit, offset):
+    rows = tx.execute(
+        authorized_disputes(case_id, permitted)
+        .order_by(DisputeRecord.opened_at, DisputeRecord.id).offset(offset).limit(limit + 1)
+    ).mappings().all()
+    page = rows[:limit]
+    references = defaultdict(list)
+    if page:
+        links = tx.execute(
+            select(DisputeNote.dispute_id, DisputeNote.note_id).where(
+                DisputeNote.case_id == case_id, DisputeNote.dispute_id.in_([row["id"] for row in page]),
+            ).order_by(DisputeNote.dispute_id, DisputeNote.note_id)
+        )
+        for dispute_id, note_id in links:
+            references[dispute_id].append(note_id)
+    return [Dispute(**row, note_ids=references[row["id"]]) for row in page], len(rows) > limit
