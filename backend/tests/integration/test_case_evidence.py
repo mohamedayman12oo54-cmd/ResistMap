@@ -192,7 +192,8 @@ def test_research_schema_constraints_and_runtime_grants(cases, scenario):
         assert db.execute("SELECT public.rm_lock_evidence_release(%s)", (release,)).fetchone() == (True,)
         assert db.execute("SELECT public.rm_lock_evidence_release(%s)", (uuid4(),)).fetchone() == (False,)
         for statement in (
-            "UPDATE public.research_cases SET status='archived'", "UPDATE public.research_cases SET owner_id=id",
+            "UPDATE public.research_cases SET owner_id=id",
+            "UPDATE public.research_cases SET id=id", "UPDATE public.research_cases SET created_at=now()",
             "UPDATE public.research_cases SET purpose='engineering_demo'", "DELETE FROM public.research_cases",
             "INSERT INTO public.case_members DEFAULT VALUES", "UPDATE public.case_members SET revoked_at=now()",
             "UPDATE public.case_evidence SET removed_at=now()", "DELETE FROM public.case_evidence",

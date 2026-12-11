@@ -13,6 +13,7 @@ from app.core.database import REVISION
 from test_evidence_reads import HIDDEN, ok, problem, revoke
 from test_research_cases import cases, reject_insert
 from tools.verify_lifecycle import wait_for
+from test_case_lifecycle import eligibility, patch, result, updated
 
 pytestmark = pytest.mark.integration
 
@@ -85,6 +86,15 @@ def test_native_evidence_to_case_journey_survives_dedicated_restart(cases):
                 problem(cases.attach(client, headers, case, second["id"], '"2"'), 500, "INTERNAL_ERROR")
             assert cases.state(case) == before
 
+            lifecycle_case = cases.create(client, headers).json()["id"]
+            assert updated(patch(cases, client, headers, lifecycle_case, {"title": "Native lifecycle"}), 2)["status"] == "draft"
+            assert ok(eligibility(cases, client, lifecycle_case)) == result("unknown", "INSUFFICIENT_PERMITTED_EVIDENCE", 2)
+            lifecycle_link = cases.attach(client, headers, lifecycle_case, first["id"], '"2"')
+            assert lifecycle_link.status_code == 201 and lifecycle_link.headers["ETag"] == '"3"'
+            assert ok(eligibility(cases, client, lifecycle_case)) == result("eligible_for_demo", "DEMO_SCOPE_ONLY", 3)
+            assert updated(patch(cases, client, headers, lifecycle_case, {"status": "archived"}, '"3"'), 4)["status"] == "archived"
+            problem(cases.attach(client, headers, lifecycle_case, second["id"], '"4"'), 409, "STATE_CONFLICT")
+
             cluster.stop()
             stopped = True
             wait_for(client, process, "live", 200)
@@ -98,12 +108,17 @@ def test_native_evidence_to_case_journey_survives_dedicated_restart(cases):
             assert reload.headers["ETag"] == '"2"' and ok(reload)["version"] == 2
             assert ok(cases.request(client, "GET", f"/cases/{case}/evidence"))["items"] == [attached.json()]
             assert cases.state(case) == before
+            archived = updated(cases.request(client, "GET", f"/cases/{lifecycle_case}"), 4)
+            assert archived["status"] == "archived" and archived["title"] == "Native lifecycle"
+            assert ok(cases.request(client, "GET", f"/cases/{lifecycle_case}/evidence"))["items"] == [lifecycle_link.json()]
+            assert ok(eligibility(cases, client, lifecycle_case)) == result("blocked", "CASE_ARCHIVED", 4)
             revoke(lab, "genome", "analyze")
             assert ok(cases.request(client, "GET", f"/cases/{case}/evidence"))["items"] == []
             problem(cases.attach(client, headers, case, second["id"], '"2"'), 403, "CSRF_INVALID")
             problem(cases.attach(client, current_headers, case, second["id"], '"2"'), 404, *HIDDEN)
             assert cases.state(case) == before
             print("Native synthetic S1 checkpoint: replay, case and attachment persisted; revoked reference hidden")
+            print("Native lifecycle checkpoint: archived version 4 and permitted attachment survived restart")
     finally:
         if process.poll() is None:
             process.terminate()

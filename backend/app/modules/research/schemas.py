@@ -1,8 +1,8 @@
-from datetime import UTC, datetime
+from datetime import UTC
 from typing import Annotated, Literal
 from uuid import UUID
 
-from pydantic import AfterValidator, AwareDatetime, BaseModel, ConfigDict, Field
+from pydantic import AfterValidator, AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
 from app.core.transport import UUIDInput
 
@@ -16,6 +16,8 @@ def _valid_text(value):
 
 
 Timestamp = Annotated[AwareDatetime, AfterValidator(lambda stamp: stamp.astimezone(UTC))]
+Title = Annotated[str, Field(min_length=1, max_length=200), AfterValidator(_valid_text)]
+Question = Annotated[str, Field(min_length=1, max_length=4000), AfterValidator(_valid_text)]
 
 
 class ResearchDTO(BaseModel):
@@ -23,9 +25,29 @@ class ResearchDTO(BaseModel):
 
 
 class CaseCreate(ResearchDTO):
-    title: Annotated[str, Field(min_length=1, max_length=200), AfterValidator(_valid_text)]
-    question: Annotated[str, Field(min_length=1, max_length=4000), AfterValidator(_valid_text)]
+    title: Title
+    question: Question
     purpose: Literal["engineering_demo"]
+
+
+def _omitted():
+    # Defaults are internal and excluded from the update. Supplied values still
+    # validate against their non-null field type.
+    return None
+
+
+class CasePatch(ResearchDTO):
+    model_config = ConfigDict(json_schema_extra={"minProperties": 1, "required": []})
+
+    title: Title = Field(default_factory=_omitted)
+    question: Question = Field(default_factory=_omitted)
+    status: Literal["archived"] = Field(default_factory=_omitted)
+
+    @model_validator(mode="after")
+    def require_change(self):
+        if not self.model_fields_set:
+            raise ValueError("Expected at least one case field")
+        return self
 
 
 class Case(ResearchDTO):
@@ -64,3 +86,10 @@ class CasePage(Page):
 
 class AttachmentPage(Page):
     items: list[Attachment]
+
+
+class Eligibility(ResearchDTO):
+    status: Literal["eligible_for_demo", "blocked", "unknown"]
+    reason_codes: list[Annotated[str, Field(max_length=100)]]
+    case_version: Annotated[int, Field(ge=1)]
+    scientific_approval: Literal["not_established"]

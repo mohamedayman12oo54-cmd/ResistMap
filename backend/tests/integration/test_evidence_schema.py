@@ -112,7 +112,8 @@ def test_empty_dedicated_rehearsal_and_forward_upgrade():
                     case_marker = uuid4()
                     owner_marker = uuid4()
                     for revision, count in (
-                        ("0001_foundation", 4), ("0002_evidence", 14), ("0003_research", 17), (REVISION, 19),
+                        ("0001_foundation", 4), ("0002_evidence", 14), ("0003_research", 17),
+                        ("0004_identity", 19), (REVISION, 19),
                     ):
                         with engine.begin() as connection:
                             config = Config(str(BACKEND / "alembic.ini"))
@@ -124,6 +125,16 @@ def test_empty_dedicated_rehearsal_and_forward_upgrade():
                             assert connection.exec_driver_sql(
                                 "SELECT version_num FROM public.alembic_version"
                             ).scalar_one() == revision
+                            if revision in {"0004_identity", REVISION}:
+                                writable = connection.exec_driver_sql(
+                                    "SELECT attname FROM pg_attribute WHERE attrelid='public.research_cases'::regclass "
+                                    "AND attnum>0 AND NOT attisdropped AND "
+                                    "has_column_privilege('rm_test_runtime',attrelid,attnum,'UPDATE')"
+                                ).scalars().all()
+                                expected = {"version", "updated_at"}
+                                if revision == REVISION:
+                                    expected.update(("title","question","status"))
+                                assert set(writable) == expected
                             if revision == "0002_evidence":
                                 connection.exec_driver_sql(
                                     "INSERT INTO public.data_sources (id,namespace,provider_name) VALUES (%s,%s,%s)",
@@ -149,7 +160,7 @@ def test_empty_dedicated_rehearsal_and_forward_upgrade():
                                 ).one() == (owner_marker, 1)
                 finally:
                     engine.dispose(close=False)
-            print("Isolated migration rehearsal through 0004_identity; source and case markers preserved")
+            print("Isolated forward rehearsal through 0005_case_lifecycle; grants verified and markers preserved")
         finally:
             # Drop only the random, newly created and independently verified target.
             with cluster.connect(target, ADMIN) as cleanup:

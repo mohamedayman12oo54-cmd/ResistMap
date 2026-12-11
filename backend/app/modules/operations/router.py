@@ -4,7 +4,7 @@ from app.core.contract import operation_metadata
 from app.core.errors import ErrorCode, failure
 from app.modules.access.router import CurrentPrincipal
 from app.modules.operations.schemas import Capabilities, Health
-from app.modules.operations.service import core_ready
+from app.modules.operations.service import capability_state, core_ready
 
 router = APIRouter(tags=["operations"])
 
@@ -23,7 +23,4 @@ def ready(request: Request):
 
 @router.get("/capabilities", operation_id="capabilities", **operation_metadata("/capabilities", model=Capabilities))
 def capabilities(_principal: CurrentPrincipal):
-    return Capabilities(
-        data_mode="synthetic_only", genomic="unavailable", surveillance="out_of_scope",
-        ml="disabled", external_disclosure="disabled", contract_version="0.5.0",
-    )
+    return capability_state()
