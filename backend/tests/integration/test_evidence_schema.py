@@ -38,7 +38,7 @@ def test_cumulative_schema_dictionary_and_exact_collation(dedicated_test):
              {"timestamp with time zone": "timestamptz"}.get(kind, kind), nullable)
             for table, column, kind, nullable, collation in columns
         }
-        assert len(CORE_COLUMNS) == 13 and len(actual) == 109 and actual == expected
+        assert len(CORE_COLUMNS) == 16 and len(actual) == 131 and actual == expected
         check = connection.execute(
             "SELECT pg_get_indexdef(indexrelid) FROM pg_index WHERE indexrelid='public.uq_import_success'::regclass"
         ).fetchone()[0]
@@ -70,7 +70,6 @@ def test_cumulative_schema_dictionary_and_exact_collation(dedicated_test):
     ("runtime", "CREATE TABLE public.wp04_forbidden_ddl (id integer)"),
     ("runtime", "SELECT public.rm_evidence_import_audit('evidence_import','denied',NULL,NULL,NULL)"),
     ("runtime", "SELECT public.rm_evidence_operator('synthetic')"),
-    ("runtime", "SELECT public.rm_lock_evidence_release(NULL::uuid)"),
     ("import", "SELECT password_hash FROM public.users"),
     ("import", "SELECT token_hash FROM public.sessions"),
     ("import", "UPDATE public.dataset_releases SET file_sha256='changed'"),
@@ -108,7 +107,8 @@ def test_empty_dedicated_rehearsal_and_forward_upgrade():
                 raw.rollback()
                 engine = create_engine("postgresql+psycopg://", creator=lambda: raw, poolclass=StaticPool)
                 try:
-                    for revision, count in (("0001_foundation", 4), (REVISION, 14)):
+                    marker = uuid4()
+                    for revision, count in (("0001_foundation", 4), ("0002_evidence", 14), (REVISION, 17)):
                         with engine.begin() as connection:
                             config = Config(str(BACKEND / "alembic.ini"))
                             config.attributes.update(connection=connection, profile="test")
@@ -119,9 +119,18 @@ def test_empty_dedicated_rehearsal_and_forward_upgrade():
                             assert connection.exec_driver_sql(
                                 "SELECT version_num FROM public.alembic_version"
                             ).scalar_one() == revision
+                            if revision == "0002_evidence":
+                                connection.exec_driver_sql(
+                                    "INSERT INTO public.data_sources (id,namespace,provider_name) VALUES (%s,%s,%s)",
+                                    (marker, "synthetic-upgrade-marker", "Synthetic"),
+                                )
+                            if revision == REVISION:
+                                assert connection.exec_driver_sql(
+                                    "SELECT namespace FROM public.data_sources WHERE id=%s", (marker,),
+                                ).scalar_one() == "synthetic-upgrade-marker"
                 finally:
                     engine.dispose(close=False)
-            print("Isolated empty migration rehearsal: 0001_foundation -> 0002_evidence")
+            print("Isolated migration rehearsal: 0001_foundation -> 0002_evidence -> 0003_research; marker preserved")
         finally:
             # Drop only the random, newly created and independently verified target.
             with cluster.connect(target, ADMIN) as cleanup:

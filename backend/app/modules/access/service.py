@@ -76,6 +76,10 @@ class Access:
 
     def verify_for_write(self, tx, principal):
         lock_accounts(tx, principal.user_id)
+        return self.revalidate_principal(tx, principal)
+
+    def revalidate_principal(self, tx, principal):
+        """Read the active session and user within the caller's authorization boundary."""
         result = _active_session(
             tx, (Session.id == principal.session_id) & (Session.user_id == principal.user_id),
             datetime.now(UTC),

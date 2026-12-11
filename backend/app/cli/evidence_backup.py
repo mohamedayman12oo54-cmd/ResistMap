@@ -15,19 +15,20 @@ from app.core.database import DB_PORT, HOST, verify_target
 
 DATABASE = "resistmap_dev"
 ROLE = "rm_dev_backup"
+BACKUP_PREFIX = {"0001_foundation": "wp03-pre-", "0002_evidence": "wp05-pre-"}
 
 
-def backup(cluster, candidate):
+def backup(cluster, candidate, expected_revision="0001_foundation"):
     identity = cluster.verify_live()
     with cluster.connect(DATABASE, ROLE) as connection:
         verify_target(connection, database=DATABASE, role=ROLE, system_identifier=identity)
         revision = connection.execute("SELECT version_num FROM public.alembic_version").fetchall()
-        if revision != [("0001_foundation",)]:
+        if revision != [(expected_revision,)]:
             raise ValueError("Expected predecessor revision")
     parent = cluster.root / "backups"
     reject_reparse(parent)
     parent.mkdir(exist_ok=True)
-    folder = Path(mkdtemp(prefix="wp03-pre-", dir=parent))
+    folder = Path(mkdtemp(prefix=BACKUP_PREFIX[expected_revision], dir=parent))
     target = folder / "resistmap-dev.dump"
     pgpass = folder / "pgpass"
     password = json.loads(cluster.keys.read_text(encoding="ascii"))["passwords"][ROLE]
@@ -65,11 +66,12 @@ def backup(cluster, candidate):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--candidate", required=True)
+    parser.add_argument("--revision", choices=tuple(BACKUP_PREFIX), default="0001_foundation")
     args = parser.parse_args()
     if not re.fullmatch(r"[0-9a-f]{40}", args.candidate):
         sys.exit("Invalid candidate SHA")
     try:
-        print(json.dumps(backup(Cluster(), args.candidate)))
+        print(json.dumps(backup(Cluster(), args.candidate, args.revision)))
     except Exception:
         sys.exit("Guarded pre-migration backup failed")
 

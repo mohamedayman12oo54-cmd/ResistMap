@@ -1,0 +1,111 @@
+"""Native loopback and PostgreSQL persistence for the approved S1 journey."""
+import json
+import socket
+import subprocess
+import sys
+
+import httpx
+from psycopg import sql
+import pytest
+
+from app.cli.cluster import Cluster
+from test_evidence_reads import HIDDEN, ok, problem, revoke
+from test_research_cases import cases, reject_insert
+from tools.verify_lifecycle import wait_for
+
+pytestmark = pytest.mark.integration
+
+
+def offline(module, lab, command):
+    result = subprocess.run(
+        [sys.executable, "-B", "-m", f"app.cli.{module}", "--profile", "test",
+         "--actor", lab.actor, command, "genome"],
+        capture_output=True, text=True, timeout=30,
+    )
+    assert result.returncode == 0, "Guarded synthetic fixture CLI failed"
+    return json.loads(result.stdout)
+
+
+def test_native_evidence_to_case_journey_survives_dedicated_restart(cases):
+    lab, auth = cases.evidence, cases.auth
+    cluster = Cluster()
+    identity = cluster.verify_live()
+    with lab.connect("backup") as db:
+        assert db.execute("SELECT version_num FROM public.alembic_version").fetchone() == ("0003_research",)
+    viewer, viewer_id = auth.create("native-viewer")
+    foreign, _ = auth.create("native-foreign-admin", role="admin")
+    with socket.socket() as check:
+        check.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        check.bind(("127.0.0.1", auth.settings.api_port))
+    process = subprocess.Popen(
+        [sys.executable, "-B", "-m", "app.cli.serve", "--profile", "test"],
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    )
+    stopped = False
+    try:
+        with (httpx.Client(base_url=auth.origin, timeout=5, trust_env=False) as client,
+              httpx.Client(base_url=auth.origin, timeout=5, trust_env=False) as outside):
+            wait_for(client, process, "live", 200)
+            wait_for(client, process, "ready", 200)
+            headers = cases.login(client, lab.actor)
+            caps = ok(cases.request(client, "GET", "/capabilities"))
+            assert caps["data_mode"] == "synthetic_only" and caps["ml"] == caps["external_disclosure"] == "disabled"
+            offline("fixtures", lab, "register")
+            original, replay = offline("import_data", lab, "import"), offline("import_data", lab, "import")
+            assert original["run_id"] == replay["run_id"] and replay["replay"] and not original["replay"]
+            assert replay["row_count"] == original["row_count"] == 4
+            purpose = "?purpose=engineering_demo"
+            assert len(ok(cases.request(client, "GET", "/sources" + purpose))["items"]) == 1
+            release, = ok(cases.request(client, "GET", "/releases" + purpose))["items"]
+            records = ok(cases.request(client, "GET", "/records" + purpose + f"&release_id={release['id']}"))["items"]
+            first, second = records[:2]
+            evidence_before = ok(cases.request(client, "GET", f"/records/{first['id']}" + purpose))
+            response = cases.create(client, headers)
+            assert response.status_code == 201 and response.headers["ETag"] == '"1"'
+            case, owner = response.json()["id"], response.json()["owner_id"]
+            cases.member(case, viewer_id, owner, "viewer")
+            attached = cases.attach(client, headers, case, first["id"], response.headers["ETag"])
+            assert attached.status_code == 201 and attached.headers["ETag"] == '"2"'
+            assert ok(cases.request(client, "GET", f"/cases/{case}"))["version"] == 2
+            assert ok(cases.request(client, "GET", f"/cases/{case}/evidence"))["items"] == [attached.json()]
+            assert attached.json()["source_record_id"] == evidence_before["record"]["id"]
+            assert ok(cases.request(client, "GET", f"/records/{first['id']}" + purpose)) == evidence_before
+            assert len(cases.state(case)[1]) == 1
+
+            problem(cases.attach(client, headers, case, second["id"]), 412, "VERSION_CONFLICT")
+            viewer_headers = cases.login(outside, viewer)
+            assert ok(cases.request(outside, "GET", f"/cases/{case}"))["version"] == 2
+            problem(cases.attach(outside, viewer_headers, case, second["id"], '"2"'), 403, "FORBIDDEN")
+            foreign_headers = cases.login(outside, foreign)
+            problem(cases.request(outside, "GET", f"/cases/{case}/evidence"), 404, *HIDDEN)
+            problem(cases.attach(outside, foreign_headers, case, first["id"], '"2"'), 404, *HIDDEN)
+            before = cases.state(case)
+            with reject_insert(cases, "audit_events", sql.SQL("NEW.action='case_attach' AND NEW.outcome='success'")):
+                problem(cases.attach(client, headers, case, second["id"], '"2"'), 500, "INTERNAL_ERROR")
+            assert cases.state(case) == before
+
+            cluster.stop()
+            stopped = True
+            wait_for(client, process, "live", 200)
+            wait_for(client, process, "ready", 503)
+            cluster.start()
+            stopped = False
+            assert cluster.verify_live() == identity
+            wait_for(client, process, "ready", 200)
+            current_headers = cases.login(client, lab.actor)
+            reload = cases.request(client, "GET", f"/cases/{case}")
+            assert reload.headers["ETag"] == '"2"' and ok(reload)["version"] == 2
+            assert ok(cases.request(client, "GET", f"/cases/{case}/evidence"))["items"] == [attached.json()]
+            assert cases.state(case) == before
+            revoke(lab, "genome", "analyze")
+            assert ok(cases.request(client, "GET", f"/cases/{case}/evidence"))["items"] == []
+            problem(cases.attach(client, headers, case, second["id"], '"2"'), 403, "CSRF_INVALID")
+            problem(cases.attach(client, current_headers, case, second["id"], '"2"'), 404, *HIDDEN)
+            assert cases.state(case) == before
+            print("Native synthetic S1 checkpoint: replay, case and attachment persisted; revoked reference hidden")
+    finally:
+        if process.poll() is None:
+            process.terminate()
+            process.wait(timeout=10)
+        if stopped:
+            cluster.start()

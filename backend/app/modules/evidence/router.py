@@ -1,14 +1,8 @@
 """The five authenticated, synthetic-only evidence browsing operations."""
-import re
-from typing import Annotated
-from urllib.parse import unquote_to_bytes
-from uuid import UUID
-
-from fastapi import APIRouter, Depends, Query, Request
-from pydantic import BeforeValidator
+from fastapi import APIRouter, Depends, Request
 
 from app.core.contract import operation_metadata
-from app.core.errors import ApiProblem, ErrorCode
+from app.core.transport import Limit, Offset, UUIDInput, validate_query
 from app.modules.access.router import CurrentPrincipal
 from app.modules.access.service import require_role
 from app.modules.evidence import service
@@ -19,44 +13,14 @@ from app.modules.evidence.schemas import (
 
 router = APIRouter(tags=["evidence"])
 PAGE_KEYS = {"limit", "offset"}
-DECIMAL_INTEGER = re.compile(r"[0-9]+")
-UUID_TEXT = re.compile(r"[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}")
-BAD_ESCAPE = re.compile(rb"%(?![0-9a-fA-F]{2})")
-
-
-def _integer(value):
-    if not isinstance(value, str) or DECIMAL_INTEGER.fullmatch(value) is None:
-        raise ValueError("Expected an unsigned decimal integer")
-    return int(value)
-
-
-def _uuid(value):
-    if not isinstance(value, str) or UUID_TEXT.fullmatch(value) is None:
-        raise ValueError("Expected a hyphenated UUID")
-    return UUID(value)
-
-
-UUIDInput = Annotated[UUID, BeforeValidator(_uuid)]
-Limit = Annotated[int, Query(ge=1, le=100), BeforeValidator(_integer)]
-Offset = Annotated[int, Query(ge=0, le=1000000), BeforeValidator(_integer)]
 
 
 def query_guard(path, *keys):
     allowed = {"purpose", *keys}
 
     def validate(request: Request, principal: CurrentPrincipal):
-        request.state.route_template = "/api/v1" + path
         require_role(principal, "admin", "researcher")
-        raw = request.scope["query_string"]
-        try:
-            decoded = unquote_to_bytes(raw).decode("utf-8")
-            if not raw.isascii() or BAD_ESCAPE.search(raw) or "\x00" in decoded:
-                raise ValueError("Invalid encoding")
-        except ValueError:
-            raise ApiProblem(400, ErrorCode.INVALID_REQUEST, "Malformed query") from None
-        for key in request.query_params:
-            if key not in allowed or len(request.query_params.getlist(key)) != 1:
-                raise ApiProblem(422, ErrorCode.VALIDATION_FAILED, "Invalid request fields")
+        validate_query(request, path, allowed)
 
     return Depends(validate)
 
