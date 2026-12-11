@@ -15,7 +15,10 @@ from app.core.database import DB_PORT, HOST, verify_target
 
 DATABASE = "resistmap_dev"
 ROLE = "rm_dev_backup"
-BACKUP_PREFIX = {"0001_foundation": "wp03-pre-", "0002_evidence": "wp05-pre-", "0003_research": "wp06-pre-"}
+BACKUP_PREFIX = {
+    "0001_foundation": "wp03-pre-", "0002_evidence": "wp05-pre-",
+    "0003_research": "wp06-pre-", "0004_identity": "wp07-pre-",
+}
 
 
 def backup(cluster, candidate, expected_revision="0001_foundation"):

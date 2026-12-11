@@ -7,7 +7,7 @@ from sqlalchemy.orm import sessionmaker
 
 from app.core.config import DB_PORT, HOST, Settings
 
-REVISION = "0004_identity"
+REVISION = "0005_case_lifecycle"
 
 
 class DatabaseTargetError(RuntimeError):

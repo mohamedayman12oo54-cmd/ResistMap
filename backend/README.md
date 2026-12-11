@@ -1,6 +1,6 @@
 # ResistMap backend
 
-The backend runs locally on PostgreSQL 18 and Python 3.13 on Windows x64. Its 19 P0 operations cover health, session access, capabilities, permitted evidence browsing, research cases, evidence attachments, and identity diagnostics. Three conditional ML operations expose the disabled boundary. The 18 domain tables cover access, audit, evidence, research, and identity. Evidence ingestion runs offline. Real data, genomic findings, genuine ML, external disclosure, and non-loopback operation are disabled.
+The backend runs locally on PostgreSQL 18 and Python 3.13 on Windows x64. Its 21 P0 operations cover health, session access, capabilities, permitted evidence browsing, research cases, evidence attachments, identity diagnostics, case lifecycle, and demo eligibility. Three conditional ML operations expose the disabled boundary. The 18 domain tables cover access, audit, evidence, research, and identity. Evidence ingestion runs offline. Real data, genomic findings, genuine ML, external disclosure, and non-loopback operation are disabled.
 
 Run the following commands in PowerShell from `backend/`. Use the trusted installed CPython executable directly if the Python launcher has no registered installation.
 
@@ -294,6 +294,56 @@ A cap overflow returns `422 SCOPE_TOO_BROAD` and saves no investigation or links
 
 Only the creator can retrieve the stored investigation. Current rights must cover the anchor, every inspected release, and all original claim references. Revocation hides the entire historical result. Restored rights can reveal the same saved result. Exact matches and ambiguity describe technical evidence occurrences. Scientific verification remains gated.
 
+## Case lifecycle and demo eligibility
+
+On a development database at `0004_identity`, verify the dedicated cluster and the restricted backup before applying the privilege-only migration. The disposable profile uses the same forward chain. The migration adds column-level runtime UPDATE for title, question, and status. The domain schema retains 18 tables and 150 columns.
+
+```powershell
+$run = '.\.venv\Scripts\python.exe'
+& $run -B -m app.cli.cluster verify
+$candidate = (git rev-parse HEAD).Trim()
+$backupOutput = & $run -B -m app.cli.evidence_backup --revision 0004_identity --candidate $candidate
+if ($LASTEXITCODE -ne 0) { throw 'Pre-migration backup failed' }
+$receipt = $backupOutput | Select-Object -Last 1 | ConvertFrom-Json
+$backupRoot = Join-Path $env:LOCALAPPDATA 'ResistMap\postgresql18\backups'
+$archive = Join-Path $backupRoot "$($receipt.archive_folder)\$($receipt.archive_name)"
+if ($receipt.archive_listing -ne 'verified' -or
+    (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ne $receipt.sha256) {
+    throw 'Backup verification failed'
+}
+& $run -B -m app.cli.cluster migrate --profile dev
+& $run -B -m app.cli.cluster migrate --profile test
+```
+
+After signing in as the case owner via the secure prompt above, read the current case ETag and send it verbatim with the Origin and session-bound CSRF token. A valid patch contains at least one of title (1–200 characters), question (1–4000), or status (`archived`). Omitted fields keep their current values. Explicit null, extra fields, and an empty patch are invalid. A same-value patch increments the version once. Each successful mutation returns its committed ETag.
+
+```powershell
+$detail = Invoke-WebRequest "$base/cases/$caseId" -WebSession $jar
+$etag = [string]($detail.Headers['ETag'] | Select-Object -First 1)
+$headers = @{Origin=$origin; 'X-CSRF-Token'=$current.csrf_token; 'If-Match'=$etag}
+$patch = @{title='Updated synthetic research case'} | ConvertTo-Json -Compress
+$edited = Invoke-WebRequest "$base/cases/$caseId" -Method Patch -WebSession $jar -Headers $headers -ContentType 'application/json' -Body $patch
+Invoke-RestMethod "$base/cases/$caseId/eligibility" -WebSession $jar
+# Archive only when the case is ready for terminal read-only storage.
+$headers['If-Match'] = [string]($edited.Headers['ETag'] | Select-Object -First 1)
+$archived = Invoke-WebRequest "$base/cases/$caseId" -Method Patch -WebSession $jar -Headers $headers -ContentType 'application/json' -Body '{"status":"archived"}'
+Invoke-RestMethod "$base/cases/$caseId/eligibility" -WebSession $jar
+```
+
+Archival preserves case details and historical references and closes metadata and attachment writes. Lifecycle mutations require current view and analyze grants for every active attached publication. The API returns a generic hidden-resource response when required rights are missing. If attachment changes invalidate the release lock set, the mutation returns `409 STATE_CONFLICT`. After a conflict or lost response, reload the case, its permitted attachments, and its ETag before deciding whether to send another mutation. Missing If-Match returns 428. A stale admissible mutation returns 412.
+
+Eligibility uses one read-only snapshot of current case authorization, case version, publication and rights. Every response includes `scientific_approval: not_established` and ends its reason list with `SCIENTIFIC_APPROVAL_NOT_ESTABLISHED`.
+
+| Condition in decision order | Status | Leading reason |
+|---|---|---|
+| Archived | `blocked` | `CASE_ARCHIVED` |
+| Unsupported purpose | `blocked` | `PURPOSE_NOT_SUPPORTED` |
+| Synthetic demo profile unavailable | `blocked` | `DEMO_PROFILE_UNAVAILABLE` |
+| Draft without a currently permitted active reference | `unknown` | `INSUFFICIENT_PERMITTED_EVIDENCE` |
+| Draft with a currently permitted active reference | `eligible_for_demo` | `DEMO_SCOPE_ONLY` |
+
+The current runtime admits only `engineering_demo` and the synthetic demo profile. Eligibility covers the permitted subset and excludes removed or inaccessible references. It grants no scientific, clinical, export, genomic, surveillance, or ML authority. Future case mutation services must call the shared draft guard under their authorized case lock.
+
 ## Verification
 
 ```powershell
@@ -302,7 +352,7 @@ Only the creator can retrieve the stored investigation. Current rights must cove
 & $run -I -B -m pip_audit --strict --no-deps --disable-pip -r requirements.lock --progress-spinner off
 ```
 
-The full suite requires the provisioned disposable test database at `0004_identity`. It includes controlled dedicated restarts, evidence replay, and the native case and identity checkpoints. Run it with the API port free, with no active development session on that cluster, and with the pinned fixture namespace absent from the disposable database. Tests seed and remove their own synthetic evidence, cases, and diagnostics. For a DB-free run use `pytest tests/unit tests/contract` through the same Python executable. Contract tests verify semantic validity, exact canonical Git bytes, and the generated nineteen-P0 and three-disabled-P1 subset.
+The full suite requires the provisioned disposable test database at `0005_case_lifecycle`. It includes controlled dedicated restarts, evidence replay, and the native case, lifecycle, and identity checkpoints. Run it with the API port free, with no active development session on that cluster, and with the pinned fixture namespace absent from the disposable database. Tests seed and remove their own synthetic evidence, cases, and diagnostics. For a DB-free run use `pytest tests/unit tests/contract` through the same Python executable. Contract tests verify semantic validity, exact canonical Git bytes, and the generated 21-P0 and three-disabled-P1 subset.
 
 With the API port free and no active development session, the lifecycle verifier starts its own API process and briefly stops **only** the guarded ResistMap cluster. Run it separately from the suite.
 

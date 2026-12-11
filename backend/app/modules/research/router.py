@@ -4,12 +4,13 @@ from app.core.contract import operation_metadata
 from app.core.transport import Limit, Offset, UUIDInput, expected_version, validate_query
 from app.modules.access.router import CurrentPrincipal, write_guard
 from app.modules.research import service
-from app.modules.research.schemas import Attach, Attachment, AttachmentPage, Case, CaseCreate, CasePage
+from app.modules.research.schemas import Attach, Attachment, AttachmentPage, Case, CaseCreate, CasePage, CasePatch, Eligibility
 
 router = APIRouter(tags=["research"])
 CASES = "/cases"
 DETAIL = "/cases/{case_id}"
 EVIDENCE = "/cases/{case_id}/evidence"
+ELIGIBILITY = "/cases/{case_id}/eligibility"
 PAGE_KEYS = {"limit", "offset"}
 
 
@@ -43,6 +44,26 @@ def case_detail(case_id: UUIDInput, request: Request, response: Response, princi
     result = service.case_detail(state.database, state.access, principal, case_id)
     response.headers["ETag"] = f'"{result.version}"'
     return result
+
+
+@router.patch(DETAIL, operation_id="updateCase", dependencies=[strict_query(DETAIL)],
+              **operation_metadata(DETAIL, "patch", model=Case))
+def update_case(case_id: UUIDInput, payload: CasePatch, request: Request, response: Response):
+    state = request.app.state
+    with write_guard(request, "case_update") as principal:
+        result = service.update_case(
+            state.database, state.access, principal, case_id, payload,
+            expected_version(request), request.state.request_id,
+        )
+    response.headers["ETag"] = f'"{result.version}"'
+    return result
+
+
+@router.get(ELIGIBILITY, operation_id="eligibility", dependencies=[strict_query(ELIGIBILITY)],
+            **operation_metadata(ELIGIBILITY, model=Eligibility))
+def eligibility(case_id: UUIDInput, request: Request, principal: CurrentPrincipal):
+    state = request.app.state
+    return service.eligibility(state.database, state.access, principal, case_id)
 
 
 @router.post(EVIDENCE, operation_id="attach", status_code=201, dependencies=[strict_query(EVIDENCE)],

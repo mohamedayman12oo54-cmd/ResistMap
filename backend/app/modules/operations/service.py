@@ -8,6 +8,7 @@ from app.core.database import DatabaseTargetError, REVISION
 from app.core.logging import logger
 from app.modules.evidence.models import EVIDENCE_TABLES
 from app.modules.identity.models import IDENTITY_TABLES
+from app.modules.operations.schemas import Capabilities
 from app.modules.research.models import RESEARCH_TABLES
 
 CORE_COLUMNS = {
@@ -41,8 +42,16 @@ AUDIT_RESOURCES = {
     "evidence_rights": "evidence",
     "case_create": "case",
     "case_attach": "attachment",
+    "case_update": "case",
     "identity_investigate": "investigation",
 }
+
+
+def capability_state():
+    return Capabilities(
+        data_mode="synthetic_only", genomic="unavailable", surveillance="out_of_scope",
+        ml="disabled", external_disclosure="disabled", contract_version="0.5.0",
+    )
 
 
 def core_ready(database):
