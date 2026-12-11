@@ -75,19 +75,24 @@ def _current(decisions):
     return head
 
 
-def require_rights(session, fixture: Fixture, release, operation, *, purpose=PURPOSE, audience=AUDIENCE):
-    """Check under the release lock before reading, counting, or publishing."""
+def require_rights(
+    session, fixture: Fixture, release, operation, *, purpose=PURPOSE, audience=AUDIENCE,
+    decisions=None, as_of=None,
+):
+    """Check under the release lock or with rows and time from one read snapshot."""
     if (
         purpose != PURPOSE or audience != AUDIENCE or operation not in OPERATIONS
         or release.source_kind != "synthetic" or release.snapshot_key != fixture.snapshot
         or release.file_name != fixture.basename or release.artifact_locator is not None
     ):
         raise EvidenceError("RIGHTS_DENIED")
-    current = _current(_scope(session, release.id, purpose, operation, audience))
+    current = _current(_scope(session, release.id, purpose, operation, audience) if decisions is None else decisions)
+    if as_of is None:
+        as_of = datetime.now(UTC)
     if (
         current is None or current.status != "allowed"
         or (current.authority_label, current.basis_ref) != (fixture.authority, fixture.basis)
-        or (current.expires_at is not None and current.expires_at <= datetime.now(UTC))
+        or (current.expires_at is not None and current.expires_at <= as_of)
     ):
         raise EvidenceError("RIGHTS_DENIED")
     if release.file_sha256 != fixture.digest:

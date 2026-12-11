@@ -13,6 +13,7 @@ from app.core.rate_limit import RateLimiter
 from app.core.request_context import RequestBoundary
 from app.modules.access.router import router as access_router
 from app.modules.access.service import Access
+from app.modules.evidence.router import router as evidence_router
 from app.modules.ml.router import router as disabled_ml_router
 from app.modules.operations.router import router
 
@@ -39,6 +40,7 @@ def create_app(settings: Settings | None = None):
     app.add_middleware(RequestBoundary, settings=settings)
     app.include_router(router, prefix="/api/v1")
     app.include_router(access_router, prefix="/api/v1")
+    app.include_router(evidence_router, prefix="/api/v1")
     app.include_router(disabled_ml_router, prefix="/api/v1")
 
     generate = app.openapi
