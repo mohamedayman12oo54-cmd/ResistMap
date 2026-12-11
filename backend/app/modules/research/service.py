@@ -108,7 +108,7 @@ def attach(database, access, principal, case_id, record_id, expected, request_id
             require_writer(case, principal)
             as_of = tx.scalar(select(func.clock_timestamp()))
             permitted = permitted_publications(
-                tx, approved, case["purpose"], as_of, require_analyze=True, release_id=release,
+                tx, approved, case["purpose"], as_of, require_analyze=True, release_ids=(release,),
             )
             if release not in permitted:
                 raise unavailable()

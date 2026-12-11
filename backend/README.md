@@ -1,6 +1,6 @@
 # ResistMap backend
 
-The backend runs locally on PostgreSQL 18 and Python 3.13 on Windows x64. Its 16 P0 operations cover health, session access, capabilities, permitted evidence browsing, research cases, and evidence attachments. Three conditional ML operations expose the disabled boundary. The 16 domain tables cover access, audit, evidence, and research. Evidence ingestion runs offline. Real data, genuine ML, external disclosure, and non-loopback operation are disabled.
+The backend runs locally on PostgreSQL 18 and Python 3.13 on Windows x64. Its 19 P0 operations cover health, session access, capabilities, permitted evidence browsing, research cases, evidence attachments, and identity diagnostics. Three conditional ML operations expose the disabled boundary. The 18 domain tables cover access, audit, evidence, research, and identity. Evidence ingestion runs offline. Real data, genomic findings, genuine ML, external disclosure, and non-loopback operation are disabled.
 
 Run the following commands in PowerShell from `backend/`. Use the trusted installed CPython executable directly if the Python launcher has no registered installation.
 
@@ -238,6 +238,62 @@ Case scope requires ownership or active membership. An owner or contributor can 
 
 Malformed ingress, invalid fields, rate limits, and version conflicts do not create rejection-audit writes. Applicable authorization denials and database failures use the separate bounded audit budget after rollback. Re-reads use a consistent read-only snapshot without acquiring the write locks.
 
+## Identity migration
+
+Before upgrading development from `0003_research`, use the restricted backup command and verify the archive listing and SHA-256 receipt. The migration adds the two identity tables and retains existing evidence and research data.
+
+```powershell
+$run = '.\.venv\Scripts\python.exe'
+& $run -B -m app.cli.cluster start
+& $run -B -m app.cli.cluster verify
+$candidate = (git rev-parse HEAD).Trim()
+$backupOutput = & $run -B -m app.cli.evidence_backup --revision 0003_research --candidate $candidate
+if ($LASTEXITCODE -ne 0) { throw 'Pre-migration backup failed' }
+$receipt = $backupOutput | Select-Object -Last 1 | ConvertFrom-Json
+$backupRoot = Join-Path $env:LOCALAPPDATA 'ResistMap\postgresql18\backups'
+$archive = Join-Path $backupRoot "$($receipt.archive_folder)\$($receipt.archive_name)"
+if ($receipt.archive_listing -ne 'verified' -or
+    (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ne $receipt.sha256) {
+    throw 'Backup verification failed'
+}
+& $run -B -m app.cli.cluster migrate --profile dev
+& $run -B -m app.cli.cluster migrate --profile test
+```
+
+On an already upgraded profile, verify readiness against `0004_identity`. Readable archive inventory and a matching digest are backup checks. A restore rehearsal requires a separately verified new disposable database.
+
+## Genome metadata and identity investigations
+
+Use the disposable profile and the approved offline registrations and imports above. Start `& $run -B -m app.cli.serve --profile test` and sign in with the secure prompt and in-memory cookie jar from the account example. The genome endpoint returns individual published source occurrences with current view rights. Filters compare exact text with case and spaces preserved. An omitted filter applies no restriction. An explicit empty filter matches a blank value. Pages sort by row ordinal and UUID.
+
+```powershell
+$purpose = 'engineering_demo'
+$releases = Invoke-RestMethod "$base/releases?purpose=$purpose" -WebSession $jar
+$genome = ($releases.items | Where-Object snapshot_key -eq 'genome-v1').id
+$genomes = Invoke-RestMethod "$base/genomes?release_id=$genome&purpose=$purpose&limit=50&offset=0" -WebSession $jar
+$organism = [uri]::EscapeDataString('Synthetic organism A')
+Invoke-RestMethod "$base/genomes?release_id=$genome&purpose=$purpose&organism_raw=$organism" -WebSession $jar
+$headers = @{Origin=$origin; 'X-CSRF-Token'=$current.csrf_token}
+$request = @{anchor_record_id=$genomes.items[0].record.id; scope_snapshot_ids=@($genome)}
+$result = Invoke-RestMethod "$base/identity-investigations?purpose=$purpose" -Method Post -WebSession $jar -Headers $headers -ContentType 'application/json' -Body ($request | ConvertTo-Json -Compress)
+$id = $result.id
+Invoke-RestMethod "$base/identity-investigations/${id}?purpose=$purpose" -WebSession $jar
+```
+
+Both view and analyze grants must be current for the anchor and every requested release. The service stores the explicit scope in UUID order. It compares exact raw strings within the same reported namespace against distinct candidate records in that scope. Every pair retains its original claim IDs. Each automated link is suggested and points to its supporting original occurrence.
+
+| Outcome | Meaning |
+|---|---|
+| `not_checked` | The anchor has no usable reported identifier claim. |
+| `no_match_in_scope` | A complete authorized search found zero exact pairs. |
+| `candidates_found` | All exact pairs lead to one other source occurrence. |
+| `ambiguous` | Exact pairs lead to multiple competing source occurrences. |
+| `unavailable` | A recorded technical diagnostic was unavailable. A capped search currently returns an error instead of creating an investigation. |
+
+A cap overflow returns `422 SCOPE_TOO_BROAD` and saves no investigation or links. `404 NOT_FOUND` covers missing or unavailable resources and requests outside the creator's access. A `503 DEPENDENCY_UNAVAILABLE` means the service could not complete the request. Reload known investigations under current rights after recovery before deciding whether to submit a new diagnostic.
+
+Only the creator can retrieve the stored investigation. Current rights must cover the anchor, every inspected release, and all original claim references. Revocation hides the entire historical result. Restored rights can reveal the same saved result. Exact matches and ambiguity describe technical evidence occurrences. Scientific verification remains gated.
+
 ## Verification
 
 ```powershell
@@ -246,7 +302,7 @@ Malformed ingress, invalid fields, rate limits, and version conflicts do not cre
 & $run -I -B -m pip_audit --strict --no-deps --disable-pip -r requirements.lock --progress-spinner off
 ```
 
-The full suite requires the provisioned disposable test database at `0003_research`. It includes controlled dedicated restarts, evidence replay, and the native evidence-to-case checkpoint. Run it with the API port free, with no active development session on that cluster, and with the pinned fixture namespace absent from the disposable database. Tests seed and remove their own synthetic occurrences and cases. For a DB-free run use `pytest tests/unit tests/contract` through the same Python executable. Contract tests verify semantic validity, exact canonical Git bytes, and the generated sixteen-P0 and three-disabled-P1 subset.
+The full suite requires the provisioned disposable test database at `0004_identity`. It includes controlled dedicated restarts, evidence replay, and the native case and identity checkpoints. Run it with the API port free, with no active development session on that cluster, and with the pinned fixture namespace absent from the disposable database. Tests seed and remove their own synthetic evidence, cases, and diagnostics. For a DB-free run use `pytest tests/unit tests/contract` through the same Python executable. Contract tests verify semantic validity, exact canonical Git bytes, and the generated nineteen-P0 and three-disabled-P1 subset.
 
 With the API port free and no active development session, the lifecycle verifier starts its own API process and briefly stops **only** the guarded ResistMap cluster. Run it separately from the suite.
 

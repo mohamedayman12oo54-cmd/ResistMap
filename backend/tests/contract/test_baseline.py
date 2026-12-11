@@ -57,12 +57,14 @@ def test_generated_contract_matches_p0_and_disabled_subset(local_settings):
         "/records/{record_id}": {"get"}, "/ast-observations": {"get"},
         "/cases": {"get", "post"}, "/cases/{case_id}": {"get"},
         "/cases/{case_id}/evidence": {"get", "post"},
+        "/genomes": {"get"}, "/identity-investigations": {"post"},
+        "/identity-investigations/{investigation_id}": {"get"},
     }
     disabled = {
         "/models": {"get"},
         "/cases/{case_id}/predictions": {"get", "post"},
     }
-    assert sum(map(len, implemented.values())) == 16
+    assert sum(map(len, implemented.values())) == 19
     assert sum(map(len, disabled.values())) == 3
     operations = implemented | disabled
     assert actual["components"]["securitySchemes"] == expected["components"]["securitySchemes"]

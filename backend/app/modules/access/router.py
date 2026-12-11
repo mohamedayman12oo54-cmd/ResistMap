@@ -34,6 +34,26 @@ def write_principal(request: Request, principal: CurrentPrincipal) -> Principal:
 WritePrincipal = Annotated[Principal, Depends(write_principal)]
 
 
+@contextmanager
+def write_guard(request, action):
+    # The handler is entered only after transport and DTO validation. Audit
+    # security denials and dependency failures after the mutation rolls back.
+    try:
+        require_origin(request)
+        principal = current_principal(request)
+        require_csrf(request, principal.session_id)
+        yield principal
+    except ApiProblem as error:
+        if error.status in {401, 403, 404}:
+            audit_rejected_write(request, action=action)
+        elif error.status == 503:
+            audit_rejected_write(request, action=action, outcome="failed")
+        raise
+    except (SQLAlchemyError, DatabaseTargetError):
+        audit_rejected_write(request, action=action, outcome="failed")
+        raise
+
+
 def _session_response(settings, principal):
     return Session(
         user=User(id=principal.user_id, username=principal.username, role=principal.role),

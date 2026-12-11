@@ -9,6 +9,7 @@ from psycopg import sql
 import pytest
 
 from app.cli.cluster import Cluster
+from app.core.database import REVISION
 from test_evidence_reads import HIDDEN, ok, problem, revoke
 from test_research_cases import cases, reject_insert
 from tools.verify_lifecycle import wait_for
@@ -31,7 +32,7 @@ def test_native_evidence_to_case_journey_survives_dedicated_restart(cases):
     cluster = Cluster()
     identity = cluster.verify_live()
     with lab.connect("backup") as db:
-        assert db.execute("SELECT version_num FROM public.alembic_version").fetchone() == ("0003_research",)
+        assert db.execute("SELECT version_num FROM public.alembic_version").fetchone() == (REVISION,)
     viewer, viewer_id = auth.create("native-viewer")
     foreign, _ = auth.create("native-foreign-admin", role="admin")
     with socket.socket() as check:

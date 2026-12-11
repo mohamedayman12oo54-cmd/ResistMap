@@ -31,7 +31,7 @@ def authorized_snapshot(database, purpose):
         yield tx, permitted_publications(tx, approved, purpose, as_of)
 
 
-def permitted_publications(tx, approved, purpose, as_of, *, require_analyze=False, release_id=None):
+def permitted_publications(tx, approved, purpose, as_of, *, require_analyze=False, release_ids=None):
     operations = ("view", "analyze") if require_analyze else ("view",)
     query = (
         select(DatasetRelease, DataSource.namespace, DataSource.provider_name,
@@ -45,8 +45,8 @@ def permitted_publications(tx, approved, purpose, as_of, *, require_analyze=Fals
         )
         .execution_options(populate_existing=True)
     )
-    if release_id is not None:
-        query = query.where(DatasetRelease.id == release_id)
+    if release_ids is not None:
+        query = query.where(DatasetRelease.id.in_(release_ids))
     candidates = tx.execute(query).all()
     if not candidates:
         return {}
