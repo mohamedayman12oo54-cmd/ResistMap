@@ -38,6 +38,8 @@ def normalize(schema, components):
     }
     if "const" in normalized:
         normalized["enum"] = [normalized.pop("const")]
+    if isinstance(normalized.get("required"), list):
+        normalized["required"].sort()
     return normalized
 
 
@@ -50,12 +52,20 @@ def test_generated_contract_matches_p0_and_disabled_subset(local_settings):
     implemented = {
         "/health/live": {"get"}, "/health/ready": {"get"},
         "/auth/login": {"post"}, "/auth/me": {"get"}, "/auth/logout": {"post"},
-        "/capabilities": {"get"}, "/models": {"get"},
+        "/capabilities": {"get"},
+        "/sources": {"get"}, "/releases": {"get"}, "/records": {"get"},
+        "/records/{record_id}": {"get"}, "/ast-observations": {"get"},
+    }
+    disabled = {
+        "/models": {"get"},
         "/cases/{case_id}/predictions": {"get", "post"},
     }
+    assert sum(map(len, implemented.values())) == 11
+    assert sum(map(len, disabled.values())) == 3
+    operations = implemented | disabled
     assert actual["components"]["securitySchemes"] == expected["components"]["securitySchemes"]
-    assert {path.removeprefix(prefix): set(methods) for path, methods in actual["paths"].items()} == implemented
-    for path, method in ((path, method) for path, methods in implemented.items() for method in methods):
+    assert {path.removeprefix(prefix): set(methods) for path, methods in actual["paths"].items()} == operations
+    for path, method in ((path, method) for path, methods in operations.items() for method in methods):
         documented = expected["paths"][path][method]
         emitted = actual["paths"][prefix + path][method]
         for key in ("operationId", "tags", "security", "parameters", "x-access", "x-release-gate"):

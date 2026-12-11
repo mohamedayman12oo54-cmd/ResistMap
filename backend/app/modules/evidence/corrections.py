@@ -8,6 +8,8 @@ from app.modules.evidence.importer import audit
 from app.modules.evidence.models import DataSource, DatasetRelease, ImportRun, SourceCorrection, SourceRecord
 from app.modules.evidence.rights import lock_releases, operator, require_rights
 
+CANDIDATE_REASON = "Project-authored synthetic correction candidate"
+
 
 def register_correction(session, actor_name, old_id, new_id, request_id):
     actor = operator(session, actor_name)
@@ -33,7 +35,7 @@ def register_correction(session, actor_name, old_id, new_id, request_id):
     correction_id = uuid4()
     session.add(SourceCorrection(
         id=correction_id, old_record_id=old_id, new_record_id=new_id, status="candidate",
-        reason="Project-authored synthetic correction candidate", recorded_by=actor,
+        reason=CANDIDATE_REASON, recorded_by=actor,
     ))
     session.flush()
     audit(session, action="evidence_correction", outcome="success", actor=actor, release=None, request=request_id)
