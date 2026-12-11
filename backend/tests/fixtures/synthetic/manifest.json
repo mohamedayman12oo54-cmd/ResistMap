@@ -1,0 +1,152 @@
+{
+  "format_version": 1,
+  "synthetic": true,
+  "origin": "project_authored",
+  "namespace": "resistmap-fictional-demo",
+  "provider": "ResistMap fictional fixture provider",
+  "purpose": "engineering_demo",
+  "audience": "internal_engineering",
+  "operations": [
+    "import",
+    "view",
+    "analyze"
+  ],
+  "authority": "ResistMap owner fixture authorization",
+  "basis": "wp03:project-authored-synthetic:v1",
+  "encoding": "utf-8-no-bom",
+  "delimiter": ",",
+  "null_token": "\\N",
+  "missing_marker": "NA",
+  "parser_version": "synthetic-csv-v1",
+  "rule_version": "synthetic-rules-v1",
+  "limits": {
+    "file_bytes": 65536,
+    "rows": 100,
+    "columns": 16,
+    "field_characters": 1024
+  },
+  "permitted": {
+    "genome": {
+      "snapshot": "genome-v1",
+      "record_kind": "genome_metadata",
+      "file": "genome.csv",
+      "sha256": "4d8ab55fd2666c0d94c4f8f869d1785a37ce20b5612cc61b71574450e4114a7f",
+      "header": [
+        "genome_id",
+        "alternate_id",
+        "organism",
+        "strain",
+        "country",
+        "collection_date",
+        "submission_date",
+        "assembly"
+      ],
+      "identifiers": {
+        "genome_id": "fictional-genome",
+        "alternate_id": "fictional-archive"
+      },
+      "projection": {
+        "organism": "organism_raw",
+        "strain": "strain_raw",
+        "country": "country_raw",
+        "collection_date": "collection_date_raw",
+        "submission_date": "submission_date_raw",
+        "assembly": "assembly_raw"
+      },
+      "date_semantics": {
+        "collection_date": "reported collection date text",
+        "submission_date": "reported submission date text"
+      },
+      "expected": {
+        "source": 4,
+        "genome": 4,
+        "ast": 0,
+        "claims": 7,
+        "flags": 10,
+        "corrections": 1
+      }
+    },
+    "ast": {
+      "snapshot": "ast-v1",
+      "record_kind": "ast",
+      "file": "ast.csv",
+      "sha256": "b2053a6121436b334767b6532f1c9e780c24403fc8d838bad9ab2a228291e52b",
+      "header": [
+        "genome_id",
+        "antibiotic",
+        "phenotype",
+        "measurement",
+        "sign",
+        "unit",
+        "method",
+        "standard",
+        "standard_year",
+        "test_date"
+      ],
+      "identifiers": {
+        "genome_id": "fictional-genome"
+      },
+      "projection": {
+        "antibiotic": "antibiotic_raw",
+        "phenotype": "phenotype_raw",
+        "measurement": "measurement_raw",
+        "sign": "sign_raw",
+        "unit": "unit_raw",
+        "method": "method_raw",
+        "standard": "standard_raw",
+        "standard_year": "standard_year_raw",
+        "test_date": "test_date_raw"
+      },
+      "date_semantics": {
+        "test_date": "reported assay date text"
+      },
+      "expected": {
+        "source": 12,
+        "genome": 0,
+        "ast": 12,
+        "claims": 12,
+        "flags": 30,
+        "corrections": 0
+      }
+    },
+    "crosswalk": {
+      "snapshot": "crosswalk-v1",
+      "record_kind": "crosswalk",
+      "file": "crosswalk.csv",
+      "sha256": "1124a8dd39fe525e96e6acc864071c9b7474ab680faec8f379acbd16283969d6",
+      "header": [
+        "reported_genome_id",
+        "reported_other_id"
+      ],
+      "identifiers": {
+        "reported_genome_id": "fictional-genome",
+        "reported_other_id": "fictional-archive"
+      },
+      "projection": {},
+      "date_semantics": {},
+      "expected": {
+        "source": 4,
+        "genome": 0,
+        "ast": 0,
+        "claims": 6,
+        "flags": 3,
+        "corrections": 0
+      }
+    }
+  },
+  "rights_test_cases": [
+    "allowed",
+    "denied",
+    "unknown",
+    "expired",
+    "conflicting",
+    "superseded"
+  ],
+  "negative_test_cases": [
+    "invalid_encoding",
+    "duplicate_header",
+    "wrong_width",
+    "prohibited_kind",
+    "unsafe_path"
+  ]
+}

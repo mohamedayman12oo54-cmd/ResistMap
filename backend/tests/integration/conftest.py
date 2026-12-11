@@ -4,14 +4,19 @@ import secrets
 from uuid import UUID, uuid4
 
 from fastapi.testclient import TestClient
+from psycopg import sql
 import pytest
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 from sqlalchemy.pool import StaticPool
 
 from app.cli.accounts import change_account
+from app.cli._evidence_db import engine_for
 from app.main import create_app
 from app.modules.access.passwords import Passwords
+from app.modules.evidence.fixtures import approved_fixture
+from app.modules.evidence.importer import import_fixture
+from app.modules.evidence.registration import register
 
 
 @dataclass
@@ -82,3 +87,71 @@ def auth_lab(dedicated_test):
         yield lab
     finally:
         lab.cleanup()
+
+
+@dataclass
+class EvidenceLab:
+    connect: object
+    actor: str
+    migration: object
+    importer: object
+
+    def register(self, fixture):
+        with Session(self.migration) as session, session.begin():
+            return register(session, fixture, self.actor, uuid4())[0]
+
+    def run(self, fixture):
+        request_id = self.request_id()
+        return import_fixture(self.importer, fixture, self.actor, request_id)
+
+    def request_id(self):
+        request_id = uuid4()
+        self.requests.add(str(request_id))
+        return request_id
+
+    requests: set = field(default_factory=set)
+
+
+@pytest.fixture
+def evidence_lab(auth_lab):
+    actor, actor_id = auth_lab.create("evidence", role="admin")
+    namespace = approved_fixture("genome").namespace
+    with auth_lab.connect("migration") as connection:
+        if connection.execute("SELECT 1 FROM public.data_sources WHERE namespace=%s", (namespace,)).fetchone():
+            pytest.fail("Synthetic namespace already exists; refusing to touch existing test evidence")
+    lab = None
+    try:
+        with engine_for("test", "migration") as migration, engine_for("test", "import") as importer:
+            lab = EvidenceLab(auth_lab.connect, actor, migration, importer)
+            yield lab
+    finally:
+        with auth_lab.connect("migration") as connection:
+            rows = connection.execute(
+                "SELECT r.id FROM public.dataset_releases r JOIN public.data_sources s ON s.id=r.source_id "
+                "WHERE s.namespace=%s", (namespace,),
+            )
+            releases = [row[0] for row in rows]
+            if releases:
+                records = [row[0] for row in connection.execute(
+                    "SELECT id FROM public.source_records WHERE release_id=ANY(%s)", (releases,),
+                )]
+                connection.execute(
+                    "DELETE FROM public.source_corrections WHERE old_record_id=ANY(%s) OR new_record_id=ANY(%s)",
+                    (records, records),
+                )
+                for table in ("data_quality_flags", "identifier_claims", "ast_observations", "genome_metadata"):
+                    connection.execute(sql.SQL(
+                        "DELETE FROM public.{} WHERE source_record_id=ANY(%s)"
+                    ).format(sql.Identifier(table)), (records,))
+                connection.execute("DELETE FROM public.source_records WHERE release_id=ANY(%s)", (releases,))
+                connection.execute("DELETE FROM public.import_runs WHERE release_id=ANY(%s)", (releases,))
+                connection.execute("DELETE FROM public.usage_decisions WHERE release_id=ANY(%s)", (releases,))
+                connection.execute("DELETE FROM public.dataset_releases WHERE id=ANY(%s)", (releases,))
+            connection.execute("DELETE FROM public.data_sources WHERE namespace=%s", (namespace,))
+            connection.execute(
+                "DELETE FROM public.audit_events WHERE actor_id=%s AND action LIKE 'evidence_%%'", (actor_id,),
+            )
+            if lab is not None and lab.requests:
+                connection.execute(
+                    "DELETE FROM public.audit_events WHERE request_id=ANY(%s)", (list(lab.requests),),
+                )

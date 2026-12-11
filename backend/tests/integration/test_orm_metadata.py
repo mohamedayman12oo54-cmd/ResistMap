@@ -14,6 +14,7 @@ from sqlalchemy.pool import StaticPool
 from app.core.database import Database
 from app.core.models import Base
 from app.modules.access.models import Session, User
+from app.modules.evidence.models import EVIDENCE_TABLES
 from app.modules.operations.models import AuditEvent
 
 pytestmark = pytest.mark.integration
@@ -21,7 +22,9 @@ TABLES = {"users", "sessions", "audit_events"}
 
 
 def test_metadata_matches_dictionary_and_catalog(dedicated_test):
-    assert set(Base.metadata.tables) == {f"public.{name}" for name in TABLES}
+    assert set(Base.metadata.tables) == {f"public.{name}" for name in TABLES} | {
+        entity.__table__.fullname for entity in EVIDENCE_TABLES
+    }
     path = Path(__file__).resolve().parents[3] / (
         "docs/resistmap/04_backend_architecture/BE-03_Physical_Schema_Dictionary.csv"
     )
@@ -33,6 +36,8 @@ def test_metadata_matches_dictionary_and_catalog(dedicated_test):
     dialect = postgresql.dialect()
     columns = set()
     for table in Base.metadata.tables.values():
+        if table.name not in TABLES:
+            continue
         for column in table.columns:
             sql_type = column.type.compile(dialect=dialect).lower()
             if sql_type == "timestamp with time zone":
@@ -58,6 +63,8 @@ def test_metadata_matches_dictionary_and_catalog(dedicated_test):
                 assert compare_metadata(context, Base.metadata) == []
                 checks = inspect(connection)
                 for table in Base.metadata.tables.values():
+                    if table.name not in TABLES:
+                        continue
                     assert checks.get_pk_constraint(table.name, schema="public")["constrained_columns"] == [
                         column.name for column in table.primary_key.columns
                     ]

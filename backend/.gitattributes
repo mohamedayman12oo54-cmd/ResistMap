@@ -1,1 +1,3 @@
 contracts/BE-06_OpenAPI_Baseline.json -text
+tests/fixtures/synthetic/*.csv -text
+tests/fixtures/synthetic/manifest.json -text

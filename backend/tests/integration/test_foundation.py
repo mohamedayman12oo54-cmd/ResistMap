@@ -11,7 +11,7 @@ from sqlalchemy.exc import DBAPIError, TimeoutError
 
 from app.core.database import Database, DatabaseTargetError, REVISION
 from app.main import create_app
-from app.modules.operations.service import audit_denial, write_audit
+from app.modules.operations.service import CORE_COLUMNS, audit_denial, write_audit
 
 pytestmark = pytest.mark.integration
 BASE = "http://127.0.0.1:8000"
@@ -43,7 +43,7 @@ def test_physical_schema_and_grant_layout(dedicated_test):
             "SELECT table_name, column_name, data_type, is_nullable FROM information_schema.columns "
             "WHERE table_schema='public'"
         ).fetchall()
-        assert {row[0] for row in actual} == tables | {"alembic_version"}
+        assert {row[0] for row in actual} == set(CORE_COLUMNS) | {"alembic_version"}
         assert {row for row in actual if row[0] in tables} == expected
         assert len(expected) == 21
         indexes = {
