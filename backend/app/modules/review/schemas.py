@@ -49,6 +49,31 @@ class NotePage(Page):
     items: list[Note]
 
 
+DisputeReason = Annotated[str, Field(min_length=1, max_length=4000), AfterValidator(valid_text)]
+
+
+class DisputeCreate(ResearchDTO):
+    reason: DisputeReason
+    note_ids: Annotated[
+        list[UUIDInput], Field(min_length=2, max_length=100, json_schema_extra={"uniqueItems": True}),
+        AfterValidator(unique_items),
+    ]
+
+
+class Dispute(ResearchDTO):
+    id: UUID
+    case_id: UUID
+    opened_by: UUID
+    status: Literal["open"]
+    reason: DisputeReason
+    note_ids: Annotated[list[UUID], Field(min_length=2, max_length=100, json_schema_extra={"uniqueItems": True})]
+    opened_at: Timestamp
+
+
+class DisputePage(Page):
+    items: list[Dispute]
+
+
 class Comparison(ResearchDTO):
     case_id: UUID
     case_version: Annotated[int, Field(ge=1)]

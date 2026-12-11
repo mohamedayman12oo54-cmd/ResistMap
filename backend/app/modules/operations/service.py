@@ -46,6 +46,7 @@ AUDIT_RESOURCES = {
     "case_update": "case",
     "identity_investigate": "investigation",
     "review_note_create": "note",
+    "dispute_create": "dispute",
 }
 
 
