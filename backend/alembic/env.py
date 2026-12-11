@@ -6,6 +6,7 @@ from app.modules.evidence import models as evidence_models
 from app.modules.identity import models as identity_models
 from app.modules.operations import models as operations_models
 from app.modules.research import models as research_models
+from app.modules.review import models as review_models
 
 connection = context.config.attributes.get("connection")
 if connection is None:

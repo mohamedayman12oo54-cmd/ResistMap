@@ -1,7 +1,7 @@
 from typing import Annotated, Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, field_validator
 
 from app.core.contract import baseline
 from app.core.errors import ApiProblem, ErrorCode
@@ -10,6 +10,32 @@ from app.core.errors import ApiProblem, ErrorCode
 # derived from the producer contract and never passed to a model or runner.
 FEATURE_SCHEMA = baseline()["components"]["schemas"]["PredictionInput"]["properties"]["features"]
 FEATURE_NAMES = frozenset(FEATURE_SCHEMA["properties"])
+Limitation = Annotated[str, Field(max_length=2000)]
+Score = Annotated[float, Field(ge=0, le=1)]
+
+
+class PredictionScores(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    S: Score
+    I: Score
+    R: Score
+
+
+class Prediction(BaseModel):
+    """Wire envelope shared by the comparison and conditional prediction contracts."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    id: UUID
+    case_id: UUID
+    model_version_id: UUID
+    input_origin: Literal["user_asserted", "source_referenced"]
+    target_antibiotic: Literal["ceftazidime"]
+    predicted_class: Literal["S", "I", "R"]
+    scores: PredictionScores | None
+    limitations: list[Limitation]
+    created_at: AwareDatetime
 
 
 class Model(BaseModel):
@@ -23,7 +49,7 @@ class Model(BaseModel):
     feature_columns: list[Annotated[str, Field(max_length=200)]]
     status: Literal["disabled", "available", "retired"]
     evaluation_status: Literal["reported_exploratory"]
-    limitations: list[Annotated[str, Field(max_length=2000)]]
+    limitations: list[Limitation]
 
 
 class ModelPage(BaseModel):

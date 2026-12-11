@@ -10,6 +10,7 @@ from app.modules.evidence.models import EVIDENCE_TABLES
 from app.modules.identity.models import IDENTITY_TABLES
 from app.modules.operations.schemas import Capabilities
 from app.modules.research.models import RESEARCH_TABLES
+from app.modules.review.models import REVIEW_TABLES
 
 CORE_COLUMNS = {
     "users": {"id", "username", "password_hash", "role", "is_active", "created_at"},
@@ -21,7 +22,7 @@ CORE_COLUMNS = {
 }
 CORE_COLUMNS.update({
     entity.__tablename__: {column.name for column in entity.__table__.columns}
-    for entity in (*EVIDENCE_TABLES, *RESEARCH_TABLES, *IDENTITY_TABLES)
+    for entity in (*EVIDENCE_TABLES, *RESEARCH_TABLES, *IDENTITY_TABLES, *REVIEW_TABLES)
 })
 CATALOG_COLUMNS = text(
     "SELECT cols.table_name, cols.column_name FROM information_schema.columns cols "
@@ -44,6 +45,7 @@ AUDIT_RESOURCES = {
     "case_attach": "attachment",
     "case_update": "case",
     "identity_investigate": "investigation",
+    "review_note_create": "note",
 }
 
 
