@@ -13,6 +13,7 @@ from app.core.rate_limit import RateLimiter
 from app.core.request_context import RequestBoundary
 from app.modules.access.router import router as access_router
 from app.modules.access.service import Access
+from app.modules.analytics.router import router as analytics_router
 from app.modules.evidence.router import router as evidence_router
 from app.modules.identity.router import router as identity_router
 from app.modules.ml.router import router as disabled_ml_router
@@ -55,6 +56,7 @@ def create_app(settings: Settings | None = None):
     app.include_router(research_router, prefix="/api/v1")
     app.include_router(review_router, prefix="/api/v1")
     app.include_router(output_router, prefix="/api/v1")
+    app.include_router(analytics_router, prefix="/api/v1")
     app.include_router(disabled_ml_router, prefix="/api/v1")
 
     generate = app.openapi

@@ -1,6 +1,6 @@
 # ResistMap backend
 
-The backend runs locally on PostgreSQL 18 and Python 3.13 on Windows x64. Its 30 P0 operations cover health, session access, permitted evidence, research cases, identity diagnostics, reviews, disputes, internal reports, and disclosure assessments. Three conditional ML operations expose the disabled boundary. The 24 domain tables cover access, audit, evidence, research, identity, review, and output. Evidence ingestion runs offline. Real data, genomic findings, genuine ML, external disclosure, and non-loopback operation are disabled.
+The backend runs locally on PostgreSQL 18 and Python 3.13 on Windows x64. Its 31 P0 operations cover health, session access, permitted evidence, research cases, identity diagnostics, reviews, disputes, internal reports, disclosure assessments, and descriptive analytics. Three conditional ML operations expose the disabled boundary. The 24 domain tables cover access, audit, evidence, research, identity, review, and output. Evidence ingestion runs offline. Real data, genomic findings, genuine ML, external disclosure, and non-loopback operation are disabled.
 
 Run the following commands in PowerShell from `backend/`. Use the trusted installed CPython executable directly if the Python launcher has no registered installation.
 
@@ -501,6 +501,38 @@ After a 412 or a lost report response, reload the case and the authorized report
 & $run -B -m pytest -q -s -p no:cacheprovider tests/contract/test_baseline.py tests/integration/test_output_schema.py tests/integration/test_reports.py tests/integration/test_disclosure.py tests/integration/test_output_transactions.py tests/integration/test_output_recovery.py tests/integration/test_research_journey.py
 ```
 
+## Dashboard overview
+
+Use the dedicated PostgreSQL test profile and the existing secure sign-in example. The overview selects one approved synthetic release and requires current view and analyze rights for `engineering_demo`.
+
+```powershell
+$run = (Resolve-Path '.\.venv\Scripts\python.exe').Path
+& $run -B -m app.cli.cluster verify
+$actor = 'synthetic-operator' # Existing authorized operator in the disposable profile
+& $run -B -m app.cli.fixtures --profile test --actor $actor register ast
+& $run -B -m app.cli.import_data --profile test --actor $actor import ast
+& $run -B -m app.cli.serve --profile test
+```
+
+In the signed-in client shell, choose the release UUID from the permitted releases list and pass it with the exact purpose:
+
+```powershell
+$available = Invoke-RestMethod "$base/releases?purpose=engineering_demo" -WebSession $jar
+$available.items | Select-Object id, source_kind, snapshot_key
+$releaseId = '<selected-release-uuid>'
+Invoke-RestMethod "$base/analytics/overview?release_id=$releaseId&purpose=engineering_demo" -WebSession $jar
+```
+
+The response gives `release_id`, `source_kind`, `source_row_count`, `genome_metadata_row_count`, `ast_row_count`, `crosswalk_row_count`, `flagged_source_row_count`, and `limitations`. The three kind counts sum to the source-row count. Every stored source occurrence contributes once, including duplicates. A source occurrence with several quality flags contributes once to the flagged-source-row count, and remains in the denominator. These values describe synthetic engineering data and do not establish biological isolate counts or scientific conclusions.
+
+A permitted empty publication returns 200 with zero counts. A missing or inaccessible release returns a generic 404. Consumers should omit percentages when the denominator is zero.
+
+Stop the manually started test HTTP process before running the suite. The focused overview, workload, contract, and research journey checks run with:
+
+```powershell
+& $run -B -m pytest -q -s --tb=short -p no:cacheprovider tests/integration/test_overview.py tests/integration/test_overview_workload.py tests/integration/test_research_journey.py tests/contract/test_baseline.py
+```
+
 ## Verification
 
 ```powershell
@@ -509,7 +541,7 @@ After a 412 or a lost report response, reload the case and the authorized report
 & $run -I -B -m pip_audit --strict --no-deps --disable-pip -r requirements.lock --progress-spinner off
 ```
 
-The full suite requires the provisioned disposable test database at `0008_output`. It includes controlled dedicated restarts, evidence replay, the native case, lifecycle, dispute, Output and identity checkpoints, the critical research journey, and the OPS-22 review workload. Run it with the API port free, with no active development session on that cluster, and with the pinned fixture namespace absent from the disposable database. Tests seed and remove their own synthetic fixtures. For a DB-free run use `pytest tests/unit tests/contract` through the same Python executable. Contract tests verify semantic validity, exact canonical Git bytes, and the generated 30-P0 and three-disabled-P1 subset.
+The full suite requires the provisioned disposable test database at `0008_output`. It includes controlled dedicated restarts, evidence replay, the native case, lifecycle, dispute, Output and identity checkpoints, the critical research journey, and the OPS-22 review and dashboard workloads. Run it with the API port free, with no active development session on that cluster, and with the pinned fixture namespace absent from the disposable database. Tests seed and remove their own synthetic fixtures. For a DB-free run use `pytest tests/unit tests/contract` through the same Python executable. Contract tests verify semantic validity, exact canonical Git bytes, and the generated 31-P0 and three-disabled-P1 subset.
 
 With the API port free and no active development session, the lifecycle verifier starts its own API process and briefly stops **only** the guarded ResistMap cluster. Run it separately from the suite.
 
