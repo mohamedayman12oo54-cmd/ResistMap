@@ -124,4 +124,14 @@ def test_critical_research_journey(output):
         problem(assess(lab, client, headers, case, draft["id"]), 409, "STATE_CONFLICT")
         assert ok(report(lab, client, case, draft["id"])) == {**draft, "stale": True}
         assert output_state(lab, case)[1:3] == saved[1:3]
+        with lab.signed_in(lab.evidence.actor) as (admin, _):
+            page = ok(lab.request(admin, "GET", "/audit-events", params={"limit": 100}))
+            by_request = {event["request_id"]: event for event in page["items"]}
+            for response, action in ((assigned, "member_add"), (removed, "case_detach"),
+                                     (revoked, "member_revoke"), (denial, "disclosure_assess"),
+                                     (archived, "case_update")):
+                event = by_request[response.headers["X-Request-ID"]]
+                assert event["action"] == action and event["outcome"] == "success"
+                assert event["resource_id"] is None and "metadata" not in event
+        assert output_state(lab, case)[1:3] == saved[1:3]
         print("Critical research journey: exact replay, dashboard, identity, note revision, dissent, dispute, report, denied assessment, revocation, restore, correction, archive, rollback")

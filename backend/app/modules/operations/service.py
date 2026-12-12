@@ -8,7 +8,8 @@ from app.core.database import DatabaseTargetError, REVISION
 from app.core.logging import logger
 from app.modules.evidence.models import EVIDENCE_TABLES
 from app.modules.identity.models import IDENTITY_TABLES
-from app.modules.operations.schemas import Capabilities
+from app.modules.operations.queries import AUDIT_PAGE
+from app.modules.operations.schemas import Audit, AuditPage, Capabilities
 from app.modules.output.models import OUTPUT_TABLES
 from app.modules.research.models import RESEARCH_TABLES
 from app.modules.review.models import REVIEW_TABLES
@@ -113,3 +114,14 @@ def audit_denial(database, *, action, request_id=None, outcome="denied"):
         logger.warning("%s", json.dumps({
             "event": "denial_audit_unavailable", "request_id": correlation,
         }, separators=(",", ":")))
+
+
+def audit_page(tx, limit, offset):
+    rows = tx.execute(AUDIT_PAGE, {"page_size": limit, "start_at": offset}).all()
+    # Technical administration alone does not authorize the referenced resource.
+    items = [
+        Audit(id=row.id, actor_id=row.actor_id, action=row.action, resource_type=row.resource_type,
+              resource_id=None, outcome=row.outcome, request_id=row.request_id, created_at=row.created_at)
+        for row in rows[:limit]
+    ]
+    return AuditPage(items=items, limit=limit, offset=offset, has_more=len(rows) > limit)

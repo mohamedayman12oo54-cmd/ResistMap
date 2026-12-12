@@ -2,8 +2,9 @@
 from collections import defaultdict
 from contextlib import contextmanager
 
-from sqlalchemy import select, text, tuple_
+from sqlalchemy import select, tuple_
 
+from app.core.database import read_snapshot
 from app.modules.evidence.fixtures import AUDIENCE, EvidenceError, catalog
 from app.modules.evidence.models import (
     DataSource, DatasetRelease, IdentifierClaim, ImportRun, SourceRecord, UsageDecision,
@@ -14,16 +15,6 @@ from app.modules.evidence.rights import require_rights
 def approved_catalog():
     # The pinned catalog is bounded and verified before checking out a connection.
     return {(f.namespace, f.provider, f.snapshot): f for f in catalog()}
-
-
-@contextmanager
-def read_snapshot(database):
-    with database.transaction() as tx:
-        tx.execute(text("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY"))
-        # This first MVCC statement establishes the authorization snapshot and
-        # its expiry reference time, including for all correction counterparts.
-        _, as_of = tx.execute(text("SELECT pg_current_snapshot(), clock_timestamp()")).one()
-        yield tx, as_of
 
 
 @contextmanager

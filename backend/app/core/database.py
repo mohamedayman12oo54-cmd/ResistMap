@@ -1,13 +1,13 @@
 from contextlib import contextmanager
 
 import psycopg
-from sqlalchemy import create_engine, event
+from sqlalchemy import create_engine, event, text
 from sqlalchemy.exc import DBAPIError, TimeoutError
 from sqlalchemy.orm import sessionmaker
 
 from app.core.config import DB_PORT, HOST, Settings
 
-REVISION = "0009_case_actions"
+REVISION = "0010_audit_read"
 
 
 class DatabaseTargetError(RuntimeError):
@@ -84,3 +84,13 @@ class Database:
     def transaction(self):
         with self.sessions.begin() as session:
             yield session
+
+
+@contextmanager
+def read_snapshot(database):
+    with database.transaction() as tx:
+        tx.execute(text("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY"))
+        # This first MVCC statement establishes the authorization snapshot and
+        # its expiry reference time, including for all correction counterparts.
+        _, as_of = tx.execute(text("SELECT pg_current_snapshot(), clock_timestamp()")).one()
+        yield tx, as_of
