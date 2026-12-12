@@ -1,11 +1,4 @@
 """Test-only process lifecycle probes. No prediction implementation or model data."""
-import json
-import os
-from pathlib import Path
-from subprocess import DEVNULL, PIPE, Popen, TimeoutExpired
-import sys
-from threading import BoundedSemaphore
-from time import monotonic
 from uuid import uuid4
 
 from pydantic import ValidationError
@@ -13,36 +6,13 @@ import pytest
 
 from app.core.errors import ApiProblem
 from app.modules.ml.schemas import FEATURE_SCHEMA, PredictionInput
-
-SLOT = BoundedSemaphore(1)
-LIMIT = 32768
+from app.modules.ml.service import Receipt, check_component
+from tests.unit.diagnostic_adapter import SLOT, FixedProbe, Mode
 
 
 def probe(mode, timeout=15):
-    if not SLOT.acquire(blocking=False):
-        return "busy"
-    try:
-        end = monotonic() + timeout
-        argv = [sys.executable, "-I", "-B", str(Path(__file__).with_name("synthetic_probe.py")), mode]
-        env = {key: os.environ[key] for key in ("SystemRoot", "WINDIR") if key in os.environ}
-        with Popen(argv, env=env, stdin=DEVNULL, stdout=PIPE, stderr=DEVNULL, shell=False) as child:
-            # Fixed child writes at most LIMIT+1. Drain concurrently with a bounded wait.
-            try:
-                output, _ = child.communicate(timeout=max(0, end - monotonic()))
-            except TimeoutExpired:
-                child.kill()
-                child.wait(timeout=3)
-                return "timeout"
-            if child.returncode:
-                return "crash"
-            if len(output) > LIMIT:
-                return "oversize"
-            try:
-                return "ok" if json.loads(output) == {"probe": "ok"} else "invalid"
-            except ValueError:
-                return "invalid"
-    finally:
-        SLOT.release()
+    result = check_component(FixedProbe(Mode(mode), timeout))
+    return result.probe if isinstance(result, Receipt) else result.value
 
 
 @pytest.mark.parametrize("mode", ["timeout", "crash", "oversize", "invalid"])

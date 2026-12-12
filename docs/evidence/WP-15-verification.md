@@ -60,4 +60,4 @@ SHA-256 values cover Git content with LF endings. A1 updates the contract, cover
 | [WP-15-A1-integration-reconciliation.md](WP-15-A1-integration-reconciliation.md) | A1 integration diff, verification and reuse | `a653152658b5c1463d6c5bf799858a7f30adef91e33aaa7468024c2726c2c5a9` |
 | [WP-15-A1-test_results.xml](WP-15-A1-test_results.xml) | A1 full regression, matched to restricted XML | `92f5d2cba8f0e161adf3a7be2168f863e34bc2c63d0d8ea15dc3ff9f5958e68e` |
 | [WP-15-A1-acceptance.md](WP-15-A1-acceptance.md) | Coordinator disposition and merge identity | `899e03df29ea91a8da92ba3b9b61976f095ed58a9f4e371b81d3a494577a7f12` |
-| [WP-15-Track-B-verification.md](WP-15-Track-B-verification.md) | Current execution and disposition index | `ed7f1cd14dcbf6f512bf92a56ddcc88e4dd7cf7d67d092f25e5e77a0b7b5f55c` |
+| [WP-15-Track-B-verification.md](WP-15-Track-B-verification.md) | Current execution and disposition index | `ba34d090fc755a9be1987cc0be102e287941e3e7292cbbdf46a5566467ae65e0` |
