@@ -5,7 +5,9 @@ from contextlib import contextmanager
 from sqlalchemy import select, text, tuple_
 
 from app.modules.evidence.fixtures import AUDIENCE, EvidenceError, catalog
-from app.modules.evidence.models import DataSource, DatasetRelease, ImportRun, UsageDecision
+from app.modules.evidence.models import (
+    DataSource, DatasetRelease, IdentifierClaim, ImportRun, SourceRecord, UsageDecision,
+)
 from app.modules.evidence.rights import require_rights
 
 
@@ -80,3 +82,15 @@ def permitted_publications(tx, approved, purpose, as_of, *, require_analyze=Fals
         if decision_ids is not None:
             decision_ids[release.id] = tuple(basis)
     return permitted
+
+
+def exact_claims(release_id, run_id, namespace, raw_value, *columns):
+    return (
+        select(*columns).select_from(IdentifierClaim)
+        .join(SourceRecord, SourceRecord.id == IdentifierClaim.source_record_id)
+        .where(SourceRecord.release_id == release_id, SourceRecord.import_run_id == run_id,
+               IdentifierClaim.namespace == namespace,
+               IdentifierClaim.raw_value == raw_value)
+        .order_by(SourceRecord.row_ordinal, SourceRecord.id, IdentifierClaim.field_name.collate("C"),
+                  IdentifierClaim.ordinal, IdentifierClaim.id)
+    )

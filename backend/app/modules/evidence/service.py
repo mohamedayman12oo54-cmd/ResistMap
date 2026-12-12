@@ -8,8 +8,9 @@ from app.modules.evidence.models import (
     ASTObservation, DataQualityFlag, DataSource, DatasetRelease, GenomeMetadata,
     IdentifierClaim, SourceCorrection, SourceRecord,
 )
+from app.modules.evidence.queries import exact_claims
 from app.modules.evidence.schemas import (
-    AST, ASTPage, Claim, Correction, Flag, Genome, GenomePage, Record, RecordDetail, RecordPage,
+    AST, ASTPage, Claim, ClaimPage, Correction, Flag, Genome, GenomePage, Record, RecordDetail, RecordPage,
     Release, ReleasePage, Source, SourcePage,
 )
 
@@ -230,3 +231,9 @@ def record_detail(tx, permitted, record_id):
         ast=_projection(tx, ASTObservation, AST, record) if record.record_kind == "ast" else None,
         corrections=_corrections(tx, permitted, record.id),
     )
+
+
+def identifier_search(tx, permitted, release_id, namespace, raw_value, limit, offset):
+    run_id, _ = selected_publication(permitted, release_id)
+    stmt = exact_claims(release_id, run_id, namespace, raw_value, *columns(IdentifierClaim, Claim))
+    return page(tx, stmt, ClaimPage, lambda row: Claim(**row), limit, offset)

@@ -1,4 +1,4 @@
-"""The five authenticated, synthetic-only evidence browsing operations."""
+"""The authenticated, synthetic-only evidence browsing operations."""
 from fastapi import APIRouter, Depends, Request
 
 from app.core.contract import operation_metadata
@@ -8,7 +8,8 @@ from app.modules.access.service import require_role
 from app.modules.evidence import service
 from app.modules.evidence.queries import authorized_snapshot
 from app.modules.evidence.schemas import (
-    ASTPage, BrowseKind, GenomePage, Purpose, RawText, RecordDetail, RecordPage, ReleasePage, SourcePage,
+    ASTPage, BrowseKind, ClaimPage, GenomePage, Purpose, RawText, RecordDetail, RecordPage, ReleasePage,
+    ShortText, SourcePage,
 )
 
 router = APIRouter(tags=["evidence"])
@@ -71,3 +72,12 @@ def genomes(request: Request, release_id: UUIDInput, purpose: Purpose, organism_
             country_raw: RawText = None, limit: Limit = 50, offset: Offset = 0):
     with authorized_snapshot(request.app.state.database, purpose) as (tx, permitted):
         return service.genomes(tx, permitted, release_id, organism_raw, country_raw, limit, offset)
+
+
+@router.get("/identifiers", operation_id="identifierSearch",
+            dependencies=[query_guard("/identifiers", *PAGE_KEYS, "release_id", "namespace", "raw_value")],
+            **operation_metadata("/identifiers", model=ClaimPage))
+def identifier_search(request: Request, release_id: UUIDInput, purpose: Purpose, namespace: ShortText,
+                      raw_value: RawText, limit: Limit = 50, offset: Offset = 0):
+    with authorized_snapshot(request.app.state.database, purpose) as (tx, permitted):
+        return service.identifier_search(tx, permitted, release_id, namespace, raw_value, limit, offset)

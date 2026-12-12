@@ -143,3 +143,7 @@ class ASTPage(Page):
 
 class GenomePage(Page):
     items: list[Genome]
+
+
+class ClaimPage(Page):
+    items: list[Claim]
