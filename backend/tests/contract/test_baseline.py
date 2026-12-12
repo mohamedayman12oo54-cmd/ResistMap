@@ -44,15 +44,18 @@ def normalize(schema, components):
 
 
 def test_generated_contract_matches_p0_and_disabled_subset(local_settings):
+    verify_generated_contract(create_app(local_settings).openapi())
+
+
+def verify_generated_contract(actual):
     expected = json.loads((BACKEND / "contracts/BE-06_OpenAPI_Baseline.json").read_bytes())
-    actual = create_app(local_settings).openapi()
     validate(actual)
     assert actual["info"]["version"] == "0.5.0"
     prefix = expected["servers"][0]["url"]
     implemented = {
         "/health/live": {"get"}, "/health/ready": {"get"},
         "/auth/login": {"post"}, "/auth/me": {"get"}, "/auth/logout": {"post"},
-        "/capabilities": {"get"},
+        "/capabilities": {"get"}, "/audit-events": {"get"},
         "/sources": {"get"}, "/releases": {"get"}, "/records": {"get"},
         "/records/{record_id}": {"get"}, "/ast-observations": {"get"},
         "/cases": {"get", "post"}, "/cases/{case_id}": {"get", "patch"},
@@ -76,7 +79,7 @@ def test_generated_contract_matches_p0_and_disabled_subset(local_settings):
         "/models": {"get"},
         "/cases/{case_id}/predictions": {"get", "post"},
     }
-    assert sum(map(len, implemented.values())) == 38
+    assert sum(map(len, implemented.values())) == 39
     assert sum(map(len, disabled.values())) == 3
     operations = implemented | disabled
     assert actual["components"]["securitySchemes"] == expected["components"]["securitySchemes"]

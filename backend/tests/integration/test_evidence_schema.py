@@ -116,7 +116,7 @@ def test_empty_dedicated_rehearsal_and_forward_upgrade():
                     for revision, count in (
                         ("0001_foundation", 4), ("0002_evidence", 14), ("0003_research", 17),
                         ("0004_identity", 19), ("0005_case_lifecycle", 19), ("0006_reviews", 21),
-                        ("0007_disputes", 23), ("0008_output", 25), (REVISION, 25),
+                        ("0007_disputes", 23), ("0008_output", 25), ("0009_case_actions", 25), (REVISION, 25),
                     ):
                         with engine.begin() as connection:
                             config = Config(str(BACKEND / "alembic.ini"))
@@ -128,7 +128,10 @@ def test_empty_dedicated_rehearsal_and_forward_upgrade():
                             assert connection.exec_driver_sql(
                                 "SELECT version_num FROM public.alembic_version"
                             ).scalar_one() == revision
-                            if revision in {"0004_identity", "0005_case_lifecycle", "0006_reviews", "0007_disputes", "0008_output", REVISION}:
+                            if revision in {
+                                "0004_identity", "0005_case_lifecycle", "0006_reviews", "0007_disputes",
+                                "0008_output", "0009_case_actions", REVISION,
+                            }:
                                 writable = connection.exec_driver_sql(
                                     "SELECT attname FROM pg_attribute WHERE attrelid='public.research_cases'::regclass "
                                     "AND attnum>0 AND NOT attisdropped AND "
@@ -209,7 +212,11 @@ def test_empty_dedicated_rehearsal_and_forward_upgrade():
                                     "SELECT public.rm_append_dispute(%s,%s,%s,'Synthetic disagreement',%s::uuid[])",
                                     (dispute, case_marker, owner_marker, [note_id, competing_note]),
                                 )
-                            if revision in {"0008_output", REVISION}:
+                            if revision == REVISION:
+                                assert connection.exec_driver_sql(
+                                    "SELECT id,action,request_id FROM public.rm_audit_page(1,0)"
+                                ).all() == [(audit, "case_attach", None)]
+                            if revision in {"0008_output", "0009_case_actions", REVISION}:
                                 assert connection.exec_driver_sql(
                                     "SELECT namespace FROM public.data_sources WHERE id=%s", (marker,),
                                 ).scalar_one() == "synthetic-upgrade-marker"
