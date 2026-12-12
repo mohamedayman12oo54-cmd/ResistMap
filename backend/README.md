@@ -1,6 +1,6 @@
 # ResistMap backend
 
-The backend runs locally on PostgreSQL 18 and Python 3.13 on Windows x64. Its 38 P0 operations cover health, session access, permitted evidence, research cases, identity diagnostics, reviews, disputes, internal reports, disclosure assessments, and descriptive analytics. Three conditional ML operations expose the disabled boundary. The 24 domain tables cover access, audit, evidence, research, identity, review, and output. Evidence ingestion runs offline. Real data, genomic findings, genuine ML, external disclosure, and non-loopback operation are disabled.
+The backend runs locally on PostgreSQL 18 and Python 3.13 on Windows x64. Its 39 P0 operations cover health, session access, permitted evidence, research cases, identity diagnostics, reviews, disputes, internal reports, disclosure assessments, descriptive analytics, and restricted audit retrieval. Three conditional ML operations expose the disabled boundary. The 24 domain tables cover access, audit, evidence, research, identity, review, and output. Evidence ingestion runs offline. Real data, genomic findings, genuine ML, external disclosure, and non-loopback operation are disabled.
 
 Run the following commands in PowerShell from `backend/`. Use the trusted installed CPython executable directly if the Python launcher has no registered installation.
 
@@ -42,7 +42,7 @@ For a running dedicated cluster initialized with the original WP-01 configuratio
 
 The command verifies the live cluster and recognized configuration, replaces its configuration atomically, and reloads it. New clusters receive the policy during initialization. PostgreSQL keeps lifecycle and other LOG-level diagnostics with terse messages and parameter logging disabled. Ordinary SQL errors stay out of the server log because PostgreSQL can include input values in the primary error message. The application logs the request ID, status, and safe code for mapped dependency errors. The disposable test suite inspects a bounded server-log interval between synthetic diagnostic markers.
 
-Each of `resistmap_dev` and the disposable `resistmap_test` has distinct migration, runtime, import, and backup credentials. The migration role owns the database and schema objects. Runtime can read access and evidence state, manage session rows within its grants, and append audit events. Runtime has no evidence mutation, DDL, role escalation, audit history update, or audit deletion. The offline importer reads evidence, appends publication and projection rows, and updates only import terminal-state columns. Its fixed audit function appends constrained import and correction events. Its operator lookup returns a UUID for an eligible selected account. Backup has restricted read access to the installed tables. PUBLIC database and schema grants are revoked.
+Each of `resistmap_dev` and the disposable `resistmap_test` has distinct migration, runtime, import, and backup credentials. The migration role owns the database and schema objects. Runtime can read access and evidence state, manage session rows within its grants, append audit events, and execute the restricted audit projection. Runtime has no evidence mutation, DDL, role escalation, audit history update, or audit deletion. The offline importer reads evidence, appends publication and projection rows, and updates only import terminal-state columns. Its fixed audit function appends constrained import and correction events. Its operator lookup returns a UUID for an eligible selected account. Backup has restricted read access to the installed tables. PUBLIC database and schema grants are revoked.
 
 Provisioning generates the runtime database credentials and independent 32-byte CSRF keys and stores them in per-profile files under the restricted `runtime\` directory. `.env.example` documents the required fields. Keep credentials files and logs local. Use the guarded migration command instead of running Alembic directly.
 
@@ -631,6 +631,59 @@ $run = '.\.venv\Scripts\python.exe'
 
 The workload prints separate one-client and five-client latency, Python CPU, working-set and pool measurements. See [WP-13 verification](../docs/evidence/WP-13-verification.md) for the measured scope and limitations.
 
+## WP-14 restricted audit retrieval
+
+The database revision is `0010_audit_read`. It adds one bounded technical read function and leaves the nine earlier migrations and the existing table grants unchanged. For an existing WP-13 installation at `0009_case_actions`, stop any manual API process. From backend, run the controller and test checks first. Only run the development backup and migration block while development is at the predecessor revision.
+
+```powershell
+$run = '.\.venv\Scripts\python.exe'
+& $run -B -m app.cli.cluster start
+if ($LASTEXITCODE) { throw 'Dedicated cluster unavailable' }
+& $run -B -m app.cli.cluster migrate --profile test
+if ($LASTEXITCODE) { throw 'Test migration failed' }
+& $run -B -m pytest -q -s --tb=short -p no:cacheprovider tests/integration/test_audit.py tests/contract/test_baseline.py tests/integration/test_research_journey.py tests/integration/test_evidence_schema.py tests/integration/test_foundation.py tests/integration/test_orm_metadata.py tests/integration/test_membership.py tests/integration/test_detach.py tests/integration/test_output_recovery.py
+if ($LASTEXITCODE) { throw 'Focused tests failed' }
+$candidate = (git rev-parse HEAD).Trim()
+$backup = & $run -B -m app.cli.evidence_backup --revision 0009_case_actions --candidate $candidate
+if ($LASTEXITCODE) { throw 'Restricted backup failed' }
+$receipt = $backup | Select-Object -Last 1 | ConvertFrom-Json
+$backupRoot = Join-Path $env:LOCALAPPDATA 'ResistMap\postgresql18\backups'
+$archive = Join-Path $backupRoot "$($receipt.archive_folder)\$($receipt.archive_name)"
+if ($receipt.archive_listing -ne 'verified' -or $receipt.candidate -ne $candidate -or
+    $receipt.revision -ne '0009_case_actions' -or
+    (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ne $receipt.sha256) {
+    throw 'Backup verification failed'
+}
+$receipt | Select-Object revision,sha256,archive_listing,candidate | ConvertTo-Json
+& $run -B -m app.cli.cluster migrate --profile dev
+if ($LASTEXITCODE) { throw 'Development migration failed' }
+```
+
+Use the existing account CLI and secure sign-in example above with an authorized technical admin. Before logout, use the same in-memory session and API base URL. No body or additional filters are allocated.
+
+```powershell
+$page = Invoke-RestMethod "$base/audit-events?limit=50&offset=0" -WebSession $jar
+$page.items | Select-Object id,actor_id,action,resource_type,resource_id,outcome,request_id,created_at
+if ($page.has_more) {
+    $next = $page.offset + $page.limit
+    Invoke-RestMethod "$base/audit-events?limit=50&offset=$next" -WebSession $jar
+}
+```
+
+The response has items, limit, offset and has_more. Limit defaults to 50 (1–100), offset to zero (0–1000000). Events sort by created_at descending then UUID descending. Each request sees a consistent snapshot. New events between page requests may move offsets. Refresh from zero for a current view.
+
+The technical projection includes only registered action and resource-type pairs. It preserves original event times, outcomes (success, denied or failed), nullable actor UUIDs and UUID-form correlation IDs. Other correlation values become null. All resource IDs are null because technical administration alone does not authorize the referenced objects. The function never returns raw metadata. New event categories require explicit projection review. A researcher receives 403 and an unauthenticated request receives 401.
+
+Reads do not create further events. Existing successful writes still commit with their audit event. Failed and denied operations retain the existing separate best-effort recording policy.
+
+[Core coverage](../docs/evidence/p0_coverage.json) records the 39 implemented P0 operations and the three disabled conditional P1 declarations. With the dedicated test database running, verify the committed snapshot using the following command. Omit `--check` only when intentionally regenerating the WP-14 evidence.
+
+```powershell
+& $run -B -m tools.p0_coverage --check
+```
+
+See [WP-14 verification](../docs/evidence/WP-14-verification.md) for migration evidence and outstanding release obligations. Archive listing and checksum verification do not exercise a restore.
+
 ## Verification
 
 ```powershell
@@ -639,7 +692,7 @@ The workload prints separate one-client and five-client latency, Python CPU, wor
 & $run -I -B -m pip_audit --strict --no-deps --disable-pip -r requirements.lock --progress-spinner off
 ```
 
-The full suite requires the provisioned disposable test database at `0009_case_actions`. It includes controlled dedicated restarts, evidence replay, the native case, lifecycle, dispute, Output and identity checkpoints, the critical research journey, and the OPS-22 review and dashboard workloads. Run it with the API port free, with no active development session on that cluster, and with the pinned fixture namespace absent from the disposable database. Tests seed and remove their own synthetic fixtures. For a DB-free run use `pytest tests/unit tests/contract` through the same Python executable. Contract tests verify semantic validity, exact canonical Git bytes, and the generated 38-P0 and three-disabled-P1 subset.
+The full suite requires the provisioned disposable test database at `0010_audit_read`. It includes controlled dedicated restarts, evidence replay, the native case, lifecycle, dispute, Output and identity checkpoints, the critical research journey, and the OPS-22 review and dashboard workloads. Run it with the API port free, with no active development session on that cluster, and with the pinned fixture namespace absent from the disposable database. Tests seed and remove their own synthetic fixtures. For a DB-free run use `pytest tests/unit tests/contract` through the same Python executable. Contract tests verify semantic validity, exact canonical Git bytes, and the generated 39-P0 and three-disabled-P1 subset.
 
 With the API port free and no active development session, the lifecycle verifier starts its own API process and briefly stops **only** the guarded ResistMap cluster. Run it separately from the suite.
 
