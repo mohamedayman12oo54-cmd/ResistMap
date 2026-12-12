@@ -1,0 +1,2389 @@
+{
+  "schema_version": "1.0",
+  "baseline": "de864c4504e74826e9cb0b1ec8bb36a9faef9070",
+  "tested_commit": "d713105d0f222a062d8aa818293e8389b12ca9e0",
+  "release": "NO-GO",
+  "planning_only": true,
+  "source_sha256_lf": {
+    "docs/resistmap/05_backend_implementation_plan/IP-04_Acceptance_Execution_Matrix.csv": "21c86754bb743aad2db60df88d3277333708b52e5bd58add146df24bddbc7d79",
+    "docs/resistmap/05_backend_implementation_plan/IP-04_Release_Gate_Register.csv": "18388b10fa22b12f3b6a4790fcb3a340282791aa39798ce340295e831a35dc84",
+    "docs/evidence/acceptance_status.csv": "82b1d67fd5f9af2dbcbad46158fb94b7bdcdee81446036be3b37f934da707cdb",
+    "docs/evidence/outstanding_obligations.json": "f249a9254e7a47c086c828dc28471bf1b6209c4e9e715f8bedacd9a615689ac2",
+    "docs/evidence/actual_coverage.json": "d2da61d0b669ab67e099e1e5fd22ad93f1688dc384a467f1495c98a6064d234b",
+    "docs/evidence/track_b/track_b_work_items.csv": "f9a5e028592b3b0a1ec94a83ca20c4ab129b56187e7db4968904b5a66cc50fba"
+  },
+  "mandatory_totals": {
+    "BLOCKED": 6,
+    "FAIL": 0,
+    "NOT_APPLICABLE_TO_DECLARED_PROFILE": 0,
+    "NOT_RUN": 0,
+    "PARTIAL": 21,
+    "PASS": 39
+  },
+  "all_totals": {
+    "BLOCKED": 8,
+    "FAIL": 0,
+    "NOT_APPLICABLE_TO_DECLARED_PROFILE": 3,
+    "NOT_RUN": 2,
+    "PARTIAL": 21,
+    "PASS": 39
+  },
+  "work_items_by_stream": {
+    "B0": 1,
+    "B1": 3,
+    "B2": 20,
+    "B3": 7,
+    "B4": 7,
+    "B5": 3
+  },
+  "obligations": [
+    {
+      "obligation_id": "D-001",
+      "origin": "WP-10",
+      "task_or_finding": "T-10.02 / F-WP10-001",
+      "disposition": "OPEN_F-WP10-001",
+      "categories": [
+        "Evidence consolidation",
+        "Independent specialized assessment"
+      ],
+      "remaining_requirement": "Specialist remediation and independent acceptance",
+      "evidence": [
+        "WP-10-verification.md",
+        "security_results.md",
+        "https://github.com/mohamedayman12oo54-cmd/ResistMap/pull/11#issuecomment-7633146600"
+      ],
+      "scenario_ids": [
+        "DB-14",
+        "API-10",
+        "OPS-04"
+      ],
+      "work_items": [
+        "B2-01",
+        "B2-02",
+        "B2-03",
+        "B5-01"
+      ]
+    },
+    {
+      "obligation_id": "D-002",
+      "origin": "WP-11",
+      "task_or_finding": "T-11.02.3",
+      "disposition": "FORMAL_S2_M3_PENDING",
+      "categories": [
+        "Ordinary functional engineering",
+        "Evidence consolidation",
+        "Independent specialized assessment",
+        "Final owner/coordinator decision"
+      ],
+      "remaining_requirement": "Specialist portions and formal S2/M3 acceptance",
+      "evidence": [
+        "WP-11-verification.md",
+        "performance.json"
+      ],
+      "scenario_ids": [
+        "DB-18",
+        "API-10",
+        "API-14",
+        "OPS-22"
+      ],
+      "work_items": [
+        "B1-01",
+        "B2-02",
+        "B2-04",
+        "B2-06",
+        "B2-07",
+        "B5-01"
+      ]
+    },
+    {
+      "obligation_id": "D-003",
+      "origin": "WP-12",
+      "task_or_finding": "T-12.03.1–3",
+      "disposition": "SPECIALIST_REVIEW_PENDING",
+      "categories": [
+        "Evidence consolidation",
+        "Independent specialized assessment"
+      ],
+      "remaining_requirement": "Remaining specialist assessment",
+      "evidence": [
+        "WP-12-verification.md",
+        "security_results.md"
+      ],
+      "scenario_ids": [
+        "API-03",
+        "API-04",
+        "API-05",
+        "API-10",
+        "API-11",
+        "DB-11",
+        "DB-13",
+        "OPS-09",
+        "OPS-10",
+        "OPS-25"
+      ],
+      "work_items": [
+        "B1-03",
+        "B2-02",
+        "B2-08",
+        "B2-09",
+        "B2-10",
+        "B2-11",
+        "B2-15",
+        "B5-02"
+      ]
+    },
+    {
+      "obligation_id": "D-004",
+      "origin": "WP-13",
+      "task_or_finding": "T-13.03",
+      "disposition": "CONSOLIDATION_AND_REVIEW_PENDING",
+      "categories": [
+        "Ordinary functional engineering",
+        "Evidence consolidation",
+        "Independent specialized assessment"
+      ],
+      "remaining_requirement": "Specialist and consolidated acceptance",
+      "evidence": [
+        "WP-13-verification.md",
+        "performance.json"
+      ],
+      "scenario_ids": [
+        "DB-01",
+        "DB-18",
+        "API-07",
+        "API-10",
+        "API-14",
+        "OPS-22"
+      ],
+      "work_items": [
+        "B1-01",
+        "B2-02",
+        "B2-04",
+        "B2-05",
+        "B2-06",
+        "B2-07",
+        "B5-02"
+      ]
+    },
+    {
+      "obligation_id": "D-005",
+      "origin": "WP-14",
+      "task_or_finding": "T-14.01/02",
+      "disposition": "REVIEW_AND_OPS_25_PENDING",
+      "categories": [
+        "Ordinary functional engineering",
+        "Evidence consolidation",
+        "Independent specialized assessment"
+      ],
+      "remaining_requirement": "Remaining specialist assertions and OPS-25 consolidation",
+      "evidence": [
+        "WP-14-verification.md",
+        "security_results.md"
+      ],
+      "scenario_ids": [
+        "DB-19",
+        "API-21",
+        "OPS-15",
+        "OPS-26",
+        "OPS-25"
+      ],
+      "work_items": [
+        "B1-03",
+        "B2-12",
+        "B2-13",
+        "B2-14",
+        "B2-15",
+        "B2-16",
+        "B5-02"
+      ]
+    },
+    {
+      "obligation_id": "D-006",
+      "origin": "WP-15",
+      "task_or_finding": "T-15.03.1–4 / T-15.04.1",
+      "disposition": "ACCEPTED_ORIGINAL_ENGINEERING_SCOPE",
+      "categories": [
+        "Already accepted evidence"
+      ],
+      "remaining_requirement": "None within the accepted original engineering scope. D-008 and D-012 remain separate.",
+      "evidence": [
+        "WP-15-verification.md",
+        "recovery.md",
+        "WP-15-A1-integration-reconciliation.md"
+      ],
+      "scenario_ids": [
+        "DB-15",
+        "OPS-16",
+        "OPS-17",
+        "OPS-22",
+        "OPS-27"
+      ],
+      "work_items": [
+        "B0-01",
+        "B1-01",
+        "B2-07",
+        "B2-17"
+      ]
+    },
+    {
+      "obligation_id": "D-007",
+      "origin": "WP-15",
+      "task_or_finding": "T-15.02.2–3",
+      "disposition": "BLOCKED",
+      "categories": [
+        "Ordinary functional engineering",
+        "Independent specialized assessment",
+        "ML boundary engineering prerequisite"
+      ],
+      "remaining_requirement": "Shared orchestration, isolation, cleanup, concurrent rechecks and real SQL oracle",
+      "evidence": [
+        "WP-15-verification.md",
+        "ml_boundary_results.md"
+      ],
+      "scenario_ids": [
+        "DB-16",
+        "API-16",
+        "API-17",
+        "API-18",
+        "OPS-19",
+        "OPS-20"
+      ],
+      "work_items": [
+        "B3-00",
+        "B3-01",
+        "B3-02",
+        "B3-03",
+        "B3-04",
+        "B3-05",
+        "B3-06"
+      ]
+    },
+    {
+      "obligation_id": "D-008",
+      "origin": "WP-15",
+      "task_or_finding": "T-15.03.4",
+      "disposition": "SPECIALIST_REVIEW_PENDING",
+      "categories": [
+        "Independent specialized assessment"
+      ],
+      "remaining_requirement": "Dated advisory and repository scan, review relevant high or critical results",
+      "evidence": [
+        "WP-15-verification.md",
+        "security_results.md"
+      ],
+      "scenario_ids": [
+        "OPS-27"
+      ],
+      "work_items": [
+        "B2-17"
+      ]
+    },
+    {
+      "obligation_id": "D-009",
+      "origin": "WP-15",
+      "task_or_finding": "T-15.04.2",
+      "disposition": "CORE_PARTIAL_FRONTEND_BLOCKED",
+      "categories": [
+        "Ordinary functional engineering",
+        "Evidence consolidation",
+        "Actual frontend dependency"
+      ],
+      "remaining_requirement": "Consumer reconciliation and traces including ingress",
+      "evidence": [
+        "WP-15-verification.md",
+        "consumer_reconciliation.md"
+      ],
+      "scenario_ids": [
+        "API-22",
+        "OPS-23",
+        "OPS-11"
+      ],
+      "work_items": [
+        "B1-02",
+        "B4-01",
+        "B4-02"
+      ]
+    },
+    {
+      "obligation_id": "D-010",
+      "origin": "WP-15",
+      "task_or_finding": "T-15.04.3",
+      "disposition": "STUDIES_NOT_RUN",
+      "categories": [
+        "Scientific or governance dependency"
+      ],
+      "remaining_requirement": "Matched workflow, costs, comprehension and domain acceptance. Preserve all twelve authority gates",
+      "evidence": [
+        "WP-15-verification.md",
+        "release_report.md"
+      ],
+      "scenario_ids": [
+        "OPS-28",
+        "OPS-29"
+      ],
+      "work_items": [
+        "B4-03",
+        "B4-04"
+      ]
+    },
+    {
+      "obligation_id": "D-011",
+      "origin": "WP-15",
+      "task_or_finding": "T-15.02.1 / T-15.04.1",
+      "disposition": "REVIEW_PENDING",
+      "categories": [
+        "Evidence consolidation",
+        "Independent specialized assessment"
+      ],
+      "remaining_requirement": "Rights and counts, actor-specific correction restrictions and configuration review",
+      "evidence": [
+        "WP-15-verification.md",
+        "security_results.md"
+      ],
+      "scenario_ids": [
+        "DB-09",
+        "OPS-03",
+        "OPS-24"
+      ],
+      "work_items": [
+        "B2-18",
+        "B2-19",
+        "B2-20"
+      ]
+    },
+    {
+      "obligation_id": "D-012",
+      "origin": "WP-15",
+      "task_or_finding": "T-15.04.4",
+      "disposition": "INTEGRATION_ACCEPTED_FINAL_DECISION_OUTSTANDING",
+      "categories": [
+        "Evidence consolidation",
+        "Final owner/coordinator decision",
+        "Already accepted evidence"
+      ],
+      "remaining_requirement": "Consolidated independent gate review and explicit final owner release decision",
+      "evidence": [
+        "WP-15-verification.md",
+        "release_report.md",
+        "WP-15-A1-integration-reconciliation.md",
+        "WP-15-A1-acceptance.md"
+      ],
+      "scenario_ids": [
+        "DB-01",
+        "DB-02",
+        "DB-03",
+        "DB-04",
+        "DB-05",
+        "DB-06",
+        "DB-07",
+        "DB-08",
+        "DB-09",
+        "DB-10",
+        "DB-11",
+        "DB-12",
+        "DB-13",
+        "DB-14",
+        "DB-15",
+        "DB-16",
+        "DB-17",
+        "DB-18",
+        "DB-19",
+        "DB-20",
+        "API-01",
+        "API-02",
+        "API-03",
+        "API-04",
+        "API-05",
+        "API-06",
+        "API-07",
+        "API-08",
+        "API-09",
+        "API-10",
+        "API-11",
+        "API-12",
+        "API-13",
+        "API-14",
+        "API-15",
+        "API-16",
+        "API-17",
+        "API-18",
+        "API-19",
+        "API-20",
+        "API-21",
+        "API-22",
+        "API-23",
+        "API-24",
+        "OPS-01",
+        "OPS-02",
+        "OPS-03",
+        "OPS-04",
+        "OPS-05",
+        "OPS-06",
+        "OPS-07",
+        "OPS-08",
+        "OPS-09",
+        "OPS-10",
+        "OPS-11",
+        "OPS-12",
+        "OPS-13",
+        "OPS-14",
+        "OPS-15",
+        "OPS-16",
+        "OPS-17",
+        "OPS-18",
+        "OPS-19",
+        "OPS-20",
+        "OPS-21",
+        "OPS-22",
+        "OPS-23",
+        "OPS-24",
+        "OPS-25",
+        "OPS-26",
+        "OPS-27",
+        "OPS-28",
+        "OPS-29"
+      ],
+      "work_items": [
+        "B0-01",
+        "B5-01",
+        "B5-02",
+        "B5-03"
+      ]
+    },
+    {
+      "obligation_id": "D-013",
+      "origin": "WP-15",
+      "task_or_finding": "T-15.04.3",
+      "disposition": "EXTENSION_DISABLED",
+      "categories": [
+        "Scientific or governance dependency",
+        "Genuine ML extension prerequisite"
+      ],
+      "remaining_requirement": "Separate approvals, provenance, compatibility and golden verification before extension",
+      "evidence": [
+        "WP-15-verification.md",
+        "ml_boundary_results.md"
+      ],
+      "scenario_ids": [
+        "DB-17",
+        "API-19",
+        "OPS-21"
+      ],
+      "work_items": [
+        "B4-05",
+        "B4-06",
+        "B4-07"
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario_id": "DB-01",
+      "original_task_mapping": "T-03.03;T-04.01;T-06.03;T-13.01",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PASS",
+      "evidence_reference": [
+        "test_results.xml"
+      ],
+      "inherited_evidence": "WP-03-verification.md;WP-04-verification.md;WP-06-verification.md;WP-13-verification.md",
+      "current_evidence": "backend/tests/integration/test_import.py;backend/tests/integration/test_identifier_search.py",
+      "demonstrated": "Exact text round-trip and repeated occurrences in SQL and HTTP",
+      "remaining_requirement": "",
+      "obligation_ids": [
+        "D-004"
+      ],
+      "primary_work_item": null,
+      "final_review": "B5-03",
+      "release_impact": "Pending coordinator review",
+      "workstream": "B5",
+      "approval_required": "Retain evidence for final coordinator review"
+    },
+    {
+      "scenario_id": "DB-02",
+      "original_task_mapping": "T-03.01;T-03.03",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PASS",
+      "evidence_reference": [
+        "test_results.xml"
+      ],
+      "inherited_evidence": "WP-03-verification.md",
+      "current_evidence": "backend/tests/integration/test_import.py",
+      "demonstrated": "Replay preserved ordinals, digests, projections and repeated rows",
+      "remaining_requirement": "",
+      "obligation_ids": [],
+      "primary_work_item": null,
+      "final_review": "B5-03",
+      "release_impact": "Pending coordinator review",
+      "workstream": "B5",
+      "approval_required": "Retain evidence for final coordinator review"
+    },
+    {
+      "scenario_id": "DB-03",
+      "original_task_mapping": "T-03.03",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PASS",
+      "evidence_reference": [
+        "test_results.xml"
+      ],
+      "inherited_evidence": "WP-03-verification.md",
+      "current_evidence": "backend/tests/integration/test_import.py",
+      "demonstrated": "Conflicting digest rejected with published records unchanged",
+      "remaining_requirement": "",
+      "obligation_ids": [],
+      "primary_work_item": null,
+      "final_review": "B5-03",
+      "release_impact": "Pending coordinator review",
+      "workstream": "B5",
+      "approval_required": "Retain evidence for final coordinator review"
+    },
+    {
+      "scenario_id": "DB-04",
+      "original_task_mapping": "T-03.03",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PASS",
+      "evidence_reference": [
+        "test_results.xml"
+      ],
+      "inherited_evidence": "WP-03-verification.md",
+      "current_evidence": "backend/tests/integration/test_import.py",
+      "demonstrated": "Independent session saw no partial publication on injected failure",
+      "remaining_requirement": "",
+      "obligation_ids": [],
+      "primary_work_item": null,
+      "final_review": "B5-03",
+      "release_impact": "Pending coordinator review",
+      "workstream": "B5",
+      "approval_required": "Retain evidence for final coordinator review"
+    },
+    {
+      "scenario_id": "DB-05",
+      "original_task_mapping": "T-03.03;T-04.01",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PASS",
+      "evidence_reference": [
+        "test_results.xml"
+      ],
+      "inherited_evidence": "WP-03-verification.md;WP-04-verification.md",
+      "current_evidence": "backend/tests/integration/test_import.py;backend/tests/integration/test_evidence_reads.py",
+      "demonstrated": "Raw censored and compound expressions retained without inferred classification",
+      "remaining_requirement": "",
+      "obligation_ids": [],
+      "primary_work_item": null,
+      "final_review": "B5-03",
+      "release_impact": "Pending coordinator review",
+      "workstream": "B5",
+      "approval_required": "Retain evidence for final coordinator review"
+    },
+    {
+      "scenario_id": "DB-06",
+      "original_task_mapping": "T-03.03",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PASS",
+      "evidence_reference": [
+        "test_results.xml"
+      ],
+      "inherited_evidence": "WP-03-verification.md",
+      "current_evidence": "backend/tests/integration/test_import.py;backend/tests/integration/test_evidence_reads.py;backend/tests/integration/test_distributions.py",
+      "demonstrated": "Null, blank and literal markers preserved with source denominators",
+      "remaining_requirement": "",
+      "obligation_ids": [],
+      "primary_work_item": null,
+      "final_review": "B5-03",
+      "release_impact": "Pending coordinator review",
+      "workstream": "B5",
+      "approval_required": "Retain evidence for final coordinator review"
+    },
+    {
+      "scenario_id": "DB-07",
+      "original_task_mapping": "T-06.01;T-06.02;T-06.03",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PASS",
+      "evidence_reference": [
+        "test_results.xml"
+      ],
+      "inherited_evidence": "WP-06-verification.md",
+      "current_evidence": "backend/tests/integration/test_identity.py;backend/tests/integration/test_identity_checkpoint.py",
+      "demonstrated": "Collision, no match and unavailable scope remained distinct",
+      "remaining_requirement": "",
+      "obligation_ids": [],
+      "primary_work_item": null,
+      "final_review": "B5-03",
+      "release_impact": "Pending coordinator review",
+      "workstream": "B5",
+      "approval_required": "Retain evidence for final coordinator review"
+    },
+    {
+      "scenario_id": "DB-08",
+      "original_task_mapping": "T-06.01;T-06.02;T-08.02",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PASS",
+      "evidence_reference": [
+        "test_results.xml"
+      ],
+      "inherited_evidence": "WP-06-verification.md;WP-08-verification.md",
+      "current_evidence": "backend/tests/integration/test_reviews.py;backend/tests/integration/test_identity_schema.py",
+      "demonstrated": "Live candidates did not establish verified comparability",
+      "remaining_requirement": "",
+      "obligation_ids": [],
+      "primary_work_item": null,
+      "final_review": "B5-03",
+      "release_impact": "Pending coordinator review",
+      "workstream": "B5",
+      "approval_required": "Retain evidence for final coordinator review"
+    },
+    {
+      "scenario_id": "DB-09",
+      "original_task_mapping": "T-03.02;T-04.03",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PARTIAL",
+      "evidence_reference": [
+        "test_results.xml",
+        "security_results.md"
+      ],
+      "inherited_evidence": "WP-03-verification.md;WP-04-verification.md",
+      "current_evidence": "backend/tests/integration/test_source_rights.py;backend/tests/integration/test_evidence_reads.py;backend/tests/integration/test_reports.py;backend/tests/integration/test_overview.py",
+      "demonstrated": "Importer, restricted lists and summary checks ran",
+      "remaining_requirement": "Complete cross-surface authorization and counts review including reports",
+      "obligation_ids": [
+        "D-011"
+      ],
+      "primary_work_item": "B2-18",
+      "final_review": "B5-03",
+      "release_impact": "Blocks RG-05",
+      "workstream": "B2",
+      "responsible_role": "Authorized independent specialist",
+      "expected_artifacts": "DB-09 Combined source access opinion",
+      "completion_criteria": "Independent acceptance of combined source access opinion against DB-09 in IP-04 with dated evidence and no unresolved applicable assertion",
+      "approval_required": "Separate scope authorization, independent specialist signoff and coordinator acceptance",
+      "dependencies": [
+        "B0-01"
+      ],
+      "prerequisites": [
+        "Authorized review"
+      ]
+    },
+    {
+      "scenario_id": "DB-10",
+      "original_task_mapping": "T-05.01;T-08.01;T-08.02;T-09.01",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PASS",
+      "evidence_reference": [
+        "test_results.xml"
+      ],
+      "inherited_evidence": "WP-05-verification.md;WP-08-verification.md;WP-09-verification.md",
+      "current_evidence": "backend/tests/integration/test_review_schema.py;backend/tests/integration/test_dispute_schema.py;backend/tests/integration/test_disputes.py",
+      "demonstrated": "Composite reference violations rolled back, same-case history retained",
+      "remaining_requirement": "",
+      "obligation_ids": [],
+      "primary_work_item": null,
+      "final_review": "B5-03",
+      "release_impact": "Pending coordinator review",
+      "workstream": "B5",
+      "approval_required": "Retain evidence for final coordinator review"
+    },
+    {
+      "scenario_id": "DB-11",
+      "original_task_mapping": "T-05.03;T-05.04;T-07.01;T-12.02",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PASS",
+      "evidence_reference": [
+        "test_results.xml"
+      ],
+      "inherited_evidence": "WP-05-verification.md;WP-07-verification.md;WP-12-verification.md",
+      "current_evidence": "backend/tests/integration/test_detach.py;backend/tests/integration/test_case_concurrency.py;backend/tests/integration/test_case_lifecycle_concurrency.py;backend/tests/integration/test_membership.py",
+      "demonstrated": "Overlapping writers gave one committed change and one stale response",
+      "remaining_requirement": "",
+      "obligation_ids": [
+        "D-003"
+      ],
+      "primary_work_item": null,
+      "final_review": "B5-03",
+      "release_impact": "Pending coordinator review",
+      "workstream": "B5",
+      "approval_required": "Retain evidence for final coordinator review"
+    },
+    {
+      "scenario_id": "DB-12",
+      "original_task_mapping": "T-08.01;T-08.02;T-09.01",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PASS",
+      "evidence_reference": [
+        "test_results.xml"
+      ],
+      "inherited_evidence": "WP-08-verification.md;WP-09-verification.md",
+      "current_evidence": "backend/tests/integration/test_reviews.py;backend/tests/integration/test_disputes.py;backend/tests/integration/test_research_journey.py",
+      "demonstrated": "Three attributed versions and dispute references survived reread",
+      "remaining_requirement": "",
+      "obligation_ids": [],
+      "primary_work_item": null,
+      "final_review": "B5-03",
+      "release_impact": "Pending coordinator review",
+      "workstream": "B5",
+      "approval_required": "Retain evidence for final coordinator review"
+    },
+    {
+      "scenario_id": "DB-13",
+      "original_task_mapping": "T-03.01;T-03.04;T-10.02;T-12.02",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PASS",
+      "evidence_reference": [
+        "test_results.xml"
+      ],
+      "inherited_evidence": "WP-03-verification.md;WP-10-verification.md;WP-12-verification.md",
+      "current_evidence": "backend/tests/integration/test_import.py;backend/tests/integration/test_reports.py;backend/tests/integration/test_detach.py;backend/tests/integration/test_evidence_schema.py",
+      "demonstrated": "Historical correction references and report digest retained, raw update grant checks ran",
+      "remaining_requirement": "",
+      "obligation_ids": [
+        "D-003"
+      ],
+      "primary_work_item": null,
+      "final_review": "B5-03",
+      "release_impact": "Pending coordinator review",
+      "workstream": "B5",
+      "approval_required": "Retain evidence for final coordinator review"
+    },
+    {
+      "scenario_id": "DB-14",
+      "original_task_mapping": "T-10.01;T-10.02;T-10.03",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PARTIAL",
+      "evidence_reference": [
+        "test_results.xml",
+        "security_results.md"
+      ],
+      "inherited_evidence": "WP-10-verification.md;WP-11-verification.md;WP-12-verification.md;WP-13-verification.md;WP-14-verification.md",
+      "current_evidence": "backend/tests/integration/test_reports.py;backend/tests/integration/test_research_journey.py",
+      "demonstrated": "Revoke and restore hid then returned the original snapshot",
+      "remaining_requirement": "D-001 independent resolution and affected retest",
+      "obligation_ids": [
+        "D-001"
+      ],
+      "primary_work_item": "B2-01",
+      "final_review": "B5-03",
+      "release_impact": "Blocks RG-03, RG-04 and RG-05",
+      "workstream": "B2",
+      "responsible_role": "Authorized independent specialist",
+      "expected_artifacts": "DB-14 Independent F-WP10-001 report-scope disposition",
+      "completion_criteria": "Independent acceptance of independent f-wp10-001 report-scope disposition against DB-14 in IP-04 with dated evidence and no unresolved applicable assertion",
+      "approval_required": "Separate scope authorization, independent specialist signoff and coordinator acceptance of F-WP10-001 after separately authorized resolution",
+      "dependencies": [
+        "B0-01"
+      ],
+      "prerequisites": [
+        "Authorized specialist and coordinator"
+      ]
+    },
+    {
+      "scenario_id": "DB-15",
+      "original_task_mapping": "T-01.02;T-01.04;T-15.01;T-15.03",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PASS",
+      "evidence_reference": [
+        "test_results.xml",
+        "recovery.md"
+      ],
+      "inherited_evidence": "WP-01-verification.md",
+      "current_evidence": "backend/tests/integration/test_evidence_schema.py;backend/tests/integration/test_research_journey.py;backend/tests/integration/recovery_wp15.py",
+      "demonstrated": "Empty migration, restart and separate restore, schema and session comparison",
+      "remaining_requirement": "",
+      "obligation_ids": [
+        "D-006"
+      ],
+      "primary_work_item": null,
+      "final_review": "B5-03",
+      "release_impact": "Pending coordinator review",
+      "workstream": "B5",
+      "approval_required": "Retain evidence for final coordinator review"
+    },
+    {
+      "scenario_id": "DB-16",
+      "original_task_mapping": "T-15.02;T-16.02;T-16.03",
+      "applicability": "CORE_ML_BOUNDARY",
+      "release_requirement": "M5 mandatory",
+      "current_status": "BLOCKED",
+      "evidence_reference": [
+        "test_results.xml",
+        "ml_boundary_results.md"
+      ],
+      "inherited_evidence": "WP-02-verification.md",
+      "current_evidence": "backend/tests/integration/test_capabilities.py",
+      "demonstrated": "No optional tables or genuine execution in Core",
+      "remaining_requirement": "Isolated optional schema and shared timeout persistence oracle",
+      "obligation_ids": [
+        "D-007"
+      ],
+      "primary_work_item": "B3-01",
+      "final_review": "B5-03",
+      "release_impact": "Blocks RG-05",
+      "workstream": "B3",
+      "responsible_role": "Authorized synthetic boundary engineering team",
+      "expected_artifacts": "DB-16 Separate Core and isolated database outcome record",
+      "completion_criteria": "Independent acceptance of separate core and isolated database outcome record against DB-16 in IP-04 with dated evidence and no unresolved applicable assertion",
+      "approval_required": "Separate authorization, independent specialist evidence and coordinator acceptance",
+      "dependencies": [
+        "B3-00"
+      ],
+      "prerequisites": [
+        "Separate test schema authorization and specialist assessment",
+        "Shared synthetic application path and separately approved isolated persistence fixture"
+      ]
+    },
+    {
+      "scenario_id": "DB-17",
+      "original_task_mapping": "T-16.03;T-16.04",
+      "applicability": "GENUINE_ML",
+      "release_requirement": "Independent extension gate",
+      "current_status": "NOT_APPLICABLE_TO_DECLARED_PROFILE",
+      "evidence_reference": [
+        "ml_boundary_results.md"
+      ],
+      "inherited_evidence": "WP-15 applicability review",
+      "current_evidence": "No execution",
+      "demonstrated": "Genuine artifact and optional persistence disabled",
+      "remaining_requirement": "Genuine ML disabled. Separate extension approval and golden evidence required",
+      "obligation_ids": [
+        "D-013"
+      ],
+      "primary_work_item": "B4-05",
+      "final_review": "B5-03",
+      "release_impact": "RG-07 extension only",
+      "workstream": "B4",
+      "responsible_role": "Future extension owner",
+      "expected_artifacts": "DB-17 Future gated persistence evidence",
+      "completion_criteria": "Independent acceptance of future gated persistence evidence against DB-17 in IP-04 with dated evidence and no unresolved applicable assertion",
+      "approval_required": "Accepted WP-15 plus separate WP-16 authorization and independent trust, rights, runtime and scientific approvals",
+      "dependencies": [
+        "B5-03"
+      ],
+      "prerequisites": [
+        "Owner and scientific approval"
+      ]
+    },
+    {
+      "scenario_id": "DB-18",
+      "original_task_mapping": "T-04.01;T-04.03;T-11.01;T-11.02;T-13.02;T-15.03",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PARTIAL",
+      "evidence_reference": [
+        "test_results.xml",
+        "security_results.md"
+      ],
+      "inherited_evidence": "WP-04-verification.md;WP-11-verification.md;WP-13-verification.md",
+      "current_evidence": "backend/tests/integration/test_overview.py;backend/tests/integration/test_identifier_search.py;backend/tests/integration/test_distributions.py",
+      "demonstrated": "Independent totals, snapshot and page checks ran",
+      "remaining_requirement": "D-002 and D-004 consolidated rights and tied-order acceptance",
+      "obligation_ids": [
+        "D-002",
+        "D-004"
+      ],
+      "primary_work_item": "B2-04",
+      "final_review": "B5-03",
+      "release_impact": "Blocks RG-05",
+      "workstream": "B2",
+      "responsible_role": "Authorized independent specialist",
+      "expected_artifacts": "DB-18 Combined denominator and ordering opinion",
+      "completion_criteria": "Independent acceptance of combined denominator and ordering opinion against DB-18 in IP-04 with dated evidence and no unresolved applicable assertion",
+      "approval_required": "Separate scope authorization, independent specialist signoff and coordinator acceptance",
+      "dependencies": [
+        "B1-01"
+      ],
+      "prerequisites": [
+        "Coordinator and owner after D-001",
+        "Coordinator and specialist"
+      ]
+    },
+    {
+      "scenario_id": "DB-19",
+      "original_task_mapping": "T-01.03;T-14.01",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PARTIAL",
+      "evidence_reference": [
+        "test_results.xml",
+        "security_results.md"
+      ],
+      "inherited_evidence": "WP-01-verification.md;WP-14-verification.md",
+      "current_evidence": "backend/tests/integration/test_audit.py;backend/tests/integration/test_http_guards.py",
+      "demonstrated": "Restricted event projection and correlation assertions ran",
+      "remaining_requirement": "D-005 independent log and audit assessment",
+      "obligation_ids": [
+        "D-005"
+      ],
+      "primary_work_item": "B2-12",
+      "final_review": "B5-03",
+      "release_impact": "Blocks RG-05",
+      "workstream": "B2",
+      "responsible_role": "Authorized independent specialist",
+      "expected_artifacts": "DB-19 Stored-event assessment",
+      "completion_criteria": "Independent acceptance of stored-event assessment against DB-19 in IP-04 with dated evidence and no unresolved applicable assertion",
+      "approval_required": "Separate scope authorization, independent specialist signoff and coordinator acceptance",
+      "dependencies": [
+        "B0-01"
+      ],
+      "prerequisites": [
+        "Coordinator and specialist"
+      ]
+    },
+    {
+      "scenario_id": "DB-20",
+      "original_task_mapping": "T-02.03;T-03.02",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PASS",
+      "evidence_reference": [
+        "test_results.xml"
+      ],
+      "inherited_evidence": "WP-02-verification.md;WP-03-verification.md",
+      "current_evidence": "backend/tests/unit/test_config.py;backend/tests/integration/test_source_rights.py;backend/tests/integration/test_capabilities.py",
+      "demonstrated": "Synthetic-only registration and disabled capabilities enforced",
+      "remaining_requirement": "",
+      "obligation_ids": [],
+      "primary_work_item": null,
+      "final_review": "B5-03",
+      "release_impact": "Pending coordinator review",
+      "workstream": "B5",
+      "approval_required": "Retain evidence for final coordinator review"
+    },
+    {
+      "scenario_id": "API-01",
+      "original_task_mapping": "T-02.01",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PASS",
+      "evidence_reference": [
+        "test_results.xml"
+      ],
+      "inherited_evidence": "WP-02-verification.md",
+      "current_evidence": "backend/tests/integration/test_sessions.py",
+      "demonstrated": "HTTP login, session lifecycle and cookie checks reran",
+      "remaining_requirement": "",
+      "obligation_ids": [],
+      "primary_work_item": null,
+      "final_review": "B5-03",
+      "release_impact": "Pending coordinator review",
+      "workstream": "B5",
+      "approval_required": "Retain evidence for final coordinator review"
+    },
+    {
+      "scenario_id": "API-02",
+      "original_task_mapping": "T-02.02",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PASS",
+      "evidence_reference": [
+        "test_results.xml"
+      ],
+      "inherited_evidence": "WP-02-verification.md",
+      "current_evidence": "backend/tests/integration/test_http_guards.py;backend/tests/integration/test_sessions.py",
+      "demonstrated": "Origin and session-bound request checks with valid controls reran",
+      "remaining_requirement": "",
+      "obligation_ids": [],
+      "primary_work_item": null,
+      "final_review": "B5-03",
+      "release_impact": "Pending coordinator review",
+      "workstream": "B5",
+      "approval_required": "Retain evidence for final coordinator review"
+    },
+    {
+      "scenario_id": "API-03",
+      "original_task_mapping": "T-05.01;T-05.02;T-05.04;T-12.01",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PARTIAL",
+      "evidence_reference": [
+        "test_results.xml",
+        "security_results.md"
+      ],
+      "inherited_evidence": "WP-05-verification.md;WP-12-verification.md",
+      "current_evidence": "backend/tests/integration/test_membership.py;backend/tests/integration/test_research_cases.py",
+      "demonstrated": "Case role matrix and owner controls ran",
+      "remaining_requirement": "D-003 specialized membership assessment",
+      "obligation_ids": [
+        "D-003"
+      ],
+      "primary_work_item": "B2-08",
+      "final_review": "B5-03",
+      "release_impact": "Blocks RG-05",
+      "workstream": "B2",
+      "responsible_role": "Authorized independent specialist",
+      "expected_artifacts": "API-03 Role-scope decision",
+      "completion_criteria": "Independent acceptance of role-scope decision against API-03 in IP-04 with dated evidence and no unresolved applicable assertion",
+      "approval_required": "Separate scope authorization, independent specialist signoff and coordinator acceptance",
+      "dependencies": [
+        "B0-01"
+      ],
+      "prerequisites": [
+        "Authorized specialist review"
+      ]
+    },
+    {
+      "scenario_id": "API-04",
+      "original_task_mapping": "T-05.01;T-05.02;T-05.04;T-08.02;T-09.02;T-12.01;T-12.02",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PARTIAL",
+      "evidence_reference": [
+        "test_results.xml",
+        "security_results.md"
+      ],
+      "inherited_evidence": "WP-05-verification.md;WP-08-verification.md;WP-09-verification.md;WP-12-verification.md",
+      "current_evidence": "backend/tests/integration/test_membership.py;backend/tests/integration/test_detach.py;backend/tests/integration/test_disputes.py",
+      "demonstrated": "Nested foreign ID and scope checks ran",
+      "remaining_requirement": "D-003 specialized nested resource assessment",
+      "obligation_ids": [
+        "D-003"
+      ],
+      "primary_work_item": "B2-09",
+      "final_review": "B5-03",
+      "release_impact": "Blocks RG-05",
+      "workstream": "B2",
+      "responsible_role": "Authorized independent specialist",
+      "expected_artifacts": "API-04 Nested scope opinion",
+      "completion_criteria": "Independent acceptance of nested scope opinion against API-04 in IP-04 with dated evidence and no unresolved applicable assertion",
+      "approval_required": "Separate scope authorization, independent specialist signoff and coordinator acceptance",
+      "dependencies": [
+        "B0-01"
+      ],
+      "prerequisites": [
+        "Authorized specialist review"
+      ]
+    },
+    {
+      "scenario_id": "API-05",
+      "original_task_mapping": "T-05.03;T-05.04;T-07.01;T-08.02;T-09.02;T-12.01;T-12.02",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PARTIAL",
+      "evidence_reference": [
+        "test_results.xml",
+        "security_results.md"
+      ],
+      "inherited_evidence": "WP-05-verification.md;WP-07-verification.md;WP-08-verification.md;WP-09-verification.md;WP-12-verification.md",
+      "current_evidence": "backend/tests/integration/test_membership.py;backend/tests/integration/test_detach.py;backend/tests/integration/test_reports.py",
+      "demonstrated": "Precondition, stale version and unchanged report ETag checks ran",
+      "remaining_requirement": "D-003 remaining mutation verification",
+      "obligation_ids": [
+        "D-003"
+      ],
+      "primary_work_item": "B2-10",
+      "final_review": "B5-03",
+      "release_impact": "Blocks RG-05",
+      "workstream": "B2",
+      "responsible_role": "Authorized independent specialist",
+      "expected_artifacts": "API-05 Mutation coverage decision",
+      "completion_criteria": "Independent acceptance of mutation coverage decision against API-05 in IP-04 with dated evidence and no unresolved applicable assertion",
+      "approval_required": "Separate scope authorization, independent specialist signoff and coordinator acceptance",
+      "dependencies": [
+        "B0-01"
+      ],
+      "prerequisites": [
+        "Authorized specialist review"
+      ]
+    },
+    {
+      "scenario_id": "API-06",
+      "original_task_mapping": "T-02.02;T-04.02;T-15.01",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PASS",
+      "evidence_reference": [
+        "test_results.xml",
+        "contract_diff.json"
+      ],
+      "inherited_evidence": "WP-02-verification.md;WP-04-verification.md",
+      "current_evidence": "backend/tests/unit/test_access_guards.py;backend/tests/integration/test_evidence_transport.py;backend/tests/integration/test_capabilities.py;backend/tests/contract/test_baseline.py",
+      "demonstrated": "Unknown fields, UUID and type errors returned 422, normalized contracts matched",
+      "remaining_requirement": "",
+      "obligation_ids": [],
+      "primary_work_item": null,
+      "final_review": "B5-03",
+      "release_impact": "Pending coordinator review",
+      "workstream": "B5",
+      "approval_required": "Retain evidence for final coordinator review"
+    },
+    {
+      "scenario_id": "API-07",
+      "original_task_mapping": "T-03.03;T-04.01;T-13.01",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PARTIAL",
+      "evidence_reference": [
+        "test_results.xml",
+        "security_results.md"
+      ],
+      "inherited_evidence": "WP-03-verification.md;WP-04-verification.md;WP-13-verification.md",
+      "current_evidence": "backend/tests/integration/test_identifier_search.py;backend/tests/integration/test_evidence_reads.py",
+      "demonstrated": "Repeated records and opaque identifiers remained distinct",
+      "remaining_requirement": "D-004 consolidated exact-search review",
+      "obligation_ids": [
+        "D-004"
+      ],
+      "primary_work_item": "B2-05",
+      "final_review": "B5-03",
+      "release_impact": "Blocks RG-05",
+      "workstream": "B2",
+      "responsible_role": "Authorized independent specialist",
+      "expected_artifacts": "API-07 Exact-search acceptance note",
+      "completion_criteria": "Independent acceptance of exact-search acceptance note against API-07 in IP-04 with dated evidence and no unresolved applicable assertion",
+      "approval_required": "Separate scope authorization, independent specialist signoff and coordinator acceptance",
+      "dependencies": [
+        "B1-01"
+      ],
+      "prerequisites": [
+        "Coordinator and specialist"
+      ]
+    },
+    {
+      "scenario_id": "API-08",
+      "original_task_mapping": "T-03.03;T-04.01",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PASS",
+      "evidence_reference": [
+        "test_results.xml"
+      ],
+      "inherited_evidence": "WP-03-verification.md;WP-04-verification.md",
+      "current_evidence": "backend/tests/integration/test_evidence_reads.py",
+      "demonstrated": "Raw AST fields and missing representations preserved in response",
+      "remaining_requirement": "",
+      "obligation_ids": [],
+      "primary_work_item": null,
+      "final_review": "B5-03",
+      "release_impact": "Pending coordinator review",
+      "workstream": "B5",
+      "approval_required": "Retain evidence for final coordinator review"
+    },
+    {
+      "scenario_id": "API-09",
+      "original_task_mapping": "T-06.02;T-06.03",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PASS",
+      "evidence_reference": [
+        "test_results.xml"
+      ],
+      "inherited_evidence": "WP-06-verification.md",
+      "current_evidence": "backend/tests/integration/test_identity.py;backend/tests/integration/test_identity_checkpoint.py",
+      "demonstrated": "Ambiguity, inspected no match and unavailable scope verified",
+      "remaining_requirement": "",
+      "obligation_ids": [],
+      "primary_work_item": null,
+      "final_review": "B5-03",
+      "release_impact": "Pending coordinator review",
+      "workstream": "B5",
+      "approval_required": "Retain evidence for final coordinator review"
+    },
+    {
+      "scenario_id": "API-10",
+      "original_task_mapping": "T-04.01;T-04.02;T-05.03;T-07.02;T-10.02;T-11.01;T-13.03",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PARTIAL",
+      "evidence_reference": [
+        "test_results.xml",
+        "security_results.md"
+      ],
+      "inherited_evidence": "WP-04-verification.md;WP-05-verification.md;WP-07-verification.md;WP-10-verification.md;WP-11-verification.md;WP-12-verification.md;WP-13-verification.md;WP-14-verification.md",
+      "current_evidence": "backend/tests/integration/test_reports.py;backend/tests/integration/test_output_transactions.py;backend/tests/integration/test_membership.py;backend/tests/integration/test_identifier_search.py",
+      "demonstrated": "Current rights, revocation and ordinary concurrency ran",
+      "remaining_requirement": "D-001 through D-004 restricted lists, counts and concurrent scope",
+      "obligation_ids": [
+        "D-001",
+        "D-002",
+        "D-003",
+        "D-004"
+      ],
+      "primary_work_item": "B2-02",
+      "final_review": "B5-03",
+      "release_impact": "Blocks RG-03, RG-04 and RG-05",
+      "workstream": "B2",
+      "responsible_role": "Authorized independent specialist",
+      "expected_artifacts": "API-10 Joint D-001 through D-004 finding and scope review",
+      "completion_criteria": "Independent acceptance of joint d-001 through d-004 finding and scope review against API-10 in IP-04 with dated evidence and no unresolved applicable assertion",
+      "approval_required": "Separate scope authorization, independent specialist signoff and coordinator acceptance of F-WP10-001 after separately authorized resolution",
+      "dependencies": [
+        "B0-01"
+      ],
+      "prerequisites": [
+        "Authorized specialist and coordinator",
+        "Coordinator and owner after D-001",
+        "Authorized specialist review",
+        "Coordinator and specialist"
+      ]
+    },
+    {
+      "scenario_id": "API-11",
+      "original_task_mapping": "T-05.02;T-05.03;T-05.04;T-08.02;T-09.02;T-10.02;T-12.02",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PASS",
+      "evidence_reference": [
+        "test_results.xml"
+      ],
+      "inherited_evidence": "WP-05-verification.md;WP-08-verification.md;WP-09-verification.md;WP-10-verification.md;WP-12-verification.md",
+      "current_evidence": "backend/tests/integration/test_detach.py;backend/tests/integration/test_membership.py;backend/tests/integration/test_case_evidence.py;backend/tests/integration/test_review_transactions.py;backend/tests/integration/test_dispute_transactions.py;backend/tests/integration/test_output_recovery.py",
+      "demonstrated": "Injected insert and audit errors rolled back parent and dependent state",
+      "remaining_requirement": "",
+      "obligation_ids": [
+        "D-003"
+      ],
+      "primary_work_item": null,
+      "final_review": "B5-03",
+      "release_impact": "Pending coordinator review",
+      "workstream": "B5",
+      "approval_required": "Retain evidence for final coordinator review"
+    },
+    {
+      "scenario_id": "API-12",
+      "original_task_mapping": "T-08.02;T-08.03;T-09.02;T-10.04",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PASS",
+      "evidence_reference": [
+        "test_results.xml"
+      ],
+      "inherited_evidence": "WP-08-verification.md;WP-09-verification.md;WP-10-verification.md",
+      "current_evidence": "backend/tests/integration/test_research_journey.py;backend/tests/integration/test_disputes.py",
+      "demonstrated": "Revision, original and dissent retained in report and history",
+      "remaining_requirement": "",
+      "obligation_ids": [],
+      "primary_work_item": null,
+      "final_review": "B5-03",
+      "release_impact": "Pending coordinator review",
+      "workstream": "B5",
+      "approval_required": "Retain evidence for final coordinator review"
+    },
+    {
+      "scenario_id": "API-13",
+      "original_task_mapping": "T-10.02;T-10.03;T-10.04",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PASS",
+      "evidence_reference": [
+        "test_results.xml"
+      ],
+      "inherited_evidence": "WP-10-verification.md",
+      "current_evidence": "backend/tests/integration/test_disclosure.py;backend/tests/integration/test_research_journey.py",
+      "demonstrated": "Denied assessment persisted without export route or version change",
+      "remaining_requirement": "",
+      "obligation_ids": [],
+      "primary_work_item": null,
+      "final_review": "B5-03",
+      "release_impact": "Pending coordinator review",
+      "workstream": "B5",
+      "approval_required": "Retain evidence for final coordinator review"
+    },
+    {
+      "scenario_id": "API-14",
+      "original_task_mapping": "T-04.01;T-04.02;T-11.01;T-13.01;T-13.02;T-13.03",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PARTIAL",
+      "evidence_reference": [
+        "test_results.xml",
+        "security_results.md"
+      ],
+      "inherited_evidence": "WP-04-verification.md;WP-11-verification.md;WP-13-verification.md",
+      "current_evidence": "backend/tests/integration/test_evidence_reads.py;backend/tests/integration/test_identifier_search.py;backend/tests/integration/test_overview.py",
+      "demonstrated": "Authorized paging and has_more checked",
+      "remaining_requirement": "D-002 and D-004 consolidated mixed-rights paging review",
+      "obligation_ids": [
+        "D-002",
+        "D-004"
+      ],
+      "primary_work_item": "B2-06",
+      "final_review": "B5-03",
+      "release_impact": "Blocks RG-05",
+      "workstream": "B2",
+      "responsible_role": "Authorized independent specialist",
+      "expected_artifacts": "API-14 Consolidated pagination assessment",
+      "completion_criteria": "Independent acceptance of consolidated pagination assessment against API-14 in IP-04 with dated evidence and no unresolved applicable assertion",
+      "approval_required": "Separate scope authorization, independent specialist signoff and coordinator acceptance",
+      "dependencies": [
+        "B1-01"
+      ],
+      "prerequisites": [
+        "Coordinator and owner after D-001",
+        "Coordinator and specialist"
+      ]
+    },
+    {
+      "scenario_id": "API-15",
+      "original_task_mapping": "T-02.03;T-15.02;T-16.02",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PASS",
+      "evidence_reference": [
+        "test_results.xml",
+        "contract_diff.json"
+      ],
+      "inherited_evidence": "WP-02-verification.md",
+      "current_evidence": "backend/tests/integration/test_capabilities.py",
+      "demonstrated": "Empty model page, disabled 503, no optional queries and ready 200",
+      "remaining_requirement": "",
+      "obligation_ids": [],
+      "primary_work_item": null,
+      "final_review": "B5-03",
+      "release_impact": "Pending coordinator review",
+      "workstream": "B5",
+      "approval_required": "Retain evidence for final coordinator review"
+    },
+    {
+      "scenario_id": "API-16",
+      "original_task_mapping": "T-15.02;T-16.02;T-16.03",
+      "applicability": "CORE_ML_BOUNDARY",
+      "release_requirement": "M5 mandatory",
+      "current_status": "BLOCKED",
+      "evidence_reference": [
+        "test_results.xml",
+        "ml_boundary_results.md"
+      ],
+      "inherited_evidence": "WP-02-verification.md",
+      "current_evidence": "backend/tests/integration/test_capabilities.py;backend/tests/unit/test_probe_wp15.py",
+      "demonstrated": "Public DTO and disabled route checks only",
+      "remaining_requirement": "Eligible orchestration with invocation counter absent",
+      "obligation_ids": [
+        "D-007"
+      ],
+      "primary_work_item": "B3-02",
+      "final_review": "B5-03",
+      "release_impact": "Blocks RG-05",
+      "workstream": "B3",
+      "responsible_role": "Authorized synthetic boundary engineering team",
+      "expected_artifacts": "API-16 Shared validation and invocation evidence",
+      "completion_criteria": "Independent acceptance of shared validation and invocation evidence against API-16 in IP-04 with dated evidence and no unresolved applicable assertion",
+      "approval_required": "Separate authorization, independent specialist evidence and coordinator acceptance",
+      "dependencies": [
+        "B3-00"
+      ],
+      "prerequisites": [
+        "Separate test schema authorization and specialist assessment",
+        "Shared synthetic application path and separately approved isolated persistence fixture"
+      ]
+    },
+    {
+      "scenario_id": "API-17",
+      "original_task_mapping": "T-15.02;T-16.03",
+      "applicability": "CORE_ML_BOUNDARY",
+      "release_requirement": "M5 mandatory",
+      "current_status": "BLOCKED",
+      "evidence_reference": [
+        "test_results.xml",
+        "ml_boundary_results.md"
+      ],
+      "inherited_evidence": "WP-02-verification.md",
+      "current_evidence": "backend/tests/unit/test_probe_wp15.py",
+      "demonstrated": "Fixed child failures observed in isolation",
+      "remaining_requirement": "Shared process adapter, HTTP mapping, tree and persistence proof absent",
+      "obligation_ids": [
+        "D-007"
+      ],
+      "primary_work_item": "B3-03",
+      "final_review": "B5-03",
+      "release_impact": "Blocks RG-05",
+      "workstream": "B3",
+      "responsible_role": "Authorized synthetic boundary engineering team",
+      "expected_artifacts": "API-17 Correlated application and persistence record",
+      "completion_criteria": "Independent acceptance of correlated application and persistence record against API-17 in IP-04 with dated evidence and no unresolved applicable assertion",
+      "approval_required": "Separate authorization, independent specialist evidence and coordinator acceptance",
+      "dependencies": [
+        "B3-00"
+      ],
+      "prerequisites": [
+        "Separate test schema authorization and specialist assessment",
+        "Shared synthetic application path and separately approved isolated persistence fixture"
+      ]
+    },
+    {
+      "scenario_id": "API-18",
+      "original_task_mapping": "T-15.02;T-16.03",
+      "applicability": "CORE_ML_BOUNDARY",
+      "release_requirement": "M5 mandatory",
+      "current_status": "BLOCKED",
+      "evidence_reference": [
+        "ml_boundary_results.md"
+      ],
+      "inherited_evidence": "WP-02-verification.md",
+      "current_evidence": "No execution",
+      "demonstrated": "No enabled orchestration",
+      "remaining_requirement": "Shared post-wait revalidation and isolated persistence absent",
+      "obligation_ids": [
+        "D-007"
+      ],
+      "primary_work_item": "B3-04",
+      "final_review": "B5-03",
+      "release_impact": "Blocks RG-05",
+      "workstream": "B3",
+      "responsible_role": "Authorized synthetic boundary engineering team",
+      "expected_artifacts": "API-18 Independent application and database consistency record",
+      "completion_criteria": "Independent acceptance of independent application and database consistency record against API-18 in IP-04 with dated evidence and no unresolved applicable assertion",
+      "approval_required": "Separate authorization, independent specialist evidence and coordinator acceptance",
+      "dependencies": [
+        "B3-00"
+      ],
+      "prerequisites": [
+        "Separate test schema authorization and specialist assessment",
+        "Shared synthetic application path and separately approved isolated persistence fixture"
+      ]
+    },
+    {
+      "scenario_id": "API-19",
+      "original_task_mapping": "T-16.03;T-16.04",
+      "applicability": "GENUINE_ML",
+      "release_requirement": "Independent extension gate",
+      "current_status": "NOT_APPLICABLE_TO_DECLARED_PROFILE",
+      "evidence_reference": [
+        "ml_boundary_results.md"
+      ],
+      "inherited_evidence": "WP-15 applicability review",
+      "current_evidence": "No execution",
+      "demonstrated": "Enabled inference outside profile",
+      "remaining_requirement": "Genuine ML disabled. Separate extension approval and golden evidence required",
+      "obligation_ids": [
+        "D-013"
+      ],
+      "primary_work_item": "B4-06",
+      "final_review": "B5-03",
+      "release_impact": "RG-07 extension only",
+      "workstream": "B4",
+      "responsible_role": "Future extension owner",
+      "expected_artifacts": "API-19 Future approved golden comparison",
+      "completion_criteria": "Independent acceptance of future approved golden comparison against API-19 in IP-04 with dated evidence and no unresolved applicable assertion",
+      "approval_required": "Accepted WP-15 plus separate WP-16 authorization and independent trust, rights, runtime and scientific approvals",
+      "dependencies": [
+        "B5-03"
+      ],
+      "prerequisites": [
+        "Owner and scientific approval"
+      ]
+    },
+    {
+      "scenario_id": "API-20",
+      "original_task_mapping": "T-03.03",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PASS",
+      "evidence_reference": [
+        "test_results.xml"
+      ],
+      "inherited_evidence": "WP-03-verification.md",
+      "current_evidence": "backend/tests/integration/test_import.py",
+      "demonstrated": "CLI receipts, exact replay, interrupted publication and reconciliation exercised",
+      "remaining_requirement": "",
+      "obligation_ids": [],
+      "primary_work_item": null,
+      "final_review": "B5-03",
+      "release_impact": "Pending coordinator review",
+      "workstream": "B5",
+      "approval_required": "Retain evidence for final coordinator review"
+    },
+    {
+      "scenario_id": "API-21",
+      "original_task_mapping": "T-01.03;T-02.04;T-14.01;T-15.02",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PARTIAL",
+      "evidence_reference": [
+        "test_results.xml",
+        "security_results.md"
+      ],
+      "inherited_evidence": "WP-01-verification.md;WP-02-verification.md;WP-14-verification.md",
+      "current_evidence": "backend/tests/integration/test_audit.py;backend/tests/integration/test_output_recovery.py",
+      "demonstrated": "Correlated errors and rollback reran",
+      "remaining_requirement": "D-005 independent error and log assessment",
+      "obligation_ids": [
+        "D-005"
+      ],
+      "primary_work_item": "B2-13",
+      "final_review": "B5-03",
+      "release_impact": "Blocks RG-05",
+      "workstream": "B2",
+      "responsible_role": "Authorized independent specialist",
+      "expected_artifacts": "API-21 Error-contract assessment",
+      "completion_criteria": "Independent acceptance of error-contract assessment against API-21 in IP-04 with dated evidence and no unresolved applicable assertion",
+      "approval_required": "Separate scope authorization, independent specialist signoff and coordinator acceptance",
+      "dependencies": [
+        "B0-01"
+      ],
+      "prerequisites": [
+        "Coordinator and specialist"
+      ]
+    },
+    {
+      "scenario_id": "API-22",
+      "original_task_mapping": "T-15.01;T-15.04",
+      "applicability": "ACTUAL_FRONTEND",
+      "release_requirement": "Integrated label only",
+      "current_status": "BLOCKED",
+      "evidence_reference": [
+        "consumer_reconciliation.md"
+      ],
+      "inherited_evidence": "WP-15 applicability review",
+      "current_evidence": "No execution",
+      "demonstrated": "No supplied frontend source",
+      "remaining_requirement": "Actual consumer revision and browser evidence",
+      "obligation_ids": [
+        "D-009"
+      ],
+      "primary_work_item": "B4-01",
+      "final_review": "B5-03",
+      "release_impact": "RG-06 integrated label only",
+      "workstream": "B4",
+      "responsible_role": "Actual frontend owner and integration QA",
+      "expected_artifacts": "API-22 Reviewed consumer contract matrix",
+      "completion_criteria": "Independent acceptance of reviewed consumer contract matrix against API-22 in IP-04 with dated evidence and no unresolved applicable assertion",
+      "approval_required": "Authorized consumer revision and independent integration signoff",
+      "dependencies": [
+        "B0-01"
+      ],
+      "prerequisites": [
+        "Consumer revision, origin and owner"
+      ]
+    },
+    {
+      "scenario_id": "API-23",
+      "original_task_mapping": "T-02.03;T-07.02",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PASS",
+      "evidence_reference": [
+        "test_results.xml",
+        "contract_diff.json"
+      ],
+      "inherited_evidence": "WP-02-verification.md;WP-07-verification.md",
+      "current_evidence": "backend/tests/unit/test_config.py;backend/tests/integration/test_capabilities.py;backend/tests/integration/test_case_eligibility.py",
+      "demonstrated": "Disabled capabilities, absent routes and demo eligibility only",
+      "remaining_requirement": "",
+      "obligation_ids": [],
+      "primary_work_item": null,
+      "final_review": "B5-03",
+      "release_impact": "Pending coordinator review",
+      "workstream": "B5",
+      "approval_required": "Retain evidence for final coordinator review"
+    },
+    {
+      "scenario_id": "API-24",
+      "original_task_mapping": "T-08.02;T-08.03",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PASS",
+      "evidence_reference": [
+        "test_results.xml"
+      ],
+      "inherited_evidence": "WP-08-verification.md",
+      "current_evidence": "backend/tests/integration/test_reviews.py",
+      "demonstrated": "Selection bounds, unsupported records and truncation behavior checked",
+      "remaining_requirement": "",
+      "obligation_ids": [],
+      "primary_work_item": null,
+      "final_review": "B5-03",
+      "release_impact": "Pending coordinator review",
+      "workstream": "B5",
+      "approval_required": "Retain evidence for final coordinator review"
+    },
+    {
+      "scenario_id": "OPS-01",
+      "original_task_mapping": "T-03.02;T-04.03;T-06.02",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PASS",
+      "evidence_reference": [
+        "test_results.xml"
+      ],
+      "inherited_evidence": "WP-03-verification.md;WP-04-verification.md;WP-06-verification.md",
+      "current_evidence": "backend/tests/integration/test_source_rights.py;backend/tests/integration/test_evidence_reads.py;backend/tests/integration/test_identity.py",
+      "demonstrated": "Denied access before artifact read and restricted reads exercised",
+      "remaining_requirement": "",
+      "obligation_ids": [],
+      "primary_work_item": null,
+      "final_review": "B5-03",
+      "release_impact": "Pending coordinator review",
+      "workstream": "B5",
+      "approval_required": "Retain evidence for final coordinator review"
+    },
+    {
+      "scenario_id": "OPS-02",
+      "original_task_mapping": "T-03.03;T-04.03;T-06.03",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PASS",
+      "evidence_reference": [
+        "test_results.xml"
+      ],
+      "inherited_evidence": "WP-03-verification.md;WP-04-verification.md;WP-06-verification.md",
+      "current_evidence": "backend/tests/integration/test_import.py;backend/tests/integration/test_evidence_reads.py;backend/tests/integration/test_identity.py",
+      "demonstrated": "Collisions, duplicates and irregular MIC representations retained",
+      "remaining_requirement": "",
+      "obligation_ids": [],
+      "primary_work_item": null,
+      "final_review": "B5-03",
+      "release_impact": "Pending coordinator review",
+      "workstream": "B5",
+      "approval_required": "Retain evidence for final coordinator review"
+    },
+    {
+      "scenario_id": "OPS-03",
+      "original_task_mapping": "T-08.03;T-09.02",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PARTIAL",
+      "evidence_reference": [
+        "test_results.xml",
+        "security_results.md"
+      ],
+      "inherited_evidence": "WP-08-verification.md;WP-09-verification.md",
+      "current_evidence": "backend/tests/integration/test_reviews.py;backend/tests/integration/test_disputes.py;backend/tests/integration/test_evidence_schema.py",
+      "demonstrated": "Competing opinions and runtime write restrictions exercised",
+      "remaining_requirement": "Consolidate both actor-specific correction attempts with independent review",
+      "obligation_ids": [
+        "D-011"
+      ],
+      "primary_work_item": "B2-19",
+      "final_review": "B5-03",
+      "release_impact": "Blocks RG-05",
+      "workstream": "B2",
+      "responsible_role": "Authorized independent specialist",
+      "expected_artifacts": "OPS-03 Actor-specific decision record",
+      "completion_criteria": "Independent acceptance of actor-specific decision record against OPS-03 in IP-04 with dated evidence and no unresolved applicable assertion",
+      "approval_required": "Separate scope authorization, independent specialist signoff and coordinator acceptance",
+      "dependencies": [
+        "B0-01"
+      ],
+      "prerequisites": [
+        "Authorized review"
+      ]
+    },
+    {
+      "scenario_id": "OPS-04",
+      "original_task_mapping": "T-10.03;T-10.04",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PARTIAL",
+      "evidence_reference": [
+        "test_results.xml",
+        "security_results.md"
+      ],
+      "inherited_evidence": "WP-10-verification.md;WP-11-verification.md;WP-12-verification.md;WP-13-verification.md;WP-14-verification.md",
+      "current_evidence": "backend/tests/integration/test_disclosure.py;backend/tests/integration/test_research_journey.py",
+      "demonstrated": "Revoked report and assessment unavailable, no export",
+      "remaining_requirement": "D-001 affected assertions remain open",
+      "obligation_ids": [
+        "D-001"
+      ],
+      "primary_work_item": "B2-03",
+      "final_review": "B5-03",
+      "release_impact": "Blocks RG-03, RG-04 and RG-05",
+      "workstream": "B2",
+      "responsible_role": "Authorized independent specialist",
+      "expected_artifacts": "OPS-04 Independent disclosure-scope disposition",
+      "completion_criteria": "Independent acceptance of independent disclosure-scope disposition against OPS-04 in IP-04 with dated evidence and no unresolved applicable assertion",
+      "approval_required": "Separate scope authorization, independent specialist signoff and coordinator acceptance of F-WP10-001 after separately authorized resolution",
+      "dependencies": [
+        "B0-01"
+      ],
+      "prerequisites": [
+        "Authorized specialist and coordinator"
+      ]
+    },
+    {
+      "scenario_id": "OPS-05",
+      "original_task_mapping": "T-03.03;T-03.04",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PASS",
+      "evidence_reference": [
+        "test_results.xml"
+      ],
+      "inherited_evidence": "WP-03-verification.md",
+      "current_evidence": "backend/tests/integration/test_import.py;backend/tests/integration/test_reports.py",
+      "demonstrated": "Replay, conflict and correction provenance with immutable report checked",
+      "remaining_requirement": "",
+      "obligation_ids": [],
+      "primary_work_item": null,
+      "final_review": "B5-03",
+      "release_impact": "Pending coordinator review",
+      "workstream": "B5",
+      "approval_required": "Retain evidence for final coordinator review"
+    },
+    {
+      "scenario_id": "OPS-06",
+      "original_task_mapping": "T-03.03;T-03.04",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PASS",
+      "evidence_reference": [
+        "test_results.xml"
+      ],
+      "inherited_evidence": "WP-03-verification.md",
+      "current_evidence": "backend/tests/integration/test_import.py",
+      "demonstrated": "Terminated importer before commit, reconciled stale run and retried",
+      "remaining_requirement": "",
+      "obligation_ids": [],
+      "primary_work_item": null,
+      "final_review": "B5-03",
+      "release_impact": "Pending coordinator review",
+      "workstream": "B5",
+      "approval_required": "Retain evidence for final coordinator review"
+    },
+    {
+      "scenario_id": "OPS-07",
+      "original_task_mapping": "T-02.01",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PASS",
+      "evidence_reference": [
+        "test_results.xml"
+      ],
+      "inherited_evidence": "WP-02-verification.md",
+      "current_evidence": "backend/tests/integration/test_sessions.py",
+      "demonstrated": "Lifecycle including deactivation, expiry and logout checked",
+      "remaining_requirement": "",
+      "obligation_ids": [],
+      "primary_work_item": null,
+      "final_review": "B5-03",
+      "release_impact": "Pending coordinator review",
+      "workstream": "B5",
+      "approval_required": "Retain evidence for final coordinator review"
+    },
+    {
+      "scenario_id": "OPS-08",
+      "original_task_mapping": "T-02.02",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PASS",
+      "evidence_reference": [
+        "test_results.xml"
+      ],
+      "inherited_evidence": "WP-02-verification.md",
+      "current_evidence": "backend/tests/integration/test_native_http_access.py;backend/tests/integration/test_http_guards.py;backend/tests/integration/test_sessions.py",
+      "demonstrated": "Exact origin and write controls checked on actual API",
+      "remaining_requirement": "",
+      "obligation_ids": [],
+      "primary_work_item": null,
+      "final_review": "B5-03",
+      "release_impact": "Pending coordinator review",
+      "workstream": "B5",
+      "approval_required": "Retain evidence for final coordinator review"
+    },
+    {
+      "scenario_id": "OPS-09",
+      "original_task_mapping": "T-05.01;T-05.04;T-12.01;T-12.03",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PARTIAL",
+      "evidence_reference": [
+        "test_results.xml",
+        "security_results.md"
+      ],
+      "inherited_evidence": "WP-05-verification.md;WP-12-verification.md",
+      "current_evidence": "backend/tests/integration/test_membership.py;backend/tests/integration/test_detach.py",
+      "demonstrated": "Scoped role matrix and foreign IDs exercised",
+      "remaining_requirement": "D-003 remaining assessment",
+      "obligation_ids": [
+        "D-003"
+      ],
+      "primary_work_item": "B2-11",
+      "final_review": "B5-03",
+      "release_impact": "Blocks RG-05",
+      "workstream": "B2",
+      "responsible_role": "Authorized independent specialist",
+      "expected_artifacts": "OPS-09 Membership visibility assessment",
+      "completion_criteria": "Independent acceptance of membership visibility assessment against OPS-09 in IP-04 with dated evidence and no unresolved applicable assertion",
+      "approval_required": "Separate scope authorization, independent specialist signoff and coordinator acceptance",
+      "dependencies": [
+        "B0-01"
+      ],
+      "prerequisites": [
+        "Authorized specialist review"
+      ]
+    },
+    {
+      "scenario_id": "OPS-10",
+      "original_task_mapping": "T-05.03;T-05.04;T-07.01;T-12.01;T-12.03",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PASS",
+      "evidence_reference": [
+        "test_results.xml"
+      ],
+      "inherited_evidence": "WP-05-verification.md;WP-07-verification.md;WP-12-verification.md",
+      "current_evidence": "backend/tests/integration/test_detach.py;backend/tests/integration/test_case_lifecycle_concurrency.py;backend/tests/integration/test_membership.py;backend/tests/integration/test_reviews.py",
+      "demonstrated": "Concurrent writers and discarded-response reconciliation exercised",
+      "remaining_requirement": "",
+      "obligation_ids": [
+        "D-003"
+      ],
+      "primary_work_item": null,
+      "final_review": "B5-03",
+      "release_impact": "Pending coordinator review",
+      "workstream": "B5",
+      "approval_required": "Retain evidence for final coordinator review"
+    },
+    {
+      "scenario_id": "OPS-11",
+      "original_task_mapping": "T-02.02",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PARTIAL",
+      "evidence_reference": [
+        "test_results.xml",
+        "consumer_reconciliation.md"
+      ],
+      "inherited_evidence": "WP-02-verification.md",
+      "current_evidence": "backend/tests/unit/test_access_guards.py;backend/tests/unit/test_request_boundary.py;backend/tests/integration/test_evidence_transport.py;backend/tests/integration/test_capabilities.py",
+      "demonstrated": "Application query, body and DTO limits exercised",
+      "remaining_requirement": "Actual ingress envelope and consumer handling unavailable",
+      "obligation_ids": [
+        "D-009"
+      ],
+      "primary_work_item": "B1-02",
+      "final_review": "B5-03",
+      "release_impact": "Mandatory RG-05 even without RG-06",
+      "workstream": "B1",
+      "responsible_role": "API and ingress QA",
+      "expected_artifacts": "OPS-11 Transport evidence matrix and independent consumer disposition",
+      "completion_criteria": "Independent acceptance of transport evidence matrix and independent consumer disposition against OPS-11 in IP-04 with dated evidence and no unresolved applicable assertion",
+      "approval_required": "Coordinator authorization, actual consumer evidence owner and independent QA",
+      "dependencies": [
+        "B0-01"
+      ],
+      "prerequisites": [
+        "Consumer revision, origin and owner",
+        "Actual ingress and consumer evidence or explicit independent disposition of the remaining Core assertion"
+      ]
+    },
+    {
+      "scenario_id": "OPS-12",
+      "original_task_mapping": "T-02.02",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PASS",
+      "evidence_reference": [
+        "test_results.xml"
+      ],
+      "inherited_evidence": "WP-02-verification.md",
+      "current_evidence": "backend/tests/unit/test_access_guards.py;backend/tests/integration/test_http_guards.py;backend/tests/integration/test_evidence_transport.py",
+      "demonstrated": "Single-worker request limits and retry responses checked",
+      "remaining_requirement": "",
+      "obligation_ids": [],
+      "primary_work_item": null,
+      "final_review": "B5-03",
+      "release_impact": "Pending coordinator review",
+      "workstream": "B5",
+      "approval_required": "Retain evidence for final coordinator review"
+    },
+    {
+      "scenario_id": "OPS-13",
+      "original_task_mapping": "T-01.03;T-01.04;T-15.02",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PASS",
+      "evidence_reference": [
+        "test_results.xml"
+      ],
+      "inherited_evidence": "WP-01-verification.md",
+      "current_evidence": "backend/tests/integration/test_foundation.py;backend/tests/integration/test_case_checkpoint.py;backend/tests/integration/test_capabilities.py",
+      "demonstrated": "Real outage gave live 200 and ready 503, recovery and disabled ML ready 200",
+      "remaining_requirement": "",
+      "obligation_ids": [],
+      "primary_work_item": null,
+      "final_review": "B5-03",
+      "release_impact": "Pending coordinator review",
+      "workstream": "B5",
+      "approval_required": "Retain evidence for final coordinator review"
+    },
+    {
+      "scenario_id": "OPS-14",
+      "original_task_mapping": "T-01.02;T-15.02",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PASS",
+      "evidence_reference": [
+        "test_results.xml"
+      ],
+      "inherited_evidence": "WP-01-verification.md",
+      "current_evidence": "backend/tests/integration/test_foundation.py;backend/tests/integration/test_database_failure_transport.py",
+      "demonstrated": "Bounded pool, lock and statement failures, rollback and mapped responses observed",
+      "remaining_requirement": "",
+      "obligation_ids": [],
+      "primary_work_item": null,
+      "final_review": "B5-03",
+      "release_impact": "Pending coordinator review",
+      "workstream": "B5",
+      "approval_required": "Retain evidence for final coordinator review"
+    },
+    {
+      "scenario_id": "OPS-15",
+      "original_task_mapping": "T-01.03;T-14.01;T-14.02;T-15.02",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PARTIAL",
+      "evidence_reference": [
+        "test_results.xml",
+        "security_results.md"
+      ],
+      "inherited_evidence": "WP-01-verification.md;WP-14-verification.md",
+      "current_evidence": "backend/tests/integration/test_http_guards.py;backend/tests/integration/test_audit.py",
+      "demonstrated": "Existing error and event checks ran",
+      "remaining_requirement": "D-005 specialist assessment outstanding",
+      "obligation_ids": [
+        "D-005"
+      ],
+      "primary_work_item": "B2-14",
+      "final_review": "B5-03",
+      "release_impact": "Blocks RG-05",
+      "workstream": "B2",
+      "responsible_role": "Authorized independent specialist",
+      "expected_artifacts": "OPS-15 Independent diagnostic review",
+      "completion_criteria": "Independent acceptance of independent diagnostic review against OPS-15 in IP-04 with dated evidence and no unresolved applicable assertion",
+      "approval_required": "Separate scope authorization, independent specialist signoff and coordinator acceptance",
+      "dependencies": [
+        "B0-01"
+      ],
+      "prerequisites": [
+        "Coordinator and specialist"
+      ]
+    },
+    {
+      "scenario_id": "OPS-16",
+      "original_task_mapping": "T-15.03",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PASS",
+      "evidence_reference": [
+        "test_results.xml",
+        "recovery.md"
+      ],
+      "inherited_evidence": "WP-15 applicability review",
+      "current_evidence": "backend/tests/integration/test_research_journey.py;backend/tests/integration/recovery_wp15.py",
+      "demonstrated": "Verified dump, restore, row digests, grant inventory, old session rejection and new reads",
+      "remaining_requirement": "",
+      "obligation_ids": [
+        "D-006"
+      ],
+      "primary_work_item": null,
+      "final_review": "B5-03",
+      "release_impact": "Pending coordinator review",
+      "workstream": "B5",
+      "approval_required": "Retain evidence for final coordinator review"
+    },
+    {
+      "scenario_id": "OPS-17",
+      "original_task_mapping": "T-01.01;T-01.04;T-15.03",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PASS",
+      "evidence_reference": [
+        "test_results.xml",
+        "recovery.md",
+        "WP-15-verification.md"
+      ],
+      "inherited_evidence": "WP-01-verification.md",
+      "current_evidence": "backend/tests/integration/test_foundation.py;backend/tests/integration/recovery_wp15.py",
+      "demonstrated": "Clean hashed installation, startup, migration, native restart and simulated storage failure",
+      "remaining_requirement": "",
+      "obligation_ids": [
+        "D-006"
+      ],
+      "primary_work_item": null,
+      "final_review": "B5-03",
+      "release_impact": "Pending coordinator review",
+      "workstream": "B5",
+      "approval_required": "Retain evidence for final coordinator review"
+    },
+    {
+      "scenario_id": "OPS-18",
+      "original_task_mapping": "T-02.03;T-07.02;T-15.02",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PASS",
+      "evidence_reference": [
+        "test_results.xml"
+      ],
+      "inherited_evidence": "WP-02-verification.md;WP-07-verification.md",
+      "current_evidence": "backend/tests/integration/test_capabilities.py;backend/tests/integration/test_research_journey.py",
+      "demonstrated": "Explicit disabled, unavailable and out-of-scope states without fabricated output",
+      "remaining_requirement": "",
+      "obligation_ids": [],
+      "primary_work_item": null,
+      "final_review": "B5-03",
+      "release_impact": "Pending coordinator review",
+      "workstream": "B5",
+      "approval_required": "Retain evidence for final coordinator review"
+    },
+    {
+      "scenario_id": "OPS-19",
+      "original_task_mapping": "T-15.02;T-16.03",
+      "applicability": "CORE_ML_BOUNDARY",
+      "release_requirement": "M5 mandatory",
+      "current_status": "BLOCKED",
+      "evidence_reference": [
+        "test_results.xml",
+        "ml_boundary_results.md"
+      ],
+      "inherited_evidence": "WP-02-verification.md",
+      "current_evidence": "backend/tests/unit/test_probe_wp15.py",
+      "demonstrated": "Test-only single child failure and capacity checks",
+      "remaining_requirement": "Shared process adapter, isolation and complete cleanup evidence absent",
+      "obligation_ids": [
+        "D-007"
+      ],
+      "primary_work_item": "B3-05",
+      "final_review": "B5-03",
+      "release_impact": "Blocks RG-05",
+      "workstream": "B3",
+      "responsible_role": "Authorized synthetic boundary engineering team",
+      "expected_artifacts": "OPS-19 Runtime lifecycle and independent isolation opinion",
+      "completion_criteria": "Independent acceptance of runtime lifecycle and independent isolation opinion against OPS-19 in IP-04 with dated evidence and no unresolved applicable assertion",
+      "approval_required": "Separate authorization, independent specialist evidence and coordinator acceptance",
+      "dependencies": [
+        "B3-00"
+      ],
+      "prerequisites": [
+        "Separate test schema authorization and specialist assessment",
+        "Shared synthetic application path and separately approved isolated persistence fixture"
+      ]
+    },
+    {
+      "scenario_id": "OPS-20",
+      "original_task_mapping": "T-15.02;T-16.03",
+      "applicability": "CORE_ML_BOUNDARY",
+      "release_requirement": "M5 mandatory",
+      "current_status": "BLOCKED",
+      "evidence_reference": [
+        "ml_boundary_results.md"
+      ],
+      "inherited_evidence": "WP-02-verification.md",
+      "current_evidence": "No execution",
+      "demonstrated": "No shared execution path",
+      "remaining_requirement": "Concurrent post-wait version and authorization checks and SQL oracle absent",
+      "obligation_ids": [
+        "D-007"
+      ],
+      "primary_work_item": "B3-06",
+      "final_review": "B5-03",
+      "release_impact": "Blocks RG-05",
+      "workstream": "B3",
+      "responsible_role": "Authorized synthetic boundary engineering team",
+      "expected_artifacts": "OPS-20 Concurrent operation and persistence disposition",
+      "completion_criteria": "Independent acceptance of concurrent operation and persistence disposition against OPS-20 in IP-04 with dated evidence and no unresolved applicable assertion",
+      "approval_required": "Separate authorization, independent specialist evidence and coordinator acceptance",
+      "dependencies": [
+        "B3-00"
+      ],
+      "prerequisites": [
+        "Separate test schema authorization and specialist assessment",
+        "Shared synthetic application path and separately approved isolated persistence fixture"
+      ]
+    },
+    {
+      "scenario_id": "OPS-21",
+      "original_task_mapping": "T-16.01;T-16.04",
+      "applicability": "GENUINE_ML",
+      "release_requirement": "Independent extension gate",
+      "current_status": "NOT_APPLICABLE_TO_DECLARED_PROFILE",
+      "evidence_reference": [
+        "ml_boundary_results.md"
+      ],
+      "inherited_evidence": "WP-15 applicability review",
+      "current_evidence": "No execution",
+      "demonstrated": "No genuine model or approval in profile",
+      "remaining_requirement": "Genuine ML disabled. Separate extension approval and golden evidence required",
+      "obligation_ids": [
+        "D-013"
+      ],
+      "primary_work_item": "B4-07",
+      "final_review": "B5-03",
+      "release_impact": "RG-07 extension only",
+      "workstream": "B4",
+      "responsible_role": "Future extension owner",
+      "expected_artifacts": "OPS-21 Future trust and compatibility decisions",
+      "completion_criteria": "Independent acceptance of future trust and compatibility decisions against OPS-21 in IP-04 with dated evidence and no unresolved applicable assertion",
+      "approval_required": "Accepted WP-15 plus separate WP-16 authorization and independent trust, rights, runtime and scientific approvals",
+      "dependencies": [
+        "B5-03"
+      ],
+      "prerequisites": [
+        "Owner and scientific approval"
+      ]
+    },
+    {
+      "scenario_id": "OPS-22",
+      "original_task_mapping": "T-08.03;T-11.02;T-13.02;T-13.03;T-15.03",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PARTIAL",
+      "evidence_reference": [
+        "test_results.xml",
+        "security_results.md",
+        "recovery.md",
+        "performance.json"
+      ],
+      "inherited_evidence": "WP-08-verification.md;WP-09-verification.md;WP-10-verification.md;WP-11-verification.md;WP-13-verification.md",
+      "current_evidence": "backend/tests/integration/test_distribution_workload.py;backend/tests/integration/test_overview_workload.py;backend/tests/integration/test_review_workload.py;backend/tests/integration/recovery_wp15.py;backend/tests/integration/workload_wp15.py",
+      "demonstrated": "Bounded workload, response oracles and plans recorded",
+      "remaining_requirement": "D-004 consolidated restricted-result assessment",
+      "obligation_ids": [
+        "D-002",
+        "D-004",
+        "D-006"
+      ],
+      "primary_work_item": "B2-07",
+      "final_review": "B5-03",
+      "release_impact": "Blocks RG-05",
+      "workstream": "B2",
+      "responsible_role": "Authorized independent specialist",
+      "expected_artifacts": "OPS-22 Scope and truncation opinion separate from timing acceptance",
+      "completion_criteria": "Independent acceptance of scope and truncation opinion separate from timing acceptance against OPS-22 in IP-04 with dated evidence and no unresolved applicable assertion",
+      "approval_required": "Separate scope authorization, independent specialist signoff and coordinator acceptance",
+      "dependencies": [
+        "B1-01"
+      ],
+      "prerequisites": [
+        "Coordinator and owner after D-001",
+        "Coordinator and specialist"
+      ]
+    },
+    {
+      "scenario_id": "OPS-23",
+      "original_task_mapping": "T-15.01;T-15.04",
+      "applicability": "ACTUAL_FRONTEND",
+      "release_requirement": "Integrated label only",
+      "current_status": "BLOCKED",
+      "evidence_reference": [
+        "consumer_reconciliation.md"
+      ],
+      "inherited_evidence": "WP-15 applicability review",
+      "current_evidence": "No execution",
+      "demonstrated": "Frontend directory is a reservation only",
+      "remaining_requirement": "Browser traces with authorized consumer",
+      "obligation_ids": [
+        "D-009"
+      ],
+      "primary_work_item": "B4-02",
+      "final_review": "B5-03",
+      "release_impact": "RG-06 integrated label only",
+      "workstream": "B4",
+      "responsible_role": "Actual frontend owner and integration QA",
+      "expected_artifacts": "OPS-23 Revision-bound browser evidence and signoff",
+      "completion_criteria": "Independent acceptance of revision-bound browser evidence and signoff against OPS-23 in IP-04 with dated evidence and no unresolved applicable assertion",
+      "approval_required": "Authorized consumer revision and independent integration signoff",
+      "dependencies": [
+        "B0-01"
+      ],
+      "prerequisites": [
+        "Consumer revision, origin and owner"
+      ]
+    },
+    {
+      "scenario_id": "OPS-24",
+      "original_task_mapping": "T-01.01;T-02.02;T-15.02",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PARTIAL",
+      "evidence_reference": [
+        "test_results.xml",
+        "security_results.md"
+      ],
+      "inherited_evidence": "WP-01-verification.md;WP-02-verification.md",
+      "current_evidence": "backend/tests/unit/test_config.py;backend/tests/integration/test_foundation.py;backend/tests/integration/test_capabilities.py",
+      "demonstrated": "Startup profile and loopback checks reran",
+      "remaining_requirement": "Independent configuration and exposure review",
+      "obligation_ids": [
+        "D-011"
+      ],
+      "primary_work_item": "B2-20",
+      "final_review": "B5-03",
+      "release_impact": "Blocks RG-05",
+      "workstream": "B2",
+      "responsible_role": "Authorized independent specialist",
+      "expected_artifacts": "OPS-24 Independent local-profile assessment",
+      "completion_criteria": "Independent acceptance of independent local-profile assessment against OPS-24 in IP-04 with dated evidence and no unresolved applicable assertion",
+      "approval_required": "Separate scope authorization, independent specialist signoff and coordinator acceptance",
+      "dependencies": [
+        "B0-01"
+      ],
+      "prerequisites": [
+        "Authorized review"
+      ]
+    },
+    {
+      "scenario_id": "OPS-25",
+      "original_task_mapping": "T-01.03;T-02.04;T-05.02;T-10.04;T-12.03;T-14.02;T-15.02",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PARTIAL",
+      "evidence_reference": [
+        "test_results.xml",
+        "security_results.md"
+      ],
+      "inherited_evidence": "WP-01-verification.md;WP-02-verification.md;WP-05-verification.md;WP-10-verification.md;WP-12-verification.md;WP-14-verification.md",
+      "current_evidence": "backend/tests/integration/test_output_recovery.py;backend/tests/integration/test_membership.py;backend/tests/integration/test_foundation.py",
+      "demonstrated": "Rollback and best-effort fallback exercised",
+      "remaining_requirement": "D-005 consolidated denial during outage evidence",
+      "obligation_ids": [
+        "D-003",
+        "D-005"
+      ],
+      "primary_work_item": "B2-15",
+      "final_review": "B5-03",
+      "release_impact": "Blocks RG-05",
+      "workstream": "B2",
+      "responsible_role": "Authorized independent specialist",
+      "expected_artifacts": "OPS-25 Consolidated failure-control decision",
+      "completion_criteria": "Independent acceptance of consolidated failure-control decision against OPS-25 in IP-04 with dated evidence and no unresolved applicable assertion",
+      "approval_required": "Separate scope authorization, independent specialist signoff and coordinator acceptance",
+      "dependencies": [
+        "B1-03"
+      ],
+      "prerequisites": [
+        "Authorized specialist review",
+        "Coordinator and specialist"
+      ]
+    },
+    {
+      "scenario_id": "OPS-26",
+      "original_task_mapping": "T-01.02;T-03.01;T-03.04;T-14.01;T-15.02",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PARTIAL",
+      "evidence_reference": [
+        "test_results.xml",
+        "security_results.md"
+      ],
+      "inherited_evidence": "WP-01-verification.md;WP-03-verification.md;WP-14-verification.md",
+      "current_evidence": "backend/tests/integration/test_evidence_schema.py;backend/tests/integration/test_foundation.py",
+      "demonstrated": "Historical grant tests and distinct roles reran",
+      "remaining_requirement": "D-005 specialist review of complete current grants",
+      "obligation_ids": [
+        "D-005"
+      ],
+      "primary_work_item": "B2-16",
+      "final_review": "B5-03",
+      "release_impact": "Blocks RG-05",
+      "workstream": "B2",
+      "responsible_role": "Authorized independent specialist",
+      "expected_artifacts": "OPS-26 Independent grant disposition",
+      "completion_criteria": "Independent acceptance of independent grant disposition against OPS-26 in IP-04 with dated evidence and no unresolved applicable assertion",
+      "approval_required": "Separate scope authorization, independent specialist signoff and coordinator acceptance",
+      "dependencies": [
+        "B0-01"
+      ],
+      "prerequisites": [
+        "Coordinator and specialist"
+      ]
+    },
+    {
+      "scenario_id": "OPS-27",
+      "original_task_mapping": "T-01.01;T-15.03",
+      "applicability": "CORE",
+      "release_requirement": "M5 mandatory",
+      "current_status": "PARTIAL",
+      "evidence_reference": [
+        "test_results.xml",
+        "security_results.md",
+        "WP-15-verification.md"
+      ],
+      "inherited_evidence": "WP-01-verification.md",
+      "current_evidence": "backend/tests/integration/test_foundation.py",
+      "demonstrated": "Hashed installation, exact versions, dependency consistency and boot verified",
+      "remaining_requirement": "Current advisory and repository specialist review",
+      "obligation_ids": [
+        "D-006",
+        "D-008"
+      ],
+      "primary_work_item": "B2-17",
+      "final_review": "B5-03",
+      "release_impact": "Blocks RG-05",
+      "workstream": "B2",
+      "responsible_role": "Authorized independent specialist",
+      "expected_artifacts": "OPS-27 Dated specialist report with risk dispositions",
+      "completion_criteria": "Independent acceptance of dated specialist report with risk dispositions against OPS-27 in IP-04 with dated evidence and no unresolved applicable assertion",
+      "approval_required": "Separate scope authorization, independent specialist signoff and coordinator acceptance",
+      "dependencies": [
+        "B0-01"
+      ],
+      "prerequisites": [
+        "Authorized specialist"
+      ]
+    },
+    {
+      "scenario_id": "OPS-28",
+      "original_task_mapping": "T-15.04",
+      "applicability": "GOVERNANCE",
+      "release_requirement": "Independent authority; not demo certification",
+      "current_status": "NOT_RUN",
+      "evidence_reference": [
+        "release_report.md"
+      ],
+      "inherited_evidence": "WP-15 applicability review",
+      "current_evidence": "No execution",
+      "demonstrated": "No authorized matched user or cost study",
+      "remaining_requirement": "Researcher and domain evidence requires separate study authorization",
+      "obligation_ids": [
+        "D-010"
+      ],
+      "primary_work_item": "B4-03",
+      "final_review": "B5-03",
+      "release_impact": "RG-08 institutional scope only",
+      "workstream": "B4",
+      "responsible_role": "Research study owner and domain reviewers",
+      "expected_artifacts": "OPS-28 Matched O0/I1/M1 study and owner decision",
+      "completion_criteria": "Independent acceptance of matched o0/i1/m1 study and owner decision against OPS-28 in IP-04 with dated evidence and no unresolved applicable assertion",
+      "approval_required": "Study authorization and independent domain decision",
+      "dependencies": [
+        "B0-01"
+      ],
+      "prerequisites": [
+        "Researchers, owners and domain authorities"
+      ]
+    },
+    {
+      "scenario_id": "OPS-29",
+      "original_task_mapping": "T-15.04",
+      "applicability": "GOVERNANCE",
+      "release_requirement": "Independent authority; not demo certification",
+      "current_status": "NOT_RUN",
+      "evidence_reference": [
+        "release_report.md"
+      ],
+      "inherited_evidence": "WP-15 applicability review",
+      "current_evidence": "No execution",
+      "demonstrated": "No representative sessions or domain signoff",
+      "remaining_requirement": "Researcher and domain evidence requires separate study authorization",
+      "obligation_ids": [
+        "D-010"
+      ],
+      "primary_work_item": "B4-04",
+      "final_review": "B5-03",
+      "release_impact": "RG-08 institutional scope only",
+      "workstream": "B4",
+      "responsible_role": "Research study owner and domain reviewers",
+      "expected_artifacts": "OPS-29 Study record and qualified domain decision",
+      "completion_criteria": "Independent acceptance of study record and qualified domain decision against OPS-29 in IP-04 with dated evidence and no unresolved applicable assertion",
+      "approval_required": "Study authorization and independent domain decision",
+      "dependencies": [
+        "B0-01"
+      ],
+      "prerequisites": [
+        "Researchers, owners and domain authorities"
+      ]
+    }
+  ]
+}
