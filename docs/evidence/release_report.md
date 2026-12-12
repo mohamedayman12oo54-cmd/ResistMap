@@ -4,7 +4,7 @@
 
 **READY_FOR_COORDINATOR_REVIEW** for the verification candidate. **NO-GO** for a full Core release. The Core functional implementation is complete. Track A is partial against the original requirements. The permitted local verification produced useful evidence, but no approval follows from this submission. Full WP-15 acceptance remains outstanding.
 
-[WP-15-A1](WP-15-A1-integration-reconciliation.md) verified the reconciled implementation `d713105d0f222a062d8aa818293e8389b12ca9e0` with 446 tests passed. The coordinator accepted D-006 engineering evidence within its original scope. D-012 awaits independent review of the reconciled candidate.
+[WP-15-A1](WP-15-A1-integration-reconciliation.md) verified the reconciled implementation `d713105d0f222a062d8aa818293e8389b12ca9e0` with 446 tests passed. The coordinator accepted D-006 engineering evidence within its original scope. [The coordinator closed A1](WP-15-A1-acceptance.md) after the owner merge. D-012 integration review is accepted. Its final release decision remains outstanding. See the [Track B plan](track_b/track_b_plan.md).
 
 The original tested implementation is `70fd768130f10ce8f0e3277d359dc6742de3499b` on resistmap/wp-15, based on `20516b1e005ee5fc6b949cb2b11826d9dff2d63a`. The later main merge `6a592766aeb824292042c9c3a6be8da9b594f145` adds only seven files under ml. The A1 tree includes these files separately from the Core runtime. No model artifact was used.
 

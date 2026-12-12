@@ -146,7 +146,7 @@
     "D-009": "Consumer reconciliation and traces including ingress",
     "D-010": "Matched workflow, costs, comprehension and domain acceptance. Preserve all twelve authority gates",
     "D-011": "Rights and counts, actor-specific correction restrictions and configuration review",
-    "D-012": "Independent coordinator review of the reconciled candidate and explicit owner scope decision",
+    "D-012": "Consolidated independent gate review and explicit final owner release decision",
     "D-013": "Separate approvals, provenance, compatibility and golden verification before extension"
   },
   "duplicate_operation_ids": [],
@@ -317,6 +317,10 @@
       "bounded_workload"
     ],
     "original_scenario_ledger": "acceptance_status.csv",
-    "review": "D-012 pending"
+    "review": "D-012 integration review accepted, final release decision outstanding",
+    "a1_status": "ACCEPTED_AND_CLOSED",
+    "merged_main": "de864c4504e74826e9cb0b1ec8bb36a9faef9070",
+    "accepted_candidate": "9f3ddc0315187ed1d8759259c7b134e3bcb4a3d6",
+    "acceptance": "WP-15-A1-acceptance.md"
   }
 }

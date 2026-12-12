@@ -2,6 +2,8 @@
 
 ## Current integration evidence
 
+[Coordinator acceptance](WP-15-A1-acceptance.md) closes A1 and the D-012 integration review only. The final decision remains open. [Track B planning](track_b/track_b_plan.md) preserves the scenario ledger.
+
 [WP-15-A1](WP-15-A1-integration-reconciliation.md) records the merge into the feature branch, [integrated regression](WP-15-A1-test_results.xml) and evidence reuse for `d713105d0f222a062d8aa818293e8389b12ca9e0`. The current contract, coverage, obligations and release decision refer to this candidate. The original [WP-15 record and hashes](https://github.com/mohamedayman12oo54-cmd/ResistMap/tree/cd868eb3cd660a3b53916342b12ee77c67009803/docs/evidence) remain available at `cd868eb3cd660a3b53916342b12ee77c67009803`. The following run history retains the original attribution.
 
 ## Original WP-15 identity and scope
@@ -47,9 +49,10 @@ SHA-256 values cover Git content with LF endings. A1 updates the contract, cover
 | [recovery.md](recovery.md) | Independent SQL, backup, restart and restored HTTP checks | `154999db5bbbd94a9b95998f7831c22127130d2c315a029f16d01e15b258aaae` |
 | [performance.json](performance.json) | Actual response timings, process measurements and SQL plans | `0cc3a4e1b3dce48bb0d88ca0c8bb26fb628917082b6b3752148c3f7c2feae8ac` |
 | [acceptance_status.csv](acceptance_status.csv) | CSV comparison to IP-04 and executed modules | `82b1d67fd5f9af2dbcbad46158fb94b7bdcdee81446036be3b37f934da707cdb` |
-| [actual_coverage.json](actual_coverage.json) | Recomputed totals, identities and release decision | `33ef5526093a3ab695638a183648266d07a817af0a6b04ee95162fa2ff4e64b5` |
+| [actual_coverage.json](actual_coverage.json) | Recomputed totals, identities and release decision | `d2da61d0b669ab67e099e1e5fd22ad93f1688dc384a467f1495c98a6064d234b` |
 | [consumer_reconciliation.md](consumer_reconciliation.md) | Frontend tree inspection and wire expectations | `23cf6304bc157eef53962b66c00d7d96f4ddd64c165a9cc1970b26abf37e4c28` |
-| [release_report.md](release_report.md) | Gate and scope reconciliation | `f37cedd9ddd0eb6f3d3bb8c221113527664ff930dca9901a7bdf2a4a53b9dabe` |
-| [outstanding_obligations.json](outstanding_obligations.json) | Carry-forward review and dependencies | `492fd238913c29fca1bacfaf5044fd3a8a7c96e0c64e2db42d76e6bc93f99394` |
+| [release_report.md](release_report.md) | Gate and scope reconciliation | `d331275b2f42a980b2775a4d979aa7cc8be127bea833440feb801fb3b9cd4525` |
+| [outstanding_obligations.json](outstanding_obligations.json) | Carry-forward review and dependencies | `f249a9254e7a47c086c828dc28471bf1b6209c4e9e715f8bedacd9a615689ac2` |
 | [WP-15-A1-integration-reconciliation.md](WP-15-A1-integration-reconciliation.md) | A1 integration diff, verification and reuse | `a653152658b5c1463d6c5bf799858a7f30adef91e33aaa7468024c2726c2c5a9` |
 | [WP-15-A1-test_results.xml](WP-15-A1-test_results.xml) | A1 full regression, matched to restricted XML | `92f5d2cba8f0e161adf3a7be2168f863e34bc2c63d0d8ea15dc3ff9f5958e68e` |
+| [WP-15-A1-acceptance.md](WP-15-A1-acceptance.md) | Coordinator disposition and merge identity | `899e03df29ea91a8da92ba3b9b61976f095ed58a9f4e371b81d3a494577a7f12` |

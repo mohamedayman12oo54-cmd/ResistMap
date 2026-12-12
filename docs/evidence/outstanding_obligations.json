@@ -358,14 +358,17 @@
       "evidence": [
         "WP-15-verification.md",
         "release_report.md",
-        "WP-15-A1-integration-reconciliation.md"
+        "WP-15-A1-integration-reconciliation.md",
+        "WP-15-A1-acceptance.md"
       ],
-      "remaining_requirement": "Independent coordinator review of the reconciled candidate and explicit owner scope decision",
-      "reason_outstanding": "No self-clearance",
+      "remaining_requirement": "Consolidated independent gate review and explicit final owner release decision",
+      "reason_outstanding": "The accepted integration review does not clear the release gates.",
       "dependency": "Coordinator and owner",
       "release_impact": "RG-03/04/05",
-      "coordinator_disposition": "PENDING_INDEPENDENT_REVIEW_AFTER_RECONCILIATION",
-      "category": "mandatory review or verification"
+      "coordinator_disposition": "INTEGRATION_REVIEW_ACCEPTED_FINAL_RELEASE_DECISION_OUTSTANDING",
+      "category": "mandatory review or verification",
+      "integration_review": "ACCEPTED",
+      "final_release_decision": "OUTSTANDING"
     },
     {
       "obligation_id": "D-013",
