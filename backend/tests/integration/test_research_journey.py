@@ -19,7 +19,7 @@ pytestmark = pytest.mark.integration
 
 def test_critical_research_journey(output):
     lab = output
-    owner, owner_id = lab.auth.create("journey-owner")
+    owner, _ = lab.auth.create("journey-owner")
     collaborator, collaborator_id = lab.auth.create("journey-collaborator")
     identity = IdentityLab(lab.auth, lab.evidence)
     with lab.signed_in(owner) as (client, headers), lab.signed_in(collaborator) as (writer, writer_headers):
@@ -45,7 +45,11 @@ def test_critical_research_journey(output):
         assert dashboard["source_row_count"] == dashboard["ast_row_count"] == source_rows == 12
         assert dashboard["flagged_source_row_count"] == flagged_rows < flag_occurrences == 30
         case, etag = new_case(lab, client, headers)
-        lab.member(case, collaborator_id, owner_id, "contributor")
+        member_path = f"/cases/{case}/members/{collaborator_id}"
+        assigned = lab.request(client, "PUT", member_path, headers={**headers, "If-Match": etag},
+                               json={"access_level": "contributor"})
+        assert ok(assigned)["access_level"] == "contributor"
+        etag = assigned.headers["ETag"]
         ast_attachment, etag = attach(lab, client, headers, case, etag, ast)
         genome_attachment, etag = attach(lab, client, headers, case, etag, genome)
         eligibility = ok(lab.request(client, "GET", f"/cases/{case}/eligibility"))
@@ -101,6 +105,18 @@ def test_critical_research_journey(output):
         correction(lab, ast, prior[3][0])
         assert ok(report(lab, client, case, draft["id"])) == {**draft, "stale": True}
         assert ok(lab.request(client, "GET", f"/records/{ast}", params=purpose))["record"] == detail["record"]
+        removed = lab.request(client, "DELETE", f"/cases/{case}/evidence/{ast_attachment}",
+                              headers={**headers, "If-Match": etag})
+        assert removed.status_code == 204 and removed.content == b""
+        restored, etag = attach(lab, client, headers, case, removed.headers["ETag"], ast)
+        assert restored != ast_attachment
+        revoked = lab.request(client, "DELETE", member_path, headers={**headers, "If-Match": etag})
+        assert revoked.status_code == 204
+        etag = revoked.headers["ETag"]
+        assert ok(lab.request(client, "GET", f"/cases/{case}/members"))["items"][0]["revoked_at"]
+        problem(notes(lab, writer, case), 404, *HIDDEN)
+        assert ok(notes(lab, client, case))["items"] == [original, revision, dissent]
+        assert ok(list_disputes(lab, client, case))["items"] == [disagreement]
         archived = lab.request(client, "PATCH", f"/cases/{case}",
                                headers={**headers, "If-Match": etag}, json={"status": "archived"})
         assert ok(archived)["status"] == "archived"
