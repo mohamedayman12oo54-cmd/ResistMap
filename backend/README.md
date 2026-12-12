@@ -1,6 +1,6 @@
 # ResistMap backend
 
-The backend runs locally on PostgreSQL 18 and Python 3.13 on Windows x64. Its 31 P0 operations cover health, session access, permitted evidence, research cases, identity diagnostics, reviews, disputes, internal reports, disclosure assessments, and descriptive analytics. Three conditional ML operations expose the disabled boundary. The 24 domain tables cover access, audit, evidence, research, identity, review, and output. Evidence ingestion runs offline. Real data, genomic findings, genuine ML, external disclosure, and non-loopback operation are disabled.
+The backend runs locally on PostgreSQL 18 and Python 3.13 on Windows x64. Its 35 P0 operations cover health, session access, permitted evidence, research cases, identity diagnostics, reviews, disputes, internal reports, disclosure assessments, and descriptive analytics. Three conditional ML operations expose the disabled boundary. The 24 domain tables cover access, audit, evidence, research, identity, review, and output. Evidence ingestion runs offline. Real data, genomic findings, genuine ML, external disclosure, and non-loopback operation are disabled.
 
 Run the following commands in PowerShell from `backend/`. Use the trusted installed CPython executable directly if the Python launcher has no registered installation.
 
@@ -533,6 +533,73 @@ Stop the manually started test HTTP process before running the suite. The focuse
 & $run -B -m pytest -q -s --tb=short -p no:cacheprovider tests/integration/test_overview.py tests/integration/test_overview_workload.py tests/integration/test_research_journey.py tests/contract/test_baseline.py
 ```
 
+## WP-12 membership and evidence history
+
+Revision `0009_case_actions` adds two scoped database functions. The runtime still has no direct member insert/update or attachment update grants. No table or column changes. From `backend`, stop any development API process. On an existing WP-11 installation, run the following with the implementation checked out. Use the development backup block only once, while development is at `0008_output`.
+
+```powershell
+$run = (Resolve-Path '.\.venv\Scripts\python.exe').Path
+& $run -B -m app.cli.cluster migrate --profile test
+if ($LASTEXITCODE) { throw 'Test migration failed' }
+& $run -B -m pytest -q -s --tb=short -p no:cacheprovider tests/integration/test_membership.py tests/integration/test_detach.py tests/contract/test_baseline.py tests/integration/test_research_journey.py tests/integration/test_evidence_schema.py tests/integration/test_case_evidence.py::test_research_schema_constraints_and_runtime_grants
+if ($LASTEXITCODE) { throw 'Focused tests failed' }
+$candidate = (git rev-parse HEAD).Trim()
+$backup = & $run -B -m app.cli.evidence_backup --revision 0008_output --candidate $candidate
+if ($LASTEXITCODE -ne 0) { throw 'Restricted backup failed' }
+$receipt = $backup | Select-Object -Last 1 | ConvertFrom-Json
+$backupRoot = Join-Path $env:LOCALAPPDATA 'ResistMap\postgresql18\backups'
+$archive = Join-Path $backupRoot "$($receipt.archive_folder)\$($receipt.archive_name)"
+if ($receipt.archive_listing -ne 'verified' -or
+    (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ne $receipt.sha256) {
+    throw 'Backup verification failed'
+}
+$receipt | Select-Object revision,sha256,archive_listing | ConvertTo-Json
+& $run -B -m app.cli.cluster migrate --profile dev
+if ($LASTEXITCODE -ne 0) { throw 'Development migration failed' }
+```
+
+### Manage a draft case
+
+Use the signed-in owner session above. Supply an existing case UUID and a known active technical user UUID. The owner is implicit. The API has no user directory. The following PowerShell examples illustrate the HTTP workflows covered by the integration tests.
+
+```powershell
+$caseUrl = "$base/cases/$caseId"
+$memberUrl = "$caseUrl/members/$userId"
+$detail = Invoke-WebRequest $caseUrl -WebSession $jar
+$write = @{Origin=$origin; 'X-CSRF-Token'=$current.csrf_token; 'If-Match'=[string]$detail.Headers['ETag']}
+Invoke-RestMethod "$caseUrl/members?limit=50&offset=0" -WebSession $jar
+# Add, repeat without change, promote, then demote.
+foreach ($level in 'viewer','viewer','contributor','viewer') {
+    $result = Invoke-WebRequest $memberUrl -Method Put -WebSession $jar -Headers $write -ContentType 'application/json' -Body (@{access_level=$level} | ConvertTo-Json)
+    $write['If-Match'] = [string]$result.Headers['ETag']
+}
+$result = Invoke-WebRequest $memberUrl -Method Delete -WebSession $jar -Headers $write
+$write['If-Match'] = [string]$result.Headers['ETag']
+$result = Invoke-WebRequest $memberUrl -Method Put -WebSession $jar -Headers $write -ContentType 'application/json' -Body '{"access_level":"contributor"}'
+$write['If-Match'] = [string]$result.Headers['ETag']
+```
+
+The list includes revoked rows, ordered by assignment time then user UUID. A role change keeps the current assignment time and actor. Revocation timestamps the row and ends case access. Reactivation starts a new assignment interval on the same row. A current identical PUT or repeated revocation preserves the timestamp, audit history and version. A missing membership on DELETE gives 404. Membership never changes the global role or release rights.
+
+### Detach and reattach
+
+Select an active occurrence from the permitted list. Save its source UUID before removal.
+
+```powershell
+$page = Invoke-RestMethod "$caseUrl/evidence" -WebSession $jar
+$item = $page.items | Where-Object id -eq $attachmentId
+if (!$item) { throw 'Select an active attachment from the current page' }
+$result = Invoke-WebRequest "$caseUrl/evidence/$attachmentId" -Method Delete -WebSession $jar -Headers $write
+$write['If-Match'] = [string]$result.Headers['ETag']
+$result = Invoke-WebRequest "$caseUrl/evidence" -Method Post -WebSession $jar -Headers $write -ContentType 'application/json' -Body (@{source_record_id=$item.source_record_id} | ConvertTo-Json)
+$write['If-Match'] = [string]$result.Headers['ETag']
+($result.Content | ConvertFrom-Json).id
+```
+
+Both DELETE operations return an empty 204 with the case ETag. A detached occurrence leaves active views and cannot be removed twice. Reattachment creates another UUID. Historical notes, disputes and snapshots retain their original references. An earlier report becomes stale as the case version advances, with the original digest unchanged. New reports can include a detached occurrence via a historical note as well as the active replacement. Current rights still govern retrieval.
+
+Archived cases permit authorized reads only. Each actual change advances the version once. Use the quoted ETag unchanged. Missing or stale versions return 428 or 412. After a lost response or conflict, reload case detail and the relevant list, reconcile the stored state, then decide whether a further write is needed. Never automatically replay a mutation.
+
 ## Verification
 
 ```powershell
@@ -541,7 +608,7 @@ Stop the manually started test HTTP process before running the suite. The focuse
 & $run -I -B -m pip_audit --strict --no-deps --disable-pip -r requirements.lock --progress-spinner off
 ```
 
-The full suite requires the provisioned disposable test database at `0008_output`. It includes controlled dedicated restarts, evidence replay, the native case, lifecycle, dispute, Output and identity checkpoints, the critical research journey, and the OPS-22 review and dashboard workloads. Run it with the API port free, with no active development session on that cluster, and with the pinned fixture namespace absent from the disposable database. Tests seed and remove their own synthetic fixtures. For a DB-free run use `pytest tests/unit tests/contract` through the same Python executable. Contract tests verify semantic validity, exact canonical Git bytes, and the generated 31-P0 and three-disabled-P1 subset.
+The full suite requires the provisioned disposable test database at `0009_case_actions`. It includes controlled dedicated restarts, evidence replay, the native case, lifecycle, dispute, Output and identity checkpoints, the critical research journey, and the OPS-22 review and dashboard workloads. Run it with the API port free, with no active development session on that cluster, and with the pinned fixture namespace absent from the disposable database. Tests seed and remove their own synthetic fixtures. For a DB-free run use `pytest tests/unit tests/contract` through the same Python executable. Contract tests verify semantic validity, exact canonical Git bytes, and the generated 35-P0 and three-disabled-P1 subset.
 
 With the API port free and no active development session, the lifecycle verifier starts its own API process and briefly stops **only** the guarded ResistMap cluster. Run it separately from the suite.
 
