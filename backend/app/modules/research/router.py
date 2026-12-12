@@ -4,7 +4,10 @@ from app.core.contract import operation_metadata
 from app.core.transport import Limit, Offset, UUIDInput, expected_version, validate_query
 from app.modules.access.router import CurrentPrincipal, write_guard
 from app.modules.research import service
-from app.modules.research.schemas import Attach, Attachment, AttachmentPage, Case, CaseCreate, CasePage, CasePatch, Eligibility
+from app.modules.research.schemas import (
+    Attach, Attachment, AttachmentPage, Case, CaseCreate, CasePage, CasePatch, Eligibility,
+    Member, MemberInput, MemberPage,
+)
 
 router = APIRouter(tags=["research"])
 CASES = "/cases"
@@ -85,3 +88,53 @@ def case_evidence(case_id: UUIDInput, request: Request, principal: CurrentPrinci
                   limit: Limit = 50, offset: Offset = 0):
     state = request.app.state
     return service.list_attachments(state.database, state.access, principal, case_id, limit, offset)
+
+
+MEMBERS = DETAIL + "/members"
+MEMBER = MEMBERS + "/{user_id}"
+OCCURRENCE = EVIDENCE + "/{attachment_id}"
+
+
+@router.get(MEMBERS, operation_id="members", dependencies=[strict_query(MEMBERS, PAGE_KEYS)],
+            **operation_metadata(MEMBERS, model=MemberPage))
+def members(case_id: UUIDInput, request: Request, principal: CurrentPrincipal,
+            limit: Limit = 50, offset: Offset = 0):
+    state = request.app.state
+    return service.list_members(state.database, state.access, principal, case_id, limit, offset)
+
+
+@router.put(MEMBER, operation_id="setMember", dependencies=[strict_query(MEMBER)],
+            **operation_metadata(MEMBER, "put", model=Member))
+def set_member(case_id: UUIDInput, user_id: UUIDInput, payload: MemberInput, request: Request, response: Response):
+    state = request.app.state
+    with write_guard(request, "member_set") as principal:
+        member, version = service.change_member(
+            state.database, state.access, principal, case_id, user_id, payload.access_level,
+            expected_version(request), request.state.request_id,
+        )
+    response.headers["ETag"] = f'"{version}"'
+    return member
+
+
+@router.delete(MEMBER, operation_id="revokeMember", status_code=204, dependencies=[strict_query(MEMBER)],
+               **operation_metadata(MEMBER, "delete"))
+def revoke_member(case_id: UUIDInput, user_id: UUIDInput, request: Request):
+    state = request.app.state
+    with write_guard(request, "member_revoke") as principal:
+        _, version = service.change_member(
+            state.database, state.access, principal, case_id, user_id, None,
+            expected_version(request), request.state.request_id,
+        )
+    return Response(status_code=204, headers={"ETag": f'"{version}"'})
+
+
+@router.delete(OCCURRENCE, operation_id="detach", status_code=204, dependencies=[strict_query(OCCURRENCE)],
+               **operation_metadata(OCCURRENCE, "delete"))
+def detach(case_id: UUIDInput, attachment_id: UUIDInput, request: Request):
+    state = request.app.state
+    with write_guard(request, "case_detach") as principal:
+        version = service.detach(
+            state.database, state.access, principal, case_id, attachment_id,
+            expected_version(request), request.state.request_id,
+        )
+    return Response(status_code=204, headers={"ETag": f'"{version}"'})

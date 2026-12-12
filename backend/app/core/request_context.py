@@ -107,7 +107,7 @@ class RequestBoundary:
                     await reject(400, ErrorCode.INVALID_REQUEST, "Content length mismatch")
                     return
 
-                if body and scope.get("method") in {"POST", "PATCH"}:
+                if body and scope.get("method") in {"POST", "PATCH", "PUT"}:
                     types = headers.getlist("content-type")
                     if len(types) != 1 or types[0].partition(";")[0].strip().lower() != "application/json":
                         await reject(400, ErrorCode.INVALID_REQUEST, "Expected a JSON request body")

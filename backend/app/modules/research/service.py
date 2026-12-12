@@ -5,19 +5,19 @@ from sqlalchemy import func, insert, select, text, update
 from sqlalchemy.exc import IntegrityError
 
 from app.core.errors import ApiProblem, ErrorCode
-from app.modules.access.service import require_role
+from app.modules.access.service import active_user, lock_accounts, require_role
 from app.modules.evidence.fixtures import EvidenceError
 from app.modules.evidence.models import SourceRecord
 from app.modules.evidence.queries import approved_catalog, permitted_publications, read_snapshot
 from app.modules.evidence.rights import lock_releases
 from app.modules.operations.service import capability_state, write_audit
-from app.modules.research.models import CaseEvidence, ResearchCase
+from app.modules.research.models import CaseEvidence, CaseMember, ResearchCase
 from app.modules.research.policies import (
     eligibility_block, require_draft, require_owner, require_version, require_version_capacity,
     require_writer, unavailable, visible_case, visible_cases,
 )
-from app.modules.research.queries import active_attachments, permitted_attachments
-from app.modules.research.schemas import Attachment, AttachmentPage, Case, CasePage, Eligibility
+from app.modules.research.queries import active_attachments, active_occurrence, memberships, permitted_attachments
+from app.modules.research.schemas import Attachment, AttachmentPage, Case, CasePage, Eligibility, Member, MemberPage
 
 ATTACH_COLUMNS = tuple(getattr(CaseEvidence, name) for name in Attachment.model_fields)
 
@@ -211,3 +211,95 @@ def attach(database, access, principal, case_id, record_id, expected, request_id
                 and error.orig.diag.constraint_name == "uq_case_evidence_active"):
             raise _duplicate() from None
         raise
+
+
+def list_members(database, access, principal, case_id, limit, offset):
+    with read_snapshot(database) as (tx, _):
+        _, principal = access.revalidate_principal(tx, principal)
+        require_role(principal, "admin", "researcher")
+        case = visible_case(tx, principal, case_id)
+        require_owner(case, principal)
+        rows = tx.execute(
+            memberships(case_id).where(CaseMember.user_id != case["owner_id"])
+            .order_by(CaseMember.added_at, CaseMember.user_id).offset(offset).limit(limit + 1)
+        ).mappings().all()
+        return MemberPage(items=[Member(**row) for row in rows[:limit]], limit=limit,
+                          offset=offset, has_more=len(rows) > limit)
+
+
+def _owner_draft(case, principal):
+    require_owner(case, principal)
+    require_draft(case)
+
+
+def change_member(database, access, principal, case_id, user_id, level, expected, request_id):
+    """A null level requests revocation. Serialize both accounts before taking the case lock."""
+    with database.transaction() as tx:
+        tx.execute(text("SET TRANSACTION ISOLATION LEVEL READ COMMITTED"))
+        lock_accounts(tx, principal.user_id, user_id)
+        _, principal = access.revalidate_principal(tx, principal)
+        require_role(principal, "admin", "researcher")
+        _owner_draft(visible_case(tx, principal, case_id), principal)
+        case, principal = locked_case(tx, access, principal, case_id)
+        _owner_draft(case, principal)
+        require_version(case, expected)
+        if user_id == principal.user_id or not active_user(tx, user_id):
+            raise unavailable()
+        query = memberships(case_id).where(CaseMember.user_id == user_id)
+        prior = tx.execute(query).mappings().one_or_none()
+        if level is None:
+            if prior is None:
+                raise unavailable()
+            if prior["revoked_at"] is not None:
+                return None, case["version"]
+            action = "member_revoke"
+        else:
+            if prior is None:
+                action = "member_add"
+            elif prior["revoked_at"] is not None:
+                action = "member_reactivate"
+            elif prior["access_level"] != level:
+                action = "member_change"
+            else:
+                return Member(**prior), case["version"]
+
+        require_version_capacity(case)
+        if not tx.scalar(select(func.public.rm_change_member(case_id, principal.user_id, user_id, level))):
+            raise unavailable()
+        member = Member(**tx.execute(query).mappings().one())
+        version = advance_case_version(tx, case_id)
+        write_audit(tx, action=action, outcome="success", actor_id=principal.user_id,
+                    resource_id=case_id, request_id=request_id, member_id=user_id, member_level=member.access_level)
+        return member, version
+
+
+def detach(database, access, principal, case_id, attachment_id, expected, request_id):
+    approved = approved_catalog()
+    with database.transaction() as tx:
+        tx.execute(text("SET TRANSACTION ISOLATION LEVEL READ COMMITTED"))
+        _, principal = access.verify_for_write(tx, principal)
+        require_role(principal, "admin", "researcher")
+        _owner_draft(visible_case(tx, principal, case_id), principal)
+        release = tx.scalar(active_occurrence(case_id, attachment_id))
+        if release is None:
+            raise unavailable()
+        lock_case_releases(tx, release)
+        case, principal = locked_case(tx, access, principal, case_id)
+        _owner_draft(case, principal)
+        permitted = permitted_publications(
+            tx, approved, case["purpose"], tx.scalar(select(func.clock_timestamp())),
+            require_analyze=True, release_ids=(release,),
+        )
+        occurrence = permitted_attachments(case_id, permitted, CaseEvidence.id).where(
+            CaseEvidence.id == attachment_id,
+        )
+        if tx.scalar(occurrence) is None:
+            raise unavailable()
+        require_version(case, expected)
+        require_version_capacity(case)
+        if not tx.scalar(select(func.public.rm_detach(case_id, principal.user_id, attachment_id))):
+            raise unavailable()
+        version = advance_case_version(tx, case_id)
+        write_audit(tx, action="case_detach", outcome="success", actor_id=principal.user_id,
+                    resource_id=attachment_id, request_id=request_id)
+        return version

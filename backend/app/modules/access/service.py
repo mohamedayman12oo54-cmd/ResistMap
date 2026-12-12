@@ -150,3 +150,8 @@ def revoke_sessions(tx, account_id):
         update(Session).where(Session.user_id == account_id, Session.revoked_at.is_(None))
         .values(revoked_at=datetime.now(UTC))
     )
+
+
+def active_user(tx, user_id):
+    """Resolve only an exact technical account under the caller's account lock."""
+    return tx.scalar(select(User.id).where(User.id == user_id, User.is_active.is_(True))) is not None

@@ -85,3 +85,17 @@ class Eligibility(ResearchDTO):
     reason_codes: list[Annotated[str, Field(max_length=100)]]
     case_version: Annotated[int, Field(ge=1)]
     scientific_approval: Literal["not_established"]
+
+
+class MemberInput(ResearchDTO):
+    access_level: Literal["viewer", "contributor"]
+
+
+class Member(MemberInput):
+    user_id: UUID
+    added_at: Timestamp
+    revoked_at: Timestamp | None
+
+
+class MemberPage(Page):
+    items: list[Member]

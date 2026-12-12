@@ -31,7 +31,11 @@ CATALOG_COLUMNS = text(
     "WHERE cols.table_schema = 'public' AND tbl.table_type = 'BASE TABLE' "
     "AND cols.table_name IN :names"
 ).bindparams(bindparam("names", expanding=True))
+MEMBER_CHANGES = {"member_add", "member_change", "member_reactivate", "member_revoke"}
 AUDIT_RESOURCES = {
+    **dict.fromkeys(MEMBER_CHANGES, "case"),
+    "member_set": "case",
+    "case_detach": "attachment",
     "foundation_verify": "foundation",
     "login": "session",
     "logout": "session",
@@ -74,15 +78,22 @@ def core_ready(database):
         return False
 
 
-def write_audit(session, *, action, outcome, actor_id=None, resource_id=None, request_id=None):
+def write_audit(session, *, action, outcome, actor_id=None, resource_id=None, request_id=None,
+                member_id=None, member_level=None):
     # Deliberately no arbitrary metadata. Add reviewed action codes and DTOs with their use cases.
     if action not in AUDIT_RESOURCES or outcome not in {"success", "denied", "failed"}:
         raise ValueError("Unknown audit action or outcome")
+    metadata = {}
+    if action in MEMBER_CHANGES and outcome == "success":
+        if member_level not in {"viewer", "contributor"}:
+            raise ValueError("Invalid membership audit level")
+        metadata = {"user_id": str(UUID(str(member_id))), "access_level": member_level}
     session.execute(text(
         "INSERT INTO public.audit_events "
         "(id, actor_id, action, resource_type, resource_id, outcome, request_id, metadata) "
-        "VALUES (:id, :actor, :action, :resource_type, :resource, :outcome, :request, '{}'::jsonb)"
+        "VALUES (:id, :actor, :action, :resource_type, :resource, :outcome, :request, CAST(:metadata AS jsonb))"
     ), {
+        "metadata": json.dumps(metadata),
         "id": uuid4(), "action": action, "outcome": outcome, "resource_type": AUDIT_RESOURCES[action],
         "actor": UUID(str(actor_id)) if actor_id is not None else None,
         "resource": str(UUID(str(resource_id))) if resource_id is not None else None,

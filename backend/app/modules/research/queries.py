@@ -2,7 +2,7 @@
 from sqlalchemy import select, tuple_
 
 from app.modules.evidence.models import SourceRecord
-from app.modules.research.models import CaseEvidence
+from app.modules.research.models import CaseEvidence, CaseMember
 
 
 def attachment_sources(case_id, *columns):
@@ -31,3 +31,13 @@ def report_attachments(case_id, permitted, *, active=False):
     return select_attachments(case_id, CaseEvidence.id, CaseEvidence.source_record_id, SourceRecord.release_id).where(
         publication_scope(permitted)
     )
+
+
+def memberships(case_id):
+    return select(
+        CaseMember.user_id, CaseMember.access_level, CaseMember.added_at, CaseMember.revoked_at,
+    ).where(CaseMember.case_id == case_id)
+
+
+def active_occurrence(case_id, attachment_id):
+    return active_attachments(case_id, SourceRecord.release_id).where(CaseEvidence.id == attachment_id)
