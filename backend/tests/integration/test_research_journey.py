@@ -9,6 +9,7 @@ from app.modules.output.schemas import Snapshot
 from test_disputes import dispute, disputes, list_disputes
 from test_evidence_reads import HIDDEN, occurrences, ok, problem, publish, revoke
 from test_identity import IdentityLab
+from test_overview import fixture_totals, overview
 from test_reports import assess, correction, create_report, output, output_state, report, reports, rights
 from test_research_cases import cases, reject_insert
 from test_reviews import attach, body, comparison, created, new_case, note, notes, reviews
@@ -39,6 +40,10 @@ def test_critical_research_journey(output):
         ast = prior[2][0]
         genome = occurrences(lab.evidence, published["genome"])[0][0]
         detail = ok(lab.request(client, "GET", f"/records/{ast}", params=purpose))
+        dashboard = ok(overview(lab, client, published["ast"]))
+        source_rows, _, flagged_rows, flag_occurrences, _ = fixture_totals(lab.evidence, published["ast"])
+        assert dashboard["source_row_count"] == dashboard["ast_row_count"] == source_rows == 12
+        assert dashboard["flagged_source_row_count"] == flagged_rows < flag_occurrences == 30
         case, etag = new_case(lab, client, headers)
         lab.member(case, collaborator_id, owner_id, "contributor")
         ast_attachment, etag = attach(lab, client, headers, case, etag, ast)
@@ -103,4 +108,4 @@ def test_critical_research_journey(output):
         problem(assess(lab, client, headers, case, draft["id"]), 409, "STATE_CONFLICT")
         assert ok(report(lab, client, case, draft["id"])) == {**draft, "stale": True}
         assert output_state(lab, case)[1:3] == saved[1:3]
-        print("Critical research journey: exact replay, identity, note revision, dissent, dispute, report, denied assessment, revocation, restore, correction, archive, rollback")
+        print("Critical research journey: exact replay, dashboard, identity, note revision, dissent, dispute, report, denied assessment, revocation, restore, correction, archive, rollback")
