@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "tested_commit": "70fd768130f10ce8f0e3277d359dc6742de3499b",
+  "tested_commit": "d713105d0f222a062d8aa818293e8389b12ca9e0",
   "records": [
     {
       "obligation_id": "D-001",
@@ -147,14 +147,16 @@
       ],
       "evidence": [
         "WP-15-verification.md",
-        "recovery.md"
+        "recovery.md",
+        "WP-15-A1-integration-reconciliation.md"
       ],
-      "remaining_requirement": "Independent acceptance of evidence, see D-008 for scans",
-      "reason_outstanding": "Review pending",
-      "dependency": "Coordinator",
-      "release_impact": "RG-05",
-      "coordinator_disposition": "Pending independent disposition",
-      "category": "executed, acceptance pending"
+      "remaining_requirement": "None within the accepted original engineering scope. D-008 and D-012 remain separate.",
+      "reason_outstanding": "Retained for traceability",
+      "dependency": "None within original scope",
+      "release_impact": "Contributes evidence to RG-05 without gate clearance",
+      "coordinator_disposition": "ACCEPTED_ORIGINAL_ENGINEERING_SCOPE",
+      "category": "accepted engineering evidence",
+      "accepted_implementation": "70fd768130f10ce8f0e3277d359dc6742de3499b"
     },
     {
       "obligation_id": "D-007",
@@ -277,7 +279,7 @@
       "task_or_finding": "T-15.04.4",
       "description": "Candidate and gate decision",
       "implementation_status": "Core implemented",
-      "verification_status": "Technical pack prepared",
+      "verification_status": "Main reconciled and ordinary regression repeated",
       "scenario_ids": [
         "DB-01",
         "DB-02",
@@ -355,13 +357,14 @@
       ],
       "evidence": [
         "WP-15-verification.md",
-        "release_report.md"
+        "release_report.md",
+        "WP-15-A1-integration-reconciliation.md"
       ],
-      "remaining_requirement": "Independent review, evaluate current main integration, explicit scope decision and repeat affected suites",
+      "remaining_requirement": "Independent coordinator review of the reconciled candidate and explicit owner scope decision",
       "reason_outstanding": "No self-clearance",
       "dependency": "Coordinator and owner",
       "release_impact": "RG-03/04/05",
-      "coordinator_disposition": "Pending independent disposition",
+      "coordinator_disposition": "PENDING_INDEPENDENT_REVIEW_AFTER_RECONCILIATION",
       "category": "mandatory review or verification"
     },
     {

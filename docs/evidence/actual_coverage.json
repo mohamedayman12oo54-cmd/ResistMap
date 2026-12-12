@@ -50,7 +50,7 @@
       "PASS": 0
     }
   },
-  "candidate": "resistmap/wp-15@70fd768130f10ce8f0e3277d359dc6742de3499b",
+  "candidate": "resistmap/wp-15@d713105d0f222a062d8aa818293e8389b12ca9e0",
   "canonical_contract_sha256": "5a589c81d7ccb9d8dcdcb4b74763d3cb4b53e939326c4ace8958e09c6aad49ad",
   "canonical_contract_version": "0.5.0",
   "conditional_count": 7,
@@ -141,13 +141,12 @@
     "D-003": "Remaining specialist assessment",
     "D-004": "Specialist and consolidated acceptance",
     "D-005": "Remaining specialist assertions and OPS-25 consolidation",
-    "D-006": "Independent acceptance of evidence, see D-008 for scans",
     "D-007": "Shared orchestration, isolation, cleanup, concurrent rechecks and real SQL oracle",
     "D-008": "Dated advisory and repository scan, review relevant high or critical results",
     "D-009": "Consumer reconciliation and traces including ingress",
     "D-010": "Matched workflow, costs, comprehension and domain acceptance. Preserve all twelve authority gates",
     "D-011": "Rights and counts, actor-specific correction restrictions and configuration review",
-    "D-012": "Independent review, evaluate current main integration, explicit scope decision and repeat affected suites",
+    "D-012": "Independent coordinator review of the reconciled candidate and explicit owner scope decision",
     "D-013": "Separate approvals, provenance, compatibility and golden verification before extension"
   },
   "duplicate_operation_ids": [],
@@ -164,7 +163,7 @@
     "RG-05": "NOT_CLEARED"
   },
   "governance_studies": "NOT_EXECUTED",
-  "implementation_backend_tree": "809642c837da8acdc7fbe0a2e35a749b96a6e694",
+  "implementation_backend_tree": "f94dd20d6d5490322ecd4a9d75c7dd1ff7969753",
   "implemented_p0_count": 39,
   "mandatory_core_count": 66,
   "mandatory_totals": {
@@ -182,7 +181,7 @@
     "integrated": "BLOCKED",
     "required": 6
   },
-  "outstanding_count": 13,
+  "outstanding_count": 12,
   "outstanding_register": "outstanding_obligations.json",
   "product_profile": "API_ONLY_LOCAL_SYNTHETIC",
   "recovery": {
@@ -284,22 +283,40 @@
     "PARTIAL": 21,
     "PASS": 39
   },
-  "tested_commit": "70fd768130f10ce8f0e3277d359dc6742de3499b",
+  "tested_commit": "d713105d0f222a062d8aa818293e8389b12ca9e0",
   "tests": {
     "collected": 446,
     "errors": 0,
     "executed": 446,
     "exit": 0,
-    "explicit_recovery_separate": 1,
+    "explicit_recovery_separate": 0,
     "failed": 0,
-    "junit_seconds": 590.934,
+    "junit_seconds": 599.91,
     "passed": 446,
     "skipped": 0,
     "warnings": 1,
     "xfailed": 0,
-    "xpassed": 0
+    "xpassed": 0,
+    "results": "WP-15-A1-test_results.xml"
   },
   "track_a": "PARTIAL",
   "track_a_recommendation": "READY_FOR_COORDINATOR_REVIEW",
-  "unexpected_operation_ids": []
+  "unexpected_operation_ids": [],
+  "registered_obligation_count": 13,
+  "accepted_obligations": {
+    "D-006": "ACCEPTED_ORIGINAL_ENGINEERING_SCOPE"
+  },
+  "reconciliation": {
+    "evidence": "WP-15-A1-integration-reconciliation.md",
+    "main": "6a592766aeb824292042c9c3a6be8da9b594f145",
+    "previous_candidate": "cd868eb3cd660a3b53916342b12ee77c67009803",
+    "original_tested_commit": "70fd768130f10ce8f0e3277d359dc6742de3499b",
+    "reused_from_original": [
+      "recovery",
+      "reproducibility",
+      "bounded_workload"
+    ],
+    "original_scenario_ledger": "acceptance_status.csv",
+    "review": "D-012 pending"
+  }
 }
