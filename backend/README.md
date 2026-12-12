@@ -703,3 +703,46 @@ With the API port free and no active development session, the lifecycle verifier
 The verifier exercises HTTP liveness and readiness through the outage, then verifies a synthetic persistence marker and readiness recovery. It inserts and removes the marker in the disposable test database. Keep the cluster running for subsequent development or use the guarded stop command above.
 
 The foundation tests do not establish full-Core or integrated release readiness. Consumer reconciliation, full authentication, real-data and ML authority gates, and later security, backup/restore, and acceptance obligations retain their assigned scope.
+
+## WP-15 Track A operator handoff
+
+This is an API-only, local synthetic demonstrator. Use the approved Windows x64 CPython 3.13.2 interpreter and the existing dedicated PostgreSQL 18.4 installation at 127.0.0.1 port 5434. The rehearsal assumes an already provisioned controller, restricted runtime directory and test roles. It does not install PostgreSQL or reprovision accounts. Use an exclusive maintenance window. The tests stop and restart this cluster and use the established disposable test profile. Never use an unrelated database or expose the scratch application.
+
+These commands were exercised from backend. The working .venv supplies the approved interpreter and existing wheelhouse. Use a fresh untracked directory on repeat. Do not overwrite a previous environment.
+
+```powershell
+$run = '.\.venv\Scripts\python.exe'
+if (Test-Path .local/wp15) { throw 'Choose a new directory' }
+& $run -I -m venv .local/wp15
+$run = '.\.local\wp15\Scripts\python.exe'
+& $run -V
+& $run -I -m pip --isolated install --no-index --find-links .venv/wheelhouse --only-binary=:all: --require-hashes -r requirements.lock
+& $run -I -m pip --isolated check
+& $run -B -m app.cli.cluster start
+& $run -B -m tools.p0_coverage --check
+& $run -B -m tools.release_contract
+& $run -B -m pytest -q -s --tb=short -p no:cacheprovider tests/unit/test_probe_wp15.py tests/contract tests/integration/test_capabilities.py tests/integration/test_evidence_schema.py tests/integration/test_research_journey.py
+& $run -B -m pytest -q -s --tb=short -p no:cacheprovider tests/integration/recovery_wp15.py
+```
+
+Stop on nonzero exit. The contract writer captures generated.json under .local/&lt;commit&gt; and refreshes [contract_diff.json](../docs/evidence/contract_diff.json). Use a clean committed backend. The explicit [recovery test](tests/integration/recovery_wp15.py) is separate from default collection. It creates an isolated template0 source, uses Alembic upgrade head with the existing test profile, registers and imports only approved genome, AST and crosswalk fixtures, and runs [the ordinary journey](tests/integration/test_research_journey.py). FastAPI lifespan starts under TestClient. Ready is checked at GET /api/v1/health/ready. The native lifecycle tests in the complete suite also launch the actual loopback HTTP service and check liveness, readiness, outage and recovery.
+
+The explicit test runs pg_dump with the backup role, lists and verifies the archive, restores through the migration owner into a second empty database, verifies schema and history, and revokes every restored session before runtime access. It checks an old login is unusable, signs in again, reads history, simulates a failed database write and runs the [workload](tests/integration/workload_wp15.py). Scratch databases are dropped after identity checks. Retain the new receipt, listing and dump only in the controller's restricted backups directory. Do not run the historical archive commands against a working profile. Only the rehearsal's in-memory CSRF keys are fresh. Shared server credentials remain unchanged.
+
+For the complete regression set $receipt to the fresh folder just reported. The example below refuses to overwrite an existing XML file. Stop only a cluster you started after the tests complete.
+
+```powershell
+$receipt = Read-Host 'New rehearsal folder name'
+if ($receipt -notmatch '^wp15-[a-z0-9_]+
+& $run -B -m app.cli.cluster stop
+```
+
+Read the [verification index](../docs/evidence/WP-15-verification.md), [recovery record](../docs/evidence/recovery.md), [timings](../docs/evidence/performance.json), [scenario ledger](../docs/evidence/acceptance_status.csv) and [remaining obligations](../docs/evidence/outstanding_obligations.json) together. A passing suite does not clear the release gates. F-WP10-001, independent assessment, shared ML boundary verification and formal acceptance remain outstanding. No actual consumer, real data, genuine ML, external disclosure, clinical use or scientific approval is established.
+) { throw 'Unexpected folder' }
+$xml = "$env:LOCALAPPDATA\ResistMap\postgresql18\backups\$receipt\full.xml"
+if (Test-Path $xml) { throw 'Existing result' }
+& $run -B -m pytest -q -s --tb=short -p no:cacheprovider --junitxml="$xml"
+& $run -B -m app.cli.cluster stop
+```
+
+Read the [verification index](../docs/evidence/WP-15-verification.md), [recovery record](../docs/evidence/recovery.md), [timings](../docs/evidence/performance.json), [scenario ledger](../docs/evidence/acceptance_status.csv) and [remaining obligations](../docs/evidence/outstanding_obligations.json) together. A passing suite does not clear the release gates. F-WP10-001, independent assessment, shared ML boundary verification and formal acceptance remain outstanding. No actual consumer, real data, genuine ML, external disclosure, clinical use or scientific approval is established.

@@ -1,0 +1,7 @@
+# Producer contract and consumer availability
+
+At `70fd768130f10ce8f0e3277d359dc6742de3499b` and remote main `6a592766aeb824292042c9c3a6be8da9b594f145` the sole frontend entry is [a reservation](../../frontend/README.md). No authorized consumer revision or browser origin was supplied. API-22 and OPS-23 are BLOCKED for the integrated label. There are no browser traces or substitute frontend. The declared product remains API_ONLY_LOCAL_SYNTHETIC.
+
+The producer comparison is in [contract_diff.json](contract_diff.json). Real integration must verify exact Origin and cookie handling, session-bound CSRF on changes, logout and reload, If-Match and ETag reconciliation after 412, access and visibility errors, unavailable capabilities, rights-filtered pages and report denial. Check 401, 403, 404, 409, 412, 422, 428, 429 and 503 handling against actual routes. Do not convert source-row counts into unique isolates or imply scientific validation.
+
+The application JSON boundary returns 400 for query bytes over 4096, 413 for body bytes over 65536 including streamed input, and 422 for invalid DTOs. A request rejected upstream can lack the JSON envelope, including a 413. Check status and media type before parsing. The native malformed request line produced plain 400. No upstream 413 or actual consumer behavior was demonstrated. Preserve the remaining OPS-11 portion and require signed reconciliation and browser traces before any integrated claim.
