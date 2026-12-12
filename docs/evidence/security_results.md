@@ -1,0 +1,12 @@
+# Track A controls and outstanding review
+
+Evidence for `70fd768130f10ce8f0e3277d359dc6742de3499b`. This record consolidates ordinary regression results and inherited controls. It is not a specialist clearance. See [scenario records](acceptance_status.csv) and [obligations](outstanding_obligations.json).
+
+* WP-01 through WP-09 are closed. Existing tests cover the dedicated profile, roles, exact session lifecycle and request boundaries, rights-gated fixtures, scope, immutable references, version conflicts and rollback. The current test results are indexed by class and test name in [JUnit](test_results.xml).
+* WP-10 remains conditional for synthetic integration. [F-WP10-001](https://github.com/mohamedayman12oo54-cmd/ResistMap/pull/11#issuecomment-7633146600) is OPEN_DEFERRED_TO_WP15. DB-14, API-10 and OPS-04 remain partial despite ordinary revoke and restore results. No correction or independent acceptance is claimed.
+* WP-11 to WP-14 functional implementations were accepted and merged. The inherited native journey, membership, detachment, search, distribution and restricted audit tests exercise the implemented behavior. D-002 through D-005 preserve formal review, including DB-19, API-21, OPS-15, OPS-26 and consolidated OPS-25.
+* Existing database failure transport checks distinguish dependency failures and internal failures. The critical journey checked audit-insert rollback and a subsequent successful report. Dedicated native outage checks gave live 200, ready 503 and then ready 200. The isolated [recovery exercise](recovery.md) checked restored grants, session invalidation, a simulated failed write and subsequent success.
+* [Transport limitations](consumer_reconciliation.md) and [six mandatory blocked scenarios](ml_boundary_results.md) remain explicit. No released controls or migrations changed. No claim of new specialist testing arises from rerunning the ordinary project suite.
+* On 2026-12-12, CPython 3.13.2 installed 74 exact packages using pip hash enforcement and passed pip check. The locked environment contains pip-audit 2.10.1. A current advisory assessment and repository secret scan are deferred for authorized specialist verification. No present advisory verdict follows from lock consistency or the inherited WP-01 record. OPS-27 remains partial. Relevant unresolved high or critical results block release.
+
+RG-03 requires accepted S2 evidence, RG-04 requires accepted predecessor and P0 coverage, RG-05 requires all mandatory evidence and independent review. All remain uncleared. See [release report](release_report.md).

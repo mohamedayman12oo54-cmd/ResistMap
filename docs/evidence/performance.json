@@ -1,0 +1,243 @@
+{
+  "tested_commit": "70fd768130f10ce8f0e3277d359dc6742de3499b",
+  "method": "OPS-22 restored dedicated PostgreSQL 18.4, shared pool, FastAPI TestClient, perf_counter milliseconds, nearest-rank per run, process_time seconds, Windows Python working set before/after. 30 reads per worker. Six independent research accounts plus dedicated history owner and technical admin contexts. Plans from replay of captured application SQL via EXPLAIN ANALYZE BUFFERS outside timed runs.",
+  "limits": "Small local fixture, no network latency or PostgreSQL process CPU/RAM measurement. Small sample tails often equal maximum. No SLA, capacity or scientific inference.",
+  "dataset": {
+    "manifest": "backend/tests/fixtures/synthetic/manifest.json",
+    "sha256": "90958e59d6e8ff06b7933ce1b255f066bfcaa16d98950a06e564360e5c8edd4a",
+    "csv_bytes": 1752,
+    "source_occurrences": 20,
+    "ast": 12,
+    "genome": 4,
+    "crosswalk": 4,
+    "restored_dump_sha256": "66ff81b6640c861f1178e46859ebbfbde3fe27fd32b203b9d6bf2a3ddf81fc7b"
+  },
+  "runs": [
+    {
+      "clients": 1,
+      "operations": {
+        "/analytics/ast-distribution": {
+          "count": 4,
+          "p50": 14.533,
+          "p95": 18.418,
+          "max": 18.418
+        },
+        "/analytics/overview": {
+          "count": 3,
+          "p50": 14.354,
+          "p95": 15.318,
+          "max": 15.318
+        },
+        "/analytics/quality-distribution": {
+          "count": 4,
+          "p50": 14.092,
+          "p95": 14.93,
+          "max": 14.93
+        },
+        "/identifiers": {
+          "count": 4,
+          "p50": 12.728,
+          "p95": 13.021,
+          "max": 13.021
+        },
+        "/records": {
+          "count": 3,
+          "p50": 12.305,
+          "p95": 13.488,
+          "max": 13.488
+        },
+        "audit": {
+          "count": 3,
+          "p50": 11.106,
+          "p95": 11.691,
+          "max": 11.691
+        },
+        "case": {
+          "count": 3,
+          "p50": 10.482,
+          "p95": 10.924,
+          "max": 10.924
+        },
+        "conflict": {
+          "count": 1,
+          "p50": 15.79,
+          "p95": 15.79,
+          "max": 15.79
+        },
+        "notes": {
+          "count": 3,
+          "p50": 18.588,
+          "p95": 22.522,
+          "max": 22.522
+        },
+        "report": {
+          "count": 3,
+          "p50": 44.665,
+          "p95": 68.812,
+          "max": 68.812
+        },
+        "write": {
+          "count": 5,
+          "p50": 17.794,
+          "p95": 30.703,
+          "max": 30.703
+        }
+      },
+      "reads": {
+        "count": 30,
+        "p50": 13.638,
+        "p95": 44.665,
+        "max": 68.812
+      },
+      "writes": {
+        "count": 6,
+        "p50": 17.603,
+        "p95": 30.703,
+        "max": 30.703
+      },
+      "pool": {
+        "count": 72,
+        "p50": 0.231,
+        "p95": 0.318,
+        "max": 0.575
+      },
+      "cpu_seconds": 0.625,
+      "wall_seconds": 0.652,
+      "working_set_bytes": [
+        139730944,
+        142254080
+      ],
+      "unexpected_errors": 0
+    },
+    {
+      "clients": 5,
+      "operations": {
+        "/analytics/ast-distribution": {
+          "count": 20,
+          "p50": 61.143,
+          "p95": 99.421,
+          "max": 115.764
+        },
+        "/analytics/overview": {
+          "count": 15,
+          "p50": 61.2,
+          "p95": 75.707,
+          "max": 75.707
+        },
+        "/analytics/quality-distribution": {
+          "count": 20,
+          "p50": 58.363,
+          "p95": 75.853,
+          "max": 89.819
+        },
+        "/identifiers": {
+          "count": 20,
+          "p50": 59.737,
+          "p95": 137.334,
+          "max": 137.625
+        },
+        "/records": {
+          "count": 15,
+          "p50": 63.866,
+          "p95": 73.445,
+          "max": 73.445
+        },
+        "audit": {
+          "count": 15,
+          "p50": 63.376,
+          "p95": 92.731,
+          "max": 92.731
+        },
+        "case": {
+          "count": 15,
+          "p50": 60.399,
+          "p95": 81.546,
+          "max": 81.546
+        },
+        "conflict": {
+          "count": 1,
+          "p50": 81.094,
+          "p95": 81.094,
+          "max": 81.094
+        },
+        "notes": {
+          "count": 15,
+          "p50": 81.623,
+          "p95": 124.81,
+          "max": 124.81
+        },
+        "report": {
+          "count": 15,
+          "p50": 144.26,
+          "p95": 197.705,
+          "max": 197.705
+        },
+        "write": {
+          "count": 5,
+          "p50": 72.216,
+          "p95": 85.517,
+          "max": 85.517
+        }
+      },
+      "reads": {
+        "count": 150,
+        "p50": 64.391,
+        "p95": 144.26,
+        "max": 197.705
+      },
+      "writes": {
+        "count": 6,
+        "p50": 72.216,
+        "p95": 85.517,
+        "max": 85.517
+      },
+      "pool": {
+        "count": 312,
+        "p50": 2.071,
+        "p95": 7.216,
+        "max": 85.389
+      },
+      "cpu_seconds": 2.766,
+      "wall_seconds": 2.341,
+      "working_set_bytes": [
+        142254080,
+        146055168
+      ],
+      "unexpected_errors": 0
+    }
+  ],
+  "plans": {
+    "/identifiers": {
+      "nodes": [
+        "Limit",
+        "Sort",
+        "Nested Loop",
+        "Seq Scan",
+        "Seq Scan"
+      ],
+      "rows": 10,
+      "execution_ms": 0.179,
+      "shared_hits": 27
+    },
+    "/analytics/quality-distribution": {
+      "nodes": [
+        "Limit",
+        "Aggregate",
+        "Sort",
+        "Hash Join",
+        "Seq Scan",
+        "Hash",
+        "Seq Scan"
+      ],
+      "rows": 6,
+      "execution_ms": 0.198,
+      "shared_hits": 8
+    }
+  },
+  "totals": {
+    "reads": 180,
+    "successful_mutations": 10,
+    "expected_412": 2,
+    "unexpected_errors": 0
+  }
+}

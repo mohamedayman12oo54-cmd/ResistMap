@@ -1,0 +1,394 @@
+{
+  "schema_version": 1,
+  "tested_commit": "d713105d0f222a062d8aa818293e8389b12ca9e0",
+  "records": [
+    {
+      "obligation_id": "D-001",
+      "originating_work_package": "WP-10",
+      "task_or_finding": "T-10.02 / F-WP10-001",
+      "description": "Report list authorization and cardinality finding",
+      "implementation_status": "OPEN_DEFERRED_TO_WP15",
+      "verification_status": "Functional report controls rerun. Finding unresolved",
+      "scenario_ids": [
+        "DB-14",
+        "API-10",
+        "OPS-04"
+      ],
+      "evidence": [
+        "WP-10-verification.md",
+        "security_results.md",
+        "https://github.com/mohamedayman12oo54-cmd/ResistMap/pull/11#issuecomment-7633146600"
+      ],
+      "remaining_requirement": "Specialist remediation and independent acceptance",
+      "reason_outstanding": "Track A excludes remediation",
+      "dependency": "Authorized specialist and coordinator",
+      "release_impact": "RG-03/04/05",
+      "coordinator_disposition": "OPEN_DEFERRED_TO_WP15",
+      "category": "existing finding"
+    },
+    {
+      "obligation_id": "D-002",
+      "originating_work_package": "WP-11",
+      "task_or_finding": "T-11.02.3",
+      "description": "Dashboard and S2/M3 acceptance",
+      "implementation_status": "Merged",
+      "verification_status": "Overview, totals and journey rerun",
+      "scenario_ids": [
+        "DB-18",
+        "API-10",
+        "API-14",
+        "OPS-22"
+      ],
+      "evidence": [
+        "WP-11-verification.md",
+        "performance.json"
+      ],
+      "remaining_requirement": "Specialist portions and formal S2/M3 acceptance",
+      "reason_outstanding": "No formal clearance",
+      "dependency": "Coordinator and owner after D-001",
+      "release_impact": "RG-03/04/05",
+      "coordinator_disposition": "Functional acceptance only, outstanding scope preserved",
+      "category": "mandatory review or verification"
+    },
+    {
+      "obligation_id": "D-003",
+      "originating_work_package": "WP-12",
+      "task_or_finding": "T-12.03.1–3",
+      "description": "Membership and detachment",
+      "implementation_status": "Merged and ordinarily reviewed",
+      "verification_status": "Role, rollback, concurrency and history regressions rerun",
+      "scenario_ids": [
+        "API-03",
+        "API-04",
+        "API-05",
+        "API-10",
+        "API-11",
+        "DB-11",
+        "DB-13",
+        "OPS-09",
+        "OPS-10",
+        "OPS-25"
+      ],
+      "evidence": [
+        "WP-12-verification.md",
+        "security_results.md"
+      ],
+      "remaining_requirement": "Remaining specialist assessment",
+      "reason_outstanding": "Outside Track A",
+      "dependency": "Authorized specialist review",
+      "release_impact": "RG-04/05",
+      "coordinator_disposition": "Functional acceptance only, outstanding scope preserved",
+      "category": "mandatory review or verification"
+    },
+    {
+      "obligation_id": "D-004",
+      "originating_work_package": "WP-13",
+      "task_or_finding": "T-13.03",
+      "description": "Identifier search and analytics",
+      "implementation_status": "Merged and ordinarily reviewed",
+      "verification_status": "Exact claims and distribution regressions and workload rerun",
+      "scenario_ids": [
+        "DB-01",
+        "DB-18",
+        "API-07",
+        "API-10",
+        "API-14",
+        "OPS-22"
+      ],
+      "evidence": [
+        "WP-13-verification.md",
+        "performance.json"
+      ],
+      "remaining_requirement": "Specialist and consolidated acceptance",
+      "reason_outstanding": "No independent signoff",
+      "dependency": "Coordinator and specialist",
+      "release_impact": "RG-04/05",
+      "coordinator_disposition": "Functional acceptance only, outstanding scope preserved",
+      "category": "mandatory review or verification"
+    },
+    {
+      "obligation_id": "D-005",
+      "originating_work_package": "WP-14",
+      "task_or_finding": "T-14.01/02",
+      "description": "Restricted audit and failure handling",
+      "implementation_status": "Merged and ordinarily reviewed",
+      "verification_status": "Audit, fallback and grant regressions rerun",
+      "scenario_ids": [
+        "DB-19",
+        "API-21",
+        "OPS-15",
+        "OPS-26",
+        "OPS-25"
+      ],
+      "evidence": [
+        "WP-14-verification.md",
+        "security_results.md"
+      ],
+      "remaining_requirement": "Remaining specialist assertions and OPS-25 consolidation",
+      "reason_outstanding": "Independent assurance pending",
+      "dependency": "Coordinator and specialist",
+      "release_impact": "RG-04/05",
+      "coordinator_disposition": "Functional acceptance only, outstanding scope preserved",
+      "category": "mandatory review or verification"
+    },
+    {
+      "obligation_id": "D-006",
+      "originating_work_package": "WP-15",
+      "task_or_finding": "T-15.03.1–4 / T-15.04.1",
+      "description": "Recovery, reproducibility and evidence",
+      "implementation_status": "Implemented in test harness",
+      "verification_status": "Restored, invalidated, restarted, reproduced and consolidated",
+      "scenario_ids": [
+        "DB-15",
+        "OPS-16",
+        "OPS-17",
+        "OPS-22",
+        "OPS-27"
+      ],
+      "evidence": [
+        "WP-15-verification.md",
+        "recovery.md",
+        "WP-15-A1-integration-reconciliation.md"
+      ],
+      "remaining_requirement": "None within the accepted original engineering scope. D-008 and D-012 remain separate.",
+      "reason_outstanding": "Retained for traceability",
+      "dependency": "None within original scope",
+      "release_impact": "Contributes evidence to RG-05 without gate clearance",
+      "coordinator_disposition": "ACCEPTED_ORIGINAL_ENGINEERING_SCOPE",
+      "category": "accepted engineering evidence",
+      "accepted_implementation": "70fd768130f10ce8f0e3277d359dc6742de3499b"
+    },
+    {
+      "obligation_id": "D-007",
+      "originating_work_package": "WP-15",
+      "task_or_finding": "T-15.02.2–3",
+      "description": "Six mandatory boundary scenarios",
+      "implementation_status": "Disabled Core and isolated probes only",
+      "verification_status": "Integrated execution blocked",
+      "scenario_ids": [
+        "DB-16",
+        "API-16",
+        "API-17",
+        "API-18",
+        "OPS-19",
+        "OPS-20"
+      ],
+      "evidence": [
+        "WP-15-verification.md",
+        "ml_boundary_results.md"
+      ],
+      "remaining_requirement": "Shared orchestration, isolation, cleanup, concurrent rechecks and real SQL oracle",
+      "reason_outstanding": "No shared adapter or separate approved schema",
+      "dependency": "Separate test schema authorization and specialist assessment",
+      "release_impact": "RG-05",
+      "coordinator_disposition": "Pending independent disposition",
+      "category": "mandatory review or verification"
+    },
+    {
+      "obligation_id": "D-008",
+      "originating_work_package": "WP-15",
+      "task_or_finding": "T-15.03.4",
+      "description": "Dependency and repository assurance",
+      "implementation_status": "Lock preserved",
+      "verification_status": "74 pins, hashes, pip check, import and startup",
+      "scenario_ids": [
+        "OPS-27"
+      ],
+      "evidence": [
+        "WP-15-verification.md",
+        "security_results.md"
+      ],
+      "remaining_requirement": "Dated advisory and repository scan, review relevant high or critical results",
+      "reason_outstanding": "Specialized checks outside Track A",
+      "dependency": "Authorized specialist",
+      "release_impact": "RG-05",
+      "coordinator_disposition": "Pending independent disposition",
+      "category": "mandatory review or verification"
+    },
+    {
+      "obligation_id": "D-009",
+      "originating_work_package": "WP-15",
+      "task_or_finding": "T-15.04.2",
+      "description": "Actual frontend",
+      "implementation_status": "Reserved directory only",
+      "verification_status": "No real browser run",
+      "scenario_ids": [
+        "API-22",
+        "OPS-23",
+        "OPS-11"
+      ],
+      "evidence": [
+        "WP-15-verification.md",
+        "consumer_reconciliation.md"
+      ],
+      "remaining_requirement": "Consumer reconciliation and traces including ingress",
+      "reason_outstanding": "Missing approved frontend",
+      "dependency": "Consumer revision, origin and owner",
+      "release_impact": "Integrated label and outstanding transport evidence",
+      "coordinator_disposition": "Pending independent disposition",
+      "category": "conditional"
+    },
+    {
+      "obligation_id": "D-010",
+      "originating_work_package": "WP-15",
+      "task_or_finding": "T-15.04.3",
+      "description": "Authority and researcher studies",
+      "implementation_status": "No authority change",
+      "verification_status": "Not executed",
+      "scenario_ids": [
+        "OPS-28",
+        "OPS-29"
+      ],
+      "evidence": [
+        "WP-15-verification.md",
+        "release_report.md"
+      ],
+      "remaining_requirement": "Matched workflow, costs, comprehension and domain acceptance. Preserve all twelve authority gates",
+      "reason_outstanding": "No study evidence",
+      "dependency": "Researchers, owners and domain authorities",
+      "release_impact": "Scientific and institutional approval",
+      "coordinator_disposition": "Pending independent disposition",
+      "category": "conditional"
+    },
+    {
+      "obligation_id": "D-011",
+      "originating_work_package": "WP-15",
+      "task_or_finding": "T-15.02.1 / T-15.04.1",
+      "description": "Remaining cross-module controls",
+      "implementation_status": "Existing controls unchanged",
+      "verification_status": "Ordinary controls rerun",
+      "scenario_ids": [
+        "DB-09",
+        "OPS-03",
+        "OPS-24"
+      ],
+      "evidence": [
+        "WP-15-verification.md",
+        "security_results.md"
+      ],
+      "remaining_requirement": "Rights and counts, actor-specific correction restrictions and configuration review",
+      "reason_outstanding": "Consolidated independent checks missing",
+      "dependency": "Authorized review",
+      "release_impact": "RG-05",
+      "coordinator_disposition": "Pending independent disposition",
+      "category": "mandatory review or verification"
+    },
+    {
+      "obligation_id": "D-012",
+      "originating_work_package": "WP-15",
+      "task_or_finding": "T-15.04.4",
+      "description": "Candidate and gate decision",
+      "implementation_status": "Core implemented",
+      "verification_status": "Main reconciled and ordinary regression repeated",
+      "scenario_ids": [
+        "DB-01",
+        "DB-02",
+        "DB-03",
+        "DB-04",
+        "DB-05",
+        "DB-06",
+        "DB-07",
+        "DB-08",
+        "DB-09",
+        "DB-10",
+        "DB-11",
+        "DB-12",
+        "DB-13",
+        "DB-14",
+        "DB-15",
+        "DB-16",
+        "DB-17",
+        "DB-18",
+        "DB-19",
+        "DB-20",
+        "API-01",
+        "API-02",
+        "API-03",
+        "API-04",
+        "API-05",
+        "API-06",
+        "API-07",
+        "API-08",
+        "API-09",
+        "API-10",
+        "API-11",
+        "API-12",
+        "API-13",
+        "API-14",
+        "API-15",
+        "API-16",
+        "API-17",
+        "API-18",
+        "API-19",
+        "API-20",
+        "API-21",
+        "API-22",
+        "API-23",
+        "API-24",
+        "OPS-01",
+        "OPS-02",
+        "OPS-03",
+        "OPS-04",
+        "OPS-05",
+        "OPS-06",
+        "OPS-07",
+        "OPS-08",
+        "OPS-09",
+        "OPS-10",
+        "OPS-11",
+        "OPS-12",
+        "OPS-13",
+        "OPS-14",
+        "OPS-15",
+        "OPS-16",
+        "OPS-17",
+        "OPS-18",
+        "OPS-19",
+        "OPS-20",
+        "OPS-21",
+        "OPS-22",
+        "OPS-23",
+        "OPS-24",
+        "OPS-25",
+        "OPS-26",
+        "OPS-27",
+        "OPS-28",
+        "OPS-29"
+      ],
+      "evidence": [
+        "WP-15-verification.md",
+        "release_report.md",
+        "WP-15-A1-integration-reconciliation.md"
+      ],
+      "remaining_requirement": "Independent coordinator review of the reconciled candidate and explicit owner scope decision",
+      "reason_outstanding": "No self-clearance",
+      "dependency": "Coordinator and owner",
+      "release_impact": "RG-03/04/05",
+      "coordinator_disposition": "PENDING_INDEPENDENT_REVIEW_AFTER_RECONCILIATION",
+      "category": "mandatory review or verification"
+    },
+    {
+      "obligation_id": "D-013",
+      "originating_work_package": "WP-15",
+      "task_or_finding": "T-15.04.3",
+      "description": "Genuine ML extension",
+      "implementation_status": "Disabled",
+      "verification_status": "Not applicable to declared profile",
+      "scenario_ids": [
+        "DB-17",
+        "API-19",
+        "OPS-21"
+      ],
+      "evidence": [
+        "WP-15-verification.md",
+        "ml_boundary_results.md"
+      ],
+      "remaining_requirement": "Separate approvals, provenance, compatibility and golden verification before extension",
+      "reason_outstanding": "Outside scope",
+      "dependency": "Owner and scientific approval",
+      "release_impact": "Extension only",
+      "coordinator_disposition": "Pending independent disposition",
+      "category": "conditional"
+    }
+  ]
+}
