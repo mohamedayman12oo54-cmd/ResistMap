@@ -1,5 +1,9 @@
 # WP-15 Track A release report
 
+## Current Track B disposition
+
+[Consolidated verification](WP-15-Track-B-verification.md) records B0-01 acceptance and [the current thirteen-group summary](track_b/remaining_obligations.md). B1-01 and B1-03 evidence is consolidated. OPS-11 remains partial. Specialist decisions, all six integrated boundary cases and final owner disposition remain outstanding. The [execution summary](track_b/track_b_execution_summary.json) supplements the original register without changing scenario classifications.
+
 ## Decision for the coordinator
 
 **READY_FOR_COORDINATOR_REVIEW** for the verification candidate. **NO-GO** for a full Core release. The Core functional implementation is complete. Track A is partial against the original requirements. The permitted local verification produced useful evidence, but no approval follows from this submission. Full WP-15 acceptance remains outstanding.
