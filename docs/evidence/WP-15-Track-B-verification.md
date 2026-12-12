@@ -2,6 +2,8 @@
 
 **READY_FOR_COORDINATOR_REVIEW · Full Core NO-GO.** The coordinator accepted B0-01 and the owner merged [PR 18](https://github.com/mohamedayman12oo54-cmd/ResistMap/pull/18). Verified main `59ca90b3a5fbc83c8686a22140ff30ffa8ee61b1` and accepted head `8c495d87dfc385702f221820a9217cbbb5ff73e8` share tree `89f5b060b1b6ecdd8abf6c8dad2c8d7f49171767`. A1 remains accepted and closed. D-006 is accepted within original engineering scope. D-012 integration review is accepted, with final decision outstanding.
 
+[B3 follow-up](track_b/B3-engineering-verification.md) updates the execution summaries and D-007 below. The prior results remain historical.
+
 ## Evidence basis and new checks
 
 Git comparison from `d713105d0f222a062d8aa818293e8389b12ca9e0` to the B0 merge found no backend differences. The original 446 A1 tests passed with zero failures or skips. This cycle compared the published suites and inspected the source assertions. It reused the producer comparison, inventory of 39 P0 and three disabled P1 operations, 24 Core tables and 190 columns, ten migrations to 0010_audit_read, recovery, offline installation and performance. Their code, lock, fixtures and runtime did not change. No full suite, workload, installation or restoration was repeated.
@@ -35,7 +37,7 @@ B1-01 and B1-03 complete ordinary evidence support. B1-02 requires external inpu
 | D-004 | B1-01 search and analytics consolidated | Accept or return combined scope |
 | D-005 | B1-03 supplied to B2-15 | RG-04 and RG-05 acceptance |
 | D-006 | Original acceptance retained | ACCEPTED_ORIGINAL_ENGINEERING_SCOPE |
-| D-007 | B3 inventory reconciled | Six mandatory scenarios remain blocked |
+| D-007 | Ordinary B3 components verified | Six mandatory scenarios remain blocked |
 | D-008 | Lock evidence distinguished from assurance | Review results before RG-05 |
 | D-009 | B1-02 measured application headers and B4 checked availability | OPS-11 mandatory, RG-06 conditional |
 | D-010 | Study availability checked | Retain authority gates and RG-08 |
@@ -60,7 +62,7 @@ Mandatory Core retains 39 PASS, 21 PARTIAL and six BLOCKED of 66. OPS-11 remains
 
 ## Evidence index
 
-SHA-256 of Git content with LF line endings. The JSON summary hashes its nine companion files. This index also covers the summary.
+SHA-256 of Git content with LF line endings. The JSON summary hashes its ten companion files. This index also covers the summary.
 
 | Deliverable | SHA-256 |
 | --- | --- |
@@ -71,6 +73,7 @@ SHA-256 of Git content with LF line endings. The JSON summary hashes its nine co
 | [B3-ml-boundary-readiness.md](track_b/B3-ml-boundary-readiness.md) | `3f79e1127698a2651bef2a40da59a0c29bf23177f6c13b0825e6dd05c565bda7` |
 | [B4-external-dependencies.md](track_b/B4-external-dependencies.md) | `fcd9dba32e4c483efe829472580e383aa7efa8974deaa8d4d0060a1e1a8569c2` |
 | [B5-release-disposition.md](track_b/B5-release-disposition.md) | `6806b605b792736382b0d95cf5de953ac2afc66f5411f8865c983d19d7c2b7b3` |
-| [track_b_execution_status.csv](track_b/track_b_execution_status.csv) | `859aada7e56be545e1ed48104bc1f06a02e4413724732810845377af326e5cf1` |
-| [track_b_execution_summary.json](track_b/track_b_execution_summary.json) | `bd516065181bea1324c5a53101c7bf569d36ca1b3907731657dd1db3083f1c12` |
-| [remaining_obligations.md](track_b/remaining_obligations.md) | `d0129c966c690f8e52cfe2e06d2d0f74d9711362905a3f63f545399bb98ecd64` |
+| [track_b_execution_status.csv](track_b/track_b_execution_status.csv) | `3b7f7d96dfb0db5d012692cacb7315baa5240b6e4cd89383d1d3bdc04ab13879` |
+| [track_b_execution_summary.json](track_b/track_b_execution_summary.json) | `4bc6c3c9a9d79822f50df2071b0d1c254469c7fd9537061efd572c43628b4e3f` |
+| [remaining_obligations.md](track_b/remaining_obligations.md) | `b137981c7e1e4296760208f7b938e3125d0a07ffb635711d3d87e9f4e290782b` |
+| [B3-engineering-verification.md](track_b/B3-engineering-verification.md) | `664797c6c831e1675ed463d7a0068c897f1dc725d637c85eda2a7bdece4ca161` |

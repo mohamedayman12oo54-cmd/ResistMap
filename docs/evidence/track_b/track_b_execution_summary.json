@@ -200,44 +200,44 @@
     },
     "B3-00": {
       "execution_status": "BLOCKED",
-      "actual_deliverable": "B3-ml-boundary-readiness.md",
-      "completed_this_cycle": "Prerequisites inventoried. No integrated execution",
+      "actual_deliverable": "B3-engineering-verification.md",
+      "completed_this_cycle": "Ordinary components only. Separate integrated approval remains absent",
       "outstanding": "B3-00 authorization and shared application and test storage prerequisites"
     },
     "B3-01": {
       "execution_status": "BLOCKED",
-      "actual_deliverable": "B3-ml-boundary-readiness.md",
-      "completed_this_cycle": "Prerequisites inventoried. No integrated execution",
+      "actual_deliverable": "B3-engineering-verification.md",
+      "completed_this_cycle": "Typed persistence interface only. No optional SQL",
       "outstanding": "B3-00 authorization and shared application and test storage prerequisites"
     },
     "B3-02": {
       "execution_status": "BLOCKED",
-      "actual_deliverable": "B3-ml-boundary-readiness.md",
-      "completed_this_cycle": "Prerequisites inventoried. No integrated execution",
+      "actual_deliverable": "B3-engineering-verification.md",
+      "completed_this_cycle": "Validated ordered sparse snapshots and input errors",
       "outstanding": "B3-00 authorization and shared application and test storage prerequisites"
     },
     "B3-03": {
       "execution_status": "BLOCKED",
-      "actual_deliverable": "B3-ml-boundary-readiness.md",
-      "completed_this_cycle": "Prerequisites inventoried. No integrated execution",
+      "actual_deliverable": "B3-engineering-verification.md",
+      "completed_this_cycle": "Validated diagnostic failure outcomes and result envelopes",
       "outstanding": "B3-00 authorization and shared application and test storage prerequisites"
     },
     "B3-04": {
       "execution_status": "BLOCKED",
-      "actual_deliverable": "B3-ml-boundary-readiness.md",
-      "completed_this_cycle": "Prerequisites inventoried. No integrated execution",
+      "actual_deliverable": "B3-engineering-verification.md",
+      "completed_this_cycle": "Checked case and version identity on DTOs only",
       "outstanding": "B3-00 authorization and shared application and test storage prerequisites"
     },
     "B3-05": {
       "execution_status": "BLOCKED",
-      "actual_deliverable": "B3-ml-boundary-readiness.md",
-      "completed_this_cycle": "Prerequisites inventoried. No integrated execution",
+      "actual_deliverable": "B3-engineering-verification.md",
+      "completed_this_cycle": "Exercised bounded single child and capacity reuse",
       "outstanding": "B3-00 authorization and shared application and test storage prerequisites"
     },
     "B3-06": {
       "execution_status": "BLOCKED",
-      "actual_deliverable": "B3-ml-boundary-readiness.md",
-      "completed_this_cycle": "Prerequisites inventoried. No integrated execution",
+      "actual_deliverable": "B3-engineering-verification.md",
+      "completed_this_cycle": "No transaction during the isolated diagnostic. Integrated wait untested",
       "outstanding": "B3-00 authorization and shared application and test storage prerequisites"
     },
     "B4-01": {
@@ -406,12 +406,12 @@
       "obligation_id": "D-007",
       "origin": "T-15.02.2–3",
       "description": "Six mandatory boundary scenarios",
-      "completed_this_cycle": "B3 inventory reconciled",
+      "completed_this_cycle": "Ordinary snapshots, DTOs and fixed diagnostic verified (track_b/B3-engineering-verification.md)",
       "reused": [
         "WP-15-verification.md",
         "ml_boundary_results.md"
       ],
-      "ordinary_remaining": "Shared synthetic application and persistence prerequisites absent",
+      "ordinary_remaining": "Shared execution and persistence require B3-00",
       "independent_review": "Integrated isolation and consistency review",
       "authorization_or_external_input": "Separate owner authorization and approved test storage",
       "decision": "Six mandatory scenarios remain blocked",
@@ -874,7 +874,17 @@
     "B3-ml-boundary-readiness.md": "3f79e1127698a2651bef2a40da59a0c29bf23177f6c13b0825e6dd05c565bda7",
     "B4-external-dependencies.md": "fcd9dba32e4c483efe829472580e383aa7efa8974deaa8d4d0060a1e1a8569c2",
     "B5-release-disposition.md": "6806b605b792736382b0d95cf5de953ac2afc66f5411f8865c983d19d7c2b7b3",
-    "track_b_execution_status.csv": "859aada7e56be545e1ed48104bc1f06a02e4413724732810845377af326e5cf1",
-    "remaining_obligations.md": "d0129c966c690f8e52cfe2e06d2d0f74d9711362905a3f63f545399bb98ecd64"
+    "track_b_execution_status.csv": "3b7f7d96dfb0db5d012692cacb7315baa5240b6e4cd89383d1d3bdc04ab13879",
+    "remaining_obligations.md": "b137981c7e1e4296760208f7b938e3125d0a07ffb635711d3d87e9f4e290782b",
+    "B3-engineering-verification.md": "664797c6c831e1675ed463d7a0068c897f1dc725d637c85eda2a7bdece4ca161"
+  },
+  "b3_component_verification": {
+    "implementation": "7a5a42af5e4ca20099701e97c0d861125752afe3",
+    "document": "B3-engineering-verification.md",
+    "focused_passed": 52,
+    "regression_passed": 467,
+    "integrated_execution": false,
+    "optional_storage": false,
+    "independent_isolation_accepted": false
   }
 }
