@@ -1,6 +1,6 @@
 # ResistMap backend
 
-The backend runs locally on PostgreSQL 18 and Python 3.13 on Windows x64. Its 35 P0 operations cover health, session access, permitted evidence, research cases, identity diagnostics, reviews, disputes, internal reports, disclosure assessments, and descriptive analytics. Three conditional ML operations expose the disabled boundary. The 24 domain tables cover access, audit, evidence, research, identity, review, and output. Evidence ingestion runs offline. Real data, genomic findings, genuine ML, external disclosure, and non-loopback operation are disabled.
+The backend runs locally on PostgreSQL 18 and Python 3.13 on Windows x64. Its 38 P0 operations cover health, session access, permitted evidence, research cases, identity diagnostics, reviews, disputes, internal reports, disclosure assessments, and descriptive analytics. Three conditional ML operations expose the disabled boundary. The 24 domain tables cover access, audit, evidence, research, identity, review, and output. Evidence ingestion runs offline. Real data, genomic findings, genuine ML, external disclosure, and non-loopback operation are disabled.
 
 Run the following commands in PowerShell from `backend/`. Use the trusted installed CPython executable directly if the Python launcher has no registered installation.
 
@@ -600,6 +600,37 @@ Both DELETE operations return an empty 204 with the case ETag. A detached occurr
 
 Archived cases permit authorized reads only. Each actual change advances the version once. Use the quoted ETag unchanged. Missing or stale versions return 428 or 412. After a lost response or conflict, reload case detail and the relevant list, reconcile the stored state, then decide whether a further write is needed. Never automatically replay a mutation.
 
+## WP-13 exact search and descriptive distributions
+
+Use the existing signed-in client session and the UUID of one published synthetic AST release from the releases list. The examples use the same parameters as the HTTP integration tests.
+
+```powershell
+$scope = "release_id=$releaseId&purpose=engineering_demo"
+$raw = [uri]::EscapeDataString('562.5690')
+$claims = Invoke-RestMethod "$base/identifiers?$scope&namespace=fictional-genome&raw_value=$raw&limit=1&offset=0" -WebSession $jar
+$claims.items
+$claims.has_more
+Invoke-RestMethod "$base/analytics/ast-distribution?$scope&group_by=phenotype_raw" -WebSession $jar
+Invoke-RestMethod "$base/analytics/ast-distribution?$scope&group_by=method_raw&antibiotic_raw=synthetic-agent-a" -WebSession $jar
+Invoke-RestMethod "$base/analytics/quality-distribution?$scope" -WebSession $jar
+```
+
+Supply both namespace (up to 100 characters) and raw_value (up to 2000) as exact URL-encoded strings. Preserve spaces, case, Unicode and trailing zeros. Each result is a candidate claim occurrence. Equal values do not establish biological identity. The AST fixture returns ten claims for `562.5690` and two for `562.56900`. Results sort by source row ordinal, source UUID, field name in C collation, claim ordinal and claim UUID. Limit defaults to 50 (1–100), offset to 0 (0–1000000). Advance offset by the page size while has_more is true. An available release without matches returns an empty page.
+
+Search uses the browsing policy. Distributions require current view and analyze rights. An unavailable release returns 404. Each response describes one release. AST accepts phenotype_raw, antibiotic_raw or method_raw. The optional antibiotic_raw filter compares exact text. Omitting it selects all AST occurrences. Supplying `&antibiotic_raw=` selects only empty strings. Counts retain duplicates and sum to the filtered denominator. Raw groups sort in C order with null first and the empty string separate. These synthetic labels do not establish clinical interpretation or prevalence.
+
+Quality uses rule_code. The denominator includes unflagged rows. A row counts once per rule across versions and may contribute to several different rules. Group sums can exceed the denominator. An empty applicable scope returns zero with no groups. Both distributions allow 200 groups. More groups give HTTP 422 SCOPE_TOO_BROAD without partial results.
+
+Run from backend with the dedicated test database available and the synthetic namespace free.
+
+```powershell
+$run = '.\.venv\Scripts\python.exe'
+& $run -B -m pytest -q -s --tb=short -p no:cacheprovider tests/integration/test_identifier_search.py tests/integration/test_distributions.py tests/contract/test_baseline.py
+& $run -B -m pytest -q -s --tb=short -p no:cacheprovider tests/integration/test_distribution_workload.py
+```
+
+The workload prints separate one-client and five-client latency, Python CPU, working-set and pool measurements. See [WP-13 verification](../docs/evidence/WP-13-verification.md) for the measured scope and limitations.
+
 ## Verification
 
 ```powershell
@@ -608,7 +639,7 @@ Archived cases permit authorized reads only. Each actual change advances the ver
 & $run -I -B -m pip_audit --strict --no-deps --disable-pip -r requirements.lock --progress-spinner off
 ```
 
-The full suite requires the provisioned disposable test database at `0009_case_actions`. It includes controlled dedicated restarts, evidence replay, the native case, lifecycle, dispute, Output and identity checkpoints, the critical research journey, and the OPS-22 review and dashboard workloads. Run it with the API port free, with no active development session on that cluster, and with the pinned fixture namespace absent from the disposable database. Tests seed and remove their own synthetic fixtures. For a DB-free run use `pytest tests/unit tests/contract` through the same Python executable. Contract tests verify semantic validity, exact canonical Git bytes, and the generated 35-P0 and three-disabled-P1 subset.
+The full suite requires the provisioned disposable test database at `0009_case_actions`. It includes controlled dedicated restarts, evidence replay, the native case, lifecycle, dispute, Output and identity checkpoints, the critical research journey, and the OPS-22 review and dashboard workloads. Run it with the API port free, with no active development session on that cluster, and with the pinned fixture namespace absent from the disposable database. Tests seed and remove their own synthetic fixtures. For a DB-free run use `pytest tests/unit tests/contract` through the same Python executable. Contract tests verify semantic validity, exact canonical Git bytes, and the generated 38-P0 and three-disabled-P1 subset.
 
 With the API port free and no active development session, the lifecycle verifier starts its own API process and briefly stops **only** the guarded ResistMap cluster. Run it separately from the suite.
 
