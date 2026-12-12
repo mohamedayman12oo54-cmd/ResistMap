@@ -1,0 +1,11 @@
+# B5 · Disposition prepared for the coordinator and owner
+
+**Full Core NO-GO. No gate cleared.** The implemented API-only synthetic Core contains 39 mandatory operations, three disabled conditional operations, 24 domain tables and 190 fields. Physical revision 0010_audit_read follows ten historical migrations. The A1 suite passed 446 cases. The [A1 acceptance](../WP-15-A1-acceptance.md) and B0 acceptance cover integration and planning. Neither grants release approval.
+
+| Work item | Gate | Original criterion from IP-04 | Available support | Outstanding evidence and decision | Recommendation |
+| --- | --- | --- | --- | --- | --- |
+| B5-01 | RG-03 | 31 cumulative P0; identity, notes/dispute, report and denied disclosure, dashboard; both branches accepted | A1 journey, dashboard, dispute, report and disclosure evidence plus B1-01 | F-WP10-001, joint scope review and formal coordinator S2/M3 acceptance of both branches | HOLD expansion |
+| B5-02 | RG-04 | 39 P0 implemented and accepted; all 24 core tables; no claim of release | Producer comparison, dictionary and grants regression, B1-01 and B1-03 | Accepted RG-03 and D-003 through D-005 assessments. Coordinator and owner must accept applicable P0 evidence | HOLD release verification or obtain explicit partial scope |
+| B5-03 | RG-05 | 66 mandatory scenarios incl six ML boundary scenarios; 39 P0/24 tables; actual semantic spec, grants, restore, reproducible start, performance, scan and review evidence | Original recovery, lock install, bounded timing, A1 regression, B1 transport observation and consolidated ledger | RG-04, all 21 partial and six blocked mandatory assertions, specialist review including D-008 and explicit owner decision | NO-GO |
+
+The [gate register](../../resistmap/05_backend_implementation_plan/IP-04_Release_Gate_Register.csv) governs. [B2](B2-independent-review-handoff.md) is a handoff only. [B3](B3-ml-boundary-readiness.md) integrated acceptance is absent. [B4](B4-external-dependencies.md) decisions govern the additional integrated, institutional and genuine ML labels independently. OPS-11 remains mandatory. The coordinator must reconcile remaining evidence against the exact candidate before owner disposition. No partial scope has been approved here. D-012 final decision remains outstanding.

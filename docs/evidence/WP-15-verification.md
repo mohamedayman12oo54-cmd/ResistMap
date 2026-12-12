@@ -1,5 +1,9 @@
 # WP-15 Track A verification index
 
+## Current Track B evidence
+
+[Track B verification and file hashes](WP-15-Track-B-verification.md) records the B0-01 closure, execution dispositions and current obligations. The original B0 planning inventory remains unchanged.
+
 ## Current integration evidence
 
 [Coordinator acceptance](WP-15-A1-acceptance.md) closes A1 and the D-012 integration review only. The final decision remains open. [Track B planning](track_b/track_b_plan.md) preserves the scenario ledger.
@@ -51,8 +55,9 @@ SHA-256 values cover Git content with LF endings. A1 updates the contract, cover
 | [acceptance_status.csv](acceptance_status.csv) | CSV comparison to IP-04 and executed modules | `82b1d67fd5f9af2dbcbad46158fb94b7bdcdee81446036be3b37f934da707cdb` |
 | [actual_coverage.json](actual_coverage.json) | Recomputed totals, identities and release decision | `d2da61d0b669ab67e099e1e5fd22ad93f1688dc384a467f1495c98a6064d234b` |
 | [consumer_reconciliation.md](consumer_reconciliation.md) | Frontend tree inspection and wire expectations | `23cf6304bc157eef53962b66c00d7d96f4ddd64c165a9cc1970b26abf37e4c28` |
-| [release_report.md](release_report.md) | Gate and scope reconciliation | `d331275b2f42a980b2775a4d979aa7cc8be127bea833440feb801fb3b9cd4525` |
+| [release_report.md](release_report.md) | Gate and scope reconciliation | `8dea47f8034f534841902ed618a54866f169e7a38b1d2aadcd80a32c1de2aa07` |
 | [outstanding_obligations.json](outstanding_obligations.json) | Carry-forward review and dependencies | `f249a9254e7a47c086c828dc28471bf1b6209c4e9e715f8bedacd9a615689ac2` |
 | [WP-15-A1-integration-reconciliation.md](WP-15-A1-integration-reconciliation.md) | A1 integration diff, verification and reuse | `a653152658b5c1463d6c5bf799858a7f30adef91e33aaa7468024c2726c2c5a9` |
 | [WP-15-A1-test_results.xml](WP-15-A1-test_results.xml) | A1 full regression, matched to restricted XML | `92f5d2cba8f0e161adf3a7be2168f863e34bc2c63d0d8ea15dc3ff9f5958e68e` |
 | [WP-15-A1-acceptance.md](WP-15-A1-acceptance.md) | Coordinator disposition and merge identity | `899e03df29ea91a8da92ba3b9b61976f095ed58a9f4e371b81d3a494577a7f12` |
+| [WP-15-Track-B-verification.md](WP-15-Track-B-verification.md) | Current execution and disposition index | `ed7f1cd14dcbf6f512bf92a56ddcc88e4dd7cf7d67d092f25e5e77a0b7b5f55c` |

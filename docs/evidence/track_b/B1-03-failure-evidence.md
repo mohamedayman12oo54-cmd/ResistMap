@@ -1,0 +1,19 @@
+# B1-03 · Ordinary failure evidence
+
+**Evidence consolidation complete. OPS-25 remains PARTIAL.** B2-15 owns independent acceptance for D-003 and D-005. IP-04 requires rollback of a successful business mutation when its audit fails and preservation of denial with bounded, sanitized fallback when the database is unavailable.
+
+The evidence below uses the unchanged integrated backend at d713105d0f222a062d8aa818293e8389b12ca9e0 and [A1 JUnit](../WP-15-A1-test_results.xml). [Original WP-15 JUnit](../test_results.xml) covers 70fd768130f10ce8f0e3277d359dc6742de3499b. WP references identify WP-NN-verification.md under docs/evidence. Named tests are under [backend/tests/integration](../../../backend/tests/integration).
+
+| Source | Ordinary result and limit | Test reference |
+|---|---|---|
+| WP-01 and WP-02 | Shared-transaction failure rolled back the mutation. Session audit insert failure rolled back login/logout changes. Pool pressure and audit lock cases preserved denial. | test_success_and_failure_share_transaction, test_real_audit_insert_failure_rolls_back_session_mutation, test_pool_exhaustion_preserves_denial, test_actual_audit_lock_failure_preserves_write_rejection |
+| WP-03 and WP-04 | Publication failure was invisible to an independent reader. Failed success audit left no partial publication. Explorer read checks support visibility only. | test_publication_failure_is_invisible_and_rolls_back, test_success_audit_failure_rolls_back_publication, test_evidence_reads.py |
+| WP-05 through WP-07 | Case creation, attachment, identity and lifecycle failures preserved prior state or original denial. A bounded lock timeout rolled back attachment work. | test_success_audit_failure_rolls_back_create_and_denial_survives, test_attachment_and_audit_rollback, test_rollback_and_bounded_denial_preserve_original_error, test_lifecycle_rollback_and_denial_audit |
+| WP-08 and WP-09 | Four review and five dispute failure points covered parent and reference consistency, including deferred commit behavior. | test_review_real_failures_roll_back_and_protect_canaries, test_dispute_atomic_write_failures_and_canary_protection |
+| WP-10 | Report and disclosure parent and success-audit failures returned 500 without retained partial output. Failed denial recording preserved the rejection. | test_output_rollback_at_parent_and_audit_and_protects_logs |
+| WP-11 through WP-13 | Membership and detachment audit failures rolled back state and version changes. Fallback preserved rejection. Dashboard recovery and search snapshots are supporting read evidence only. | test_audit_rollback_and_reconciliation, test_denial_audit_fallback, test_detach_scope_preconditions_rollback_and_archive, test_overview_snapshot_and_database_failure_recovery, test_mixed_release_snapshot |
+| WP-14 and WP-15 | The journey rejected a failed report audit, verified unchanged output state, then created a valid report. Event correlation and persisted history were checked. Dependency failures mapped to 503 while internal failures mapped to 500. | test_critical_research_journey, test_audit_business_events_and_read_only, test_database_failure_through_shared_http_mapping |
+
+The [recovery exercise](../recovery.md) at 70fd768 observed a simulated failed write with 500, unchanged case count and subsequent 201. The native outage showed live 200 and ready 503 followed by ready 200. Neither that availability result nor a single failed audit insert settles the full denial-during-outage assertion.
+
+**B2-15 handoff.** An authorized independent reviewer must assess the remaining outage and fallback guarantees across the applicable modules and record a consolidated decision for the coordinator. Retain the published rollback evidence and identify any gaps in the decision. No specialist work or remediation was executed.

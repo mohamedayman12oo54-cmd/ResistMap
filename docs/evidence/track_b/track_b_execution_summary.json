@@ -1,0 +1,880 @@
+{
+  "schema_version": "1.0",
+  "baseline": "59ca90b3a5fbc83c8686a22140ff30ffa8ee61b1",
+  "previous_tested_implementation": "d713105d0f222a062d8aa818293e8389b12ca9e0",
+  "profile": "API_ONLY_LOCAL_SYNTHETIC",
+  "b0": "ACCEPTED_AND_CLOSED",
+  "functional_implementation": "COMPLETE",
+  "full_wp15": "OUTSTANDING",
+  "full_core_release": "NO-GO",
+  "gates": {
+    "RG-03": "NOT_CLEARED",
+    "RG-04": "NOT_CLEARED",
+    "RG-05": "NOT_CLEARED"
+  },
+  "existing_finding": {
+    "F-WP10-001": "OPEN"
+  },
+  "d012": {
+    "integration_review": "ACCEPTED",
+    "final_release_decision": "OUTSTANDING"
+  },
+  "work_item_count": 41,
+  "execution_counts": {
+    "ACCEPTED_AND_CLOSED": 1,
+    "EVIDENCE_CONSOLIDATED": 2,
+    "PARTIAL_EXTERNAL_DEPENDENCY": 1,
+    "AWAITING_INDEPENDENT_REVIEW": 20,
+    "BLOCKED": 9,
+    "NOT_RUN": 2,
+    "NOT_APPLICABLE_TO_DECLARED_PROFILE": 3,
+    "AWAITING_OWNER_DECISION": 3
+  },
+  "workstreams": {
+    "B0": {
+      "ACCEPTED_AND_CLOSED": 1
+    },
+    "B1": {
+      "EVIDENCE_CONSOLIDATED": 2,
+      "PARTIAL_EXTERNAL_DEPENDENCY": 1
+    },
+    "B2": {
+      "AWAITING_INDEPENDENT_REVIEW": 20
+    },
+    "B3": {
+      "BLOCKED": 7
+    },
+    "B4": {
+      "BLOCKED": 2,
+      "NOT_RUN": 2,
+      "NOT_APPLICABLE_TO_DECLARED_PROFILE": 3
+    },
+    "B5": {
+      "AWAITING_OWNER_DECISION": 3
+    }
+  },
+  "work_items": {
+    "B0-01": {
+      "execution_status": "ACCEPTED_AND_CLOSED",
+      "actual_deliverable": "../WP-15-Track-B-verification.md",
+      "completed_this_cycle": "Coordinator accepted B0-01 and owner merged PR 18",
+      "outstanding": "None for planning"
+    },
+    "B1-01": {
+      "execution_status": "EVIDENCE_CONSOLIDATED",
+      "actual_deliverable": "B1-01-search-dashboard-evidence.md",
+      "completed_this_cycle": "Four-row crosswalk complete",
+      "outstanding": "Independent B2-04 through B2-07 acceptance"
+    },
+    "B1-02": {
+      "execution_status": "PARTIAL_EXTERNAL_DEPENDENCY",
+      "actual_deliverable": "B1-02-transport-evidence.md",
+      "completed_this_cycle": "Ordinary application checks complete",
+      "outstanding": "Actual ingress and consumer evidence plus independent acceptance"
+    },
+    "B1-03": {
+      "execution_status": "EVIDENCE_CONSOLIDATED",
+      "actual_deliverable": "B1-03-failure-evidence.md",
+      "completed_this_cycle": "Rollback and denial evidence consolidated",
+      "outstanding": "Independent B2-15 assessment"
+    },
+    "B2-01": {
+      "execution_status": "AWAITING_INDEPENDENT_REVIEW",
+      "actual_deliverable": "B2-independent-review-handoff.md",
+      "completed_this_cycle": "Handoff prepared. No specialist execution",
+      "outstanding": "Separate authorization and independent decision"
+    },
+    "B2-02": {
+      "execution_status": "AWAITING_INDEPENDENT_REVIEW",
+      "actual_deliverable": "B2-independent-review-handoff.md",
+      "completed_this_cycle": "Handoff prepared. No specialist execution",
+      "outstanding": "Separate authorization and independent decision"
+    },
+    "B2-03": {
+      "execution_status": "AWAITING_INDEPENDENT_REVIEW",
+      "actual_deliverable": "B2-independent-review-handoff.md",
+      "completed_this_cycle": "Handoff prepared. No specialist execution",
+      "outstanding": "Separate authorization and independent decision"
+    },
+    "B2-04": {
+      "execution_status": "AWAITING_INDEPENDENT_REVIEW",
+      "actual_deliverable": "B2-independent-review-handoff.md",
+      "completed_this_cycle": "Handoff prepared. No specialist execution",
+      "outstanding": "Separate authorization and independent decision"
+    },
+    "B2-05": {
+      "execution_status": "AWAITING_INDEPENDENT_REVIEW",
+      "actual_deliverable": "B2-independent-review-handoff.md",
+      "completed_this_cycle": "Handoff prepared. No specialist execution",
+      "outstanding": "Separate authorization and independent decision"
+    },
+    "B2-06": {
+      "execution_status": "AWAITING_INDEPENDENT_REVIEW",
+      "actual_deliverable": "B2-independent-review-handoff.md",
+      "completed_this_cycle": "Handoff prepared. No specialist execution",
+      "outstanding": "Separate authorization and independent decision"
+    },
+    "B2-07": {
+      "execution_status": "AWAITING_INDEPENDENT_REVIEW",
+      "actual_deliverable": "B2-independent-review-handoff.md",
+      "completed_this_cycle": "Handoff prepared. No specialist execution",
+      "outstanding": "Separate authorization and independent decision"
+    },
+    "B2-08": {
+      "execution_status": "AWAITING_INDEPENDENT_REVIEW",
+      "actual_deliverable": "B2-independent-review-handoff.md",
+      "completed_this_cycle": "Handoff prepared. No specialist execution",
+      "outstanding": "Separate authorization and independent decision"
+    },
+    "B2-09": {
+      "execution_status": "AWAITING_INDEPENDENT_REVIEW",
+      "actual_deliverable": "B2-independent-review-handoff.md",
+      "completed_this_cycle": "Handoff prepared. No specialist execution",
+      "outstanding": "Separate authorization and independent decision"
+    },
+    "B2-10": {
+      "execution_status": "AWAITING_INDEPENDENT_REVIEW",
+      "actual_deliverable": "B2-independent-review-handoff.md",
+      "completed_this_cycle": "Handoff prepared. No specialist execution",
+      "outstanding": "Separate authorization and independent decision"
+    },
+    "B2-11": {
+      "execution_status": "AWAITING_INDEPENDENT_REVIEW",
+      "actual_deliverable": "B2-independent-review-handoff.md",
+      "completed_this_cycle": "Handoff prepared. No specialist execution",
+      "outstanding": "Separate authorization and independent decision"
+    },
+    "B2-12": {
+      "execution_status": "AWAITING_INDEPENDENT_REVIEW",
+      "actual_deliverable": "B2-independent-review-handoff.md",
+      "completed_this_cycle": "Handoff prepared. No specialist execution",
+      "outstanding": "Separate authorization and independent decision"
+    },
+    "B2-13": {
+      "execution_status": "AWAITING_INDEPENDENT_REVIEW",
+      "actual_deliverable": "B2-independent-review-handoff.md",
+      "completed_this_cycle": "Handoff prepared. No specialist execution",
+      "outstanding": "Separate authorization and independent decision"
+    },
+    "B2-14": {
+      "execution_status": "AWAITING_INDEPENDENT_REVIEW",
+      "actual_deliverable": "B2-independent-review-handoff.md",
+      "completed_this_cycle": "Handoff prepared. No specialist execution",
+      "outstanding": "Separate authorization and independent decision"
+    },
+    "B2-15": {
+      "execution_status": "AWAITING_INDEPENDENT_REVIEW",
+      "actual_deliverable": "B2-independent-review-handoff.md",
+      "completed_this_cycle": "Handoff prepared. No specialist execution",
+      "outstanding": "Separate authorization and independent decision"
+    },
+    "B2-16": {
+      "execution_status": "AWAITING_INDEPENDENT_REVIEW",
+      "actual_deliverable": "B2-independent-review-handoff.md",
+      "completed_this_cycle": "Handoff prepared. No specialist execution",
+      "outstanding": "Separate authorization and independent decision"
+    },
+    "B2-17": {
+      "execution_status": "AWAITING_INDEPENDENT_REVIEW",
+      "actual_deliverable": "B2-independent-review-handoff.md",
+      "completed_this_cycle": "Handoff prepared. No specialist execution",
+      "outstanding": "Separate authorization and independent decision"
+    },
+    "B2-18": {
+      "execution_status": "AWAITING_INDEPENDENT_REVIEW",
+      "actual_deliverable": "B2-independent-review-handoff.md",
+      "completed_this_cycle": "Handoff prepared. No specialist execution",
+      "outstanding": "Separate authorization and independent decision"
+    },
+    "B2-19": {
+      "execution_status": "AWAITING_INDEPENDENT_REVIEW",
+      "actual_deliverable": "B2-independent-review-handoff.md",
+      "completed_this_cycle": "Handoff prepared. No specialist execution",
+      "outstanding": "Separate authorization and independent decision"
+    },
+    "B2-20": {
+      "execution_status": "AWAITING_INDEPENDENT_REVIEW",
+      "actual_deliverable": "B2-independent-review-handoff.md",
+      "completed_this_cycle": "Handoff prepared. No specialist execution",
+      "outstanding": "Separate authorization and independent decision"
+    },
+    "B3-00": {
+      "execution_status": "BLOCKED",
+      "actual_deliverable": "B3-ml-boundary-readiness.md",
+      "completed_this_cycle": "Prerequisites inventoried. No integrated execution",
+      "outstanding": "B3-00 authorization and shared application and test storage prerequisites"
+    },
+    "B3-01": {
+      "execution_status": "BLOCKED",
+      "actual_deliverable": "B3-ml-boundary-readiness.md",
+      "completed_this_cycle": "Prerequisites inventoried. No integrated execution",
+      "outstanding": "B3-00 authorization and shared application and test storage prerequisites"
+    },
+    "B3-02": {
+      "execution_status": "BLOCKED",
+      "actual_deliverable": "B3-ml-boundary-readiness.md",
+      "completed_this_cycle": "Prerequisites inventoried. No integrated execution",
+      "outstanding": "B3-00 authorization and shared application and test storage prerequisites"
+    },
+    "B3-03": {
+      "execution_status": "BLOCKED",
+      "actual_deliverable": "B3-ml-boundary-readiness.md",
+      "completed_this_cycle": "Prerequisites inventoried. No integrated execution",
+      "outstanding": "B3-00 authorization and shared application and test storage prerequisites"
+    },
+    "B3-04": {
+      "execution_status": "BLOCKED",
+      "actual_deliverable": "B3-ml-boundary-readiness.md",
+      "completed_this_cycle": "Prerequisites inventoried. No integrated execution",
+      "outstanding": "B3-00 authorization and shared application and test storage prerequisites"
+    },
+    "B3-05": {
+      "execution_status": "BLOCKED",
+      "actual_deliverable": "B3-ml-boundary-readiness.md",
+      "completed_this_cycle": "Prerequisites inventoried. No integrated execution",
+      "outstanding": "B3-00 authorization and shared application and test storage prerequisites"
+    },
+    "B3-06": {
+      "execution_status": "BLOCKED",
+      "actual_deliverable": "B3-ml-boundary-readiness.md",
+      "completed_this_cycle": "Prerequisites inventoried. No integrated execution",
+      "outstanding": "B3-00 authorization and shared application and test storage prerequisites"
+    },
+    "B4-01": {
+      "execution_status": "BLOCKED",
+      "actual_deliverable": "B4-external-dependencies.md",
+      "completed_this_cycle": "Dependency availability reconciled. No external execution",
+      "outstanding": "Actual consumer revision and browser evidence"
+    },
+    "B4-02": {
+      "execution_status": "BLOCKED",
+      "actual_deliverable": "B4-external-dependencies.md",
+      "completed_this_cycle": "Dependency availability reconciled. No external execution",
+      "outstanding": "Browser traces with authorized consumer"
+    },
+    "B4-03": {
+      "execution_status": "NOT_RUN",
+      "actual_deliverable": "B4-external-dependencies.md",
+      "completed_this_cycle": "Dependency availability reconciled. No external execution",
+      "outstanding": "Researcher and domain evidence requires separate study authorization"
+    },
+    "B4-04": {
+      "execution_status": "NOT_RUN",
+      "actual_deliverable": "B4-external-dependencies.md",
+      "completed_this_cycle": "Dependency availability reconciled. No external execution",
+      "outstanding": "Researcher and domain evidence requires separate study authorization"
+    },
+    "B4-05": {
+      "execution_status": "NOT_APPLICABLE_TO_DECLARED_PROFILE",
+      "actual_deliverable": "B4-external-dependencies.md",
+      "completed_this_cycle": "Dependency availability reconciled. No external execution",
+      "outstanding": "Genuine ML disabled. Separate extension approval and golden evidence required"
+    },
+    "B4-06": {
+      "execution_status": "NOT_APPLICABLE_TO_DECLARED_PROFILE",
+      "actual_deliverable": "B4-external-dependencies.md",
+      "completed_this_cycle": "Dependency availability reconciled. No external execution",
+      "outstanding": "Genuine ML disabled. Separate extension approval and golden evidence required"
+    },
+    "B4-07": {
+      "execution_status": "NOT_APPLICABLE_TO_DECLARED_PROFILE",
+      "actual_deliverable": "B4-external-dependencies.md",
+      "completed_this_cycle": "Dependency availability reconciled. No external execution",
+      "outstanding": "Genuine ML disabled. Separate extension approval and golden evidence required"
+    },
+    "B5-01": {
+      "execution_status": "AWAITING_OWNER_DECISION",
+      "actual_deliverable": "B5-release-disposition.md",
+      "completed_this_cycle": "Disposition prepared. No gate cleared",
+      "outstanding": "Original gate criteria and independent coordinator and owner disposition"
+    },
+    "B5-02": {
+      "execution_status": "AWAITING_OWNER_DECISION",
+      "actual_deliverable": "B5-release-disposition.md",
+      "completed_this_cycle": "Disposition prepared. No gate cleared",
+      "outstanding": "Original gate criteria and independent coordinator and owner disposition"
+    },
+    "B5-03": {
+      "execution_status": "AWAITING_OWNER_DECISION",
+      "actual_deliverable": "B5-release-disposition.md",
+      "completed_this_cycle": "Disposition prepared. No gate cleared",
+      "outstanding": "Original gate criteria and independent coordinator and owner disposition"
+    }
+  },
+  "obligation_count": 13,
+  "outstanding_group_count": 12,
+  "obligations": [
+    {
+      "obligation_id": "D-001",
+      "origin": "T-10.02 / F-WP10-001",
+      "description": "Report list authorization and cardinality finding",
+      "completed_this_cycle": "B2-01 to 03 linked to the existing finding",
+      "reused": [
+        "WP-10-verification.md",
+        "security_results.md",
+        "https://github.com/mohamedayman12oo54-cmd/ResistMap/pull/11#issuecomment-7633146600"
+      ],
+      "ordinary_remaining": "No ordinary fix authorized",
+      "independent_review": "Independent resolution and affected decisions",
+      "authorization_or_external_input": "Separate specialist mandate",
+      "decision": "F-WP10-001 stays open until independently accepted",
+      "source_disposition": "OPEN_DEFERRED_TO_WP15",
+      "status": "OUTSTANDING"
+    },
+    {
+      "obligation_id": "D-002",
+      "origin": "T-11.02.3",
+      "description": "Dashboard and S2/M3 acceptance",
+      "completed_this_cycle": "B1-01 totals and paging consolidated",
+      "reused": [
+        "WP-11-verification.md",
+        "performance.json"
+      ],
+      "ordinary_remaining": "Retain crosswalk for review",
+      "independent_review": "Dashboard scope acceptance",
+      "authorization_or_external_input": "Coordinator after D-001",
+      "decision": "Formal S2/M3 decision",
+      "source_disposition": "Functional acceptance only, outstanding scope preserved",
+      "status": "OUTSTANDING"
+    },
+    {
+      "obligation_id": "D-003",
+      "origin": "T-12.03.1–3",
+      "description": "Membership and detachment",
+      "completed_this_cycle": "B1-03 rollback evidence consolidated",
+      "reused": [
+        "WP-12-verification.md",
+        "security_results.md"
+      ],
+      "ordinary_remaining": "No implementation change identified",
+      "independent_review": "Membership and detachment scope",
+      "authorization_or_external_input": "Authorized specialist",
+      "decision": "RG-04 predecessor acceptance",
+      "source_disposition": "Functional acceptance only, outstanding scope preserved",
+      "status": "OUTSTANDING"
+    },
+    {
+      "obligation_id": "D-004",
+      "origin": "T-13.03",
+      "description": "Identifier search and analytics",
+      "completed_this_cycle": "B1-01 search and analytics consolidated",
+      "reused": [
+        "WP-13-verification.md",
+        "performance.json"
+      ],
+      "ordinary_remaining": "Retain exact text and bounded group evidence",
+      "independent_review": "Search and aggregate completeness",
+      "authorization_or_external_input": "Independent reviewer",
+      "decision": "Accept or return combined scope",
+      "source_disposition": "Functional acceptance only, outstanding scope preserved",
+      "status": "OUTSTANDING"
+    },
+    {
+      "obligation_id": "D-005",
+      "origin": "T-14.01/02",
+      "description": "Restricted audit and failure handling",
+      "completed_this_cycle": "B1-03 supplied to B2-15",
+      "reused": [
+        "WP-14-verification.md",
+        "security_results.md"
+      ],
+      "ordinary_remaining": "Record additional evidence only if subsequently requested",
+      "independent_review": "Audit and fallback guarantees",
+      "authorization_or_external_input": "Independent specialist",
+      "decision": "RG-04 and RG-05 acceptance",
+      "source_disposition": "Functional acceptance only, outstanding scope preserved",
+      "status": "OUTSTANDING"
+    },
+    {
+      "obligation_id": "D-006",
+      "origin": "T-15.03.1–4 / T-15.04.1",
+      "description": "Recovery, reproducibility and evidence",
+      "completed_this_cycle": "Original acceptance retained",
+      "reused": [
+        "WP-15-verification.md",
+        "recovery.md",
+        "WP-15-A1-integration-reconciliation.md"
+      ],
+      "ordinary_remaining": "None outstanding in accepted scope",
+      "independent_review": "None under D-006",
+      "authorization_or_external_input": "No additional approval in scope",
+      "decision": "ACCEPTED_ORIGINAL_ENGINEERING_SCOPE",
+      "source_disposition": "ACCEPTED_ORIGINAL_ENGINEERING_SCOPE",
+      "status": "ACCEPTED_ORIGINAL_ENGINEERING_SCOPE"
+    },
+    {
+      "obligation_id": "D-007",
+      "origin": "T-15.02.2–3",
+      "description": "Six mandatory boundary scenarios",
+      "completed_this_cycle": "B3 inventory reconciled",
+      "reused": [
+        "WP-15-verification.md",
+        "ml_boundary_results.md"
+      ],
+      "ordinary_remaining": "Shared synthetic application and persistence prerequisites absent",
+      "independent_review": "Integrated isolation and consistency review",
+      "authorization_or_external_input": "Separate owner authorization and approved test storage",
+      "decision": "Six mandatory scenarios remain blocked",
+      "source_disposition": "Pending independent disposition",
+      "status": "OUTSTANDING"
+    },
+    {
+      "obligation_id": "D-008",
+      "origin": "T-15.03.4",
+      "description": "Dependency and repository assurance",
+      "completed_this_cycle": "Lock evidence distinguished from assurance",
+      "reused": [
+        "WP-15-verification.md",
+        "security_results.md"
+      ],
+      "ordinary_remaining": "No reinstall needed",
+      "independent_review": "Current advisory and repository disposition",
+      "authorization_or_external_input": "Authorized specialist and dated evidence",
+      "decision": "Review results before RG-05",
+      "source_disposition": "Pending independent disposition",
+      "status": "OUTSTANDING"
+    },
+    {
+      "obligation_id": "D-009",
+      "origin": "T-15.04.2",
+      "description": "Actual frontend",
+      "completed_this_cycle": "B1-02 measured application headers and B4 checked availability",
+      "reused": [
+        "WP-15-verification.md",
+        "consumer_reconciliation.md"
+      ],
+      "ordinary_remaining": "Actual ingress and consumer reconciliation pending",
+      "independent_review": "Independent QA acceptance",
+      "authorization_or_external_input": "Actual consumer revision, configuration, traces and owner",
+      "decision": "OPS-11 mandatory, RG-06 conditional",
+      "source_disposition": "Pending independent disposition",
+      "status": "OUTSTANDING"
+    },
+    {
+      "obligation_id": "D-010",
+      "origin": "T-15.04.3",
+      "description": "Authority and researcher studies",
+      "completed_this_cycle": "Study availability checked",
+      "reused": [
+        "WP-15-verification.md",
+        "release_report.md"
+      ],
+      "ordinary_remaining": "No engineering substitute",
+      "independent_review": "Independent domain review",
+      "authorization_or_external_input": "Approved researcher studies and costs",
+      "decision": "Retain authority gates and RG-08",
+      "source_disposition": "Pending independent disposition",
+      "status": "OUTSTANDING"
+    },
+    {
+      "obligation_id": "D-011",
+      "origin": "T-15.02.1 / T-15.04.1",
+      "description": "Remaining cross-module controls",
+      "completed_this_cycle": "B2-18 to 20 prepared",
+      "reused": [
+        "WP-15-verification.md",
+        "security_results.md"
+      ],
+      "ordinary_remaining": "No new ordinary defect identified",
+      "independent_review": "Cross-surface rights, correction roles and configuration",
+      "authorization_or_external_input": "Authorized independent reviewers",
+      "decision": "RG-05 outstanding",
+      "source_disposition": "Pending independent disposition",
+      "status": "OUTSTANDING"
+    },
+    {
+      "obligation_id": "D-012",
+      "origin": "T-15.04.4",
+      "description": "Candidate and gate decision",
+      "completed_this_cycle": "B5 dispositions prepared",
+      "reused": [
+        "WP-15-verification.md",
+        "release_report.md",
+        "WP-15-A1-integration-reconciliation.md",
+        "WP-15-A1-acceptance.md"
+      ],
+      "ordinary_remaining": "Consolidate future qualifying evidence for exact candidate",
+      "independent_review": "Original gate evidence requires independent acceptance",
+      "authorization_or_external_input": "Coordinator and owner decisions",
+      "decision": "Integration accepted, final decision outstanding",
+      "source_disposition": "INTEGRATION_REVIEW_ACCEPTED_FINAL_RELEASE_DECISION_OUTSTANDING",
+      "status": "OUTSTANDING"
+    },
+    {
+      "obligation_id": "D-013",
+      "origin": "T-15.04.3",
+      "description": "Genuine ML extension",
+      "completed_this_cycle": "B4 metadata inventoried only",
+      "reused": [
+        "WP-15-verification.md",
+        "ml_boundary_results.md"
+      ],
+      "ordinary_remaining": "No Core implementation assigned",
+      "independent_review": "Future independent compatibility and trust decisions",
+      "authorization_or_external_input": "Separate WP-16 authority, scientific approval and approved inputs",
+      "decision": "RG-07 disabled outside profile",
+      "source_disposition": "Pending independent disposition",
+      "status": "OUTSTANDING"
+    }
+  ],
+  "scenario_count": 73,
+  "mandatory_count": 66,
+  "conditional_count": 7,
+  "mandatory_totals": {
+    "BLOCKED": 6,
+    "FAIL": 0,
+    "NOT_APPLICABLE_TO_DECLARED_PROFILE": 0,
+    "NOT_RUN": 0,
+    "PARTIAL": 21,
+    "PASS": 39
+  },
+  "status_totals": {
+    "BLOCKED": 8,
+    "FAIL": 0,
+    "NOT_APPLICABLE_TO_DECLARED_PROFILE": 3,
+    "NOT_RUN": 2,
+    "PARTIAL": 21,
+    "PASS": 39
+  },
+  "scenario_records": {
+    "DB-01": {
+      "applicability": "CORE",
+      "status": "PASS"
+    },
+    "DB-02": {
+      "applicability": "CORE",
+      "status": "PASS"
+    },
+    "DB-03": {
+      "applicability": "CORE",
+      "status": "PASS"
+    },
+    "DB-04": {
+      "applicability": "CORE",
+      "status": "PASS"
+    },
+    "DB-05": {
+      "applicability": "CORE",
+      "status": "PASS"
+    },
+    "DB-06": {
+      "applicability": "CORE",
+      "status": "PASS"
+    },
+    "DB-07": {
+      "applicability": "CORE",
+      "status": "PASS"
+    },
+    "DB-08": {
+      "applicability": "CORE",
+      "status": "PASS"
+    },
+    "DB-09": {
+      "applicability": "CORE",
+      "status": "PARTIAL"
+    },
+    "DB-10": {
+      "applicability": "CORE",
+      "status": "PASS"
+    },
+    "DB-11": {
+      "applicability": "CORE",
+      "status": "PASS"
+    },
+    "DB-12": {
+      "applicability": "CORE",
+      "status": "PASS"
+    },
+    "DB-13": {
+      "applicability": "CORE",
+      "status": "PASS"
+    },
+    "DB-14": {
+      "applicability": "CORE",
+      "status": "PARTIAL"
+    },
+    "DB-15": {
+      "applicability": "CORE",
+      "status": "PASS"
+    },
+    "DB-16": {
+      "applicability": "CORE_ML_BOUNDARY",
+      "status": "BLOCKED"
+    },
+    "DB-17": {
+      "applicability": "GENUINE_ML",
+      "status": "NOT_APPLICABLE_TO_DECLARED_PROFILE"
+    },
+    "DB-18": {
+      "applicability": "CORE",
+      "status": "PARTIAL"
+    },
+    "DB-19": {
+      "applicability": "CORE",
+      "status": "PARTIAL"
+    },
+    "DB-20": {
+      "applicability": "CORE",
+      "status": "PASS"
+    },
+    "API-01": {
+      "applicability": "CORE",
+      "status": "PASS"
+    },
+    "API-02": {
+      "applicability": "CORE",
+      "status": "PASS"
+    },
+    "API-03": {
+      "applicability": "CORE",
+      "status": "PARTIAL"
+    },
+    "API-04": {
+      "applicability": "CORE",
+      "status": "PARTIAL"
+    },
+    "API-05": {
+      "applicability": "CORE",
+      "status": "PARTIAL"
+    },
+    "API-06": {
+      "applicability": "CORE",
+      "status": "PASS"
+    },
+    "API-07": {
+      "applicability": "CORE",
+      "status": "PARTIAL"
+    },
+    "API-08": {
+      "applicability": "CORE",
+      "status": "PASS"
+    },
+    "API-09": {
+      "applicability": "CORE",
+      "status": "PASS"
+    },
+    "API-10": {
+      "applicability": "CORE",
+      "status": "PARTIAL"
+    },
+    "API-11": {
+      "applicability": "CORE",
+      "status": "PASS"
+    },
+    "API-12": {
+      "applicability": "CORE",
+      "status": "PASS"
+    },
+    "API-13": {
+      "applicability": "CORE",
+      "status": "PASS"
+    },
+    "API-14": {
+      "applicability": "CORE",
+      "status": "PARTIAL"
+    },
+    "API-15": {
+      "applicability": "CORE",
+      "status": "PASS"
+    },
+    "API-16": {
+      "applicability": "CORE_ML_BOUNDARY",
+      "status": "BLOCKED"
+    },
+    "API-17": {
+      "applicability": "CORE_ML_BOUNDARY",
+      "status": "BLOCKED"
+    },
+    "API-18": {
+      "applicability": "CORE_ML_BOUNDARY",
+      "status": "BLOCKED"
+    },
+    "API-19": {
+      "applicability": "GENUINE_ML",
+      "status": "NOT_APPLICABLE_TO_DECLARED_PROFILE"
+    },
+    "API-20": {
+      "applicability": "CORE",
+      "status": "PASS"
+    },
+    "API-21": {
+      "applicability": "CORE",
+      "status": "PARTIAL"
+    },
+    "API-22": {
+      "applicability": "ACTUAL_FRONTEND",
+      "status": "BLOCKED"
+    },
+    "API-23": {
+      "applicability": "CORE",
+      "status": "PASS"
+    },
+    "API-24": {
+      "applicability": "CORE",
+      "status": "PASS"
+    },
+    "OPS-01": {
+      "applicability": "CORE",
+      "status": "PASS"
+    },
+    "OPS-02": {
+      "applicability": "CORE",
+      "status": "PASS"
+    },
+    "OPS-03": {
+      "applicability": "CORE",
+      "status": "PARTIAL"
+    },
+    "OPS-04": {
+      "applicability": "CORE",
+      "status": "PARTIAL"
+    },
+    "OPS-05": {
+      "applicability": "CORE",
+      "status": "PASS"
+    },
+    "OPS-06": {
+      "applicability": "CORE",
+      "status": "PASS"
+    },
+    "OPS-07": {
+      "applicability": "CORE",
+      "status": "PASS"
+    },
+    "OPS-08": {
+      "applicability": "CORE",
+      "status": "PASS"
+    },
+    "OPS-09": {
+      "applicability": "CORE",
+      "status": "PARTIAL"
+    },
+    "OPS-10": {
+      "applicability": "CORE",
+      "status": "PASS"
+    },
+    "OPS-11": {
+      "applicability": "CORE",
+      "status": "PARTIAL"
+    },
+    "OPS-12": {
+      "applicability": "CORE",
+      "status": "PASS"
+    },
+    "OPS-13": {
+      "applicability": "CORE",
+      "status": "PASS"
+    },
+    "OPS-14": {
+      "applicability": "CORE",
+      "status": "PASS"
+    },
+    "OPS-15": {
+      "applicability": "CORE",
+      "status": "PARTIAL"
+    },
+    "OPS-16": {
+      "applicability": "CORE",
+      "status": "PASS"
+    },
+    "OPS-17": {
+      "applicability": "CORE",
+      "status": "PASS"
+    },
+    "OPS-18": {
+      "applicability": "CORE",
+      "status": "PASS"
+    },
+    "OPS-19": {
+      "applicability": "CORE_ML_BOUNDARY",
+      "status": "BLOCKED"
+    },
+    "OPS-20": {
+      "applicability": "CORE_ML_BOUNDARY",
+      "status": "BLOCKED"
+    },
+    "OPS-21": {
+      "applicability": "GENUINE_ML",
+      "status": "NOT_APPLICABLE_TO_DECLARED_PROFILE"
+    },
+    "OPS-22": {
+      "applicability": "CORE",
+      "status": "PARTIAL"
+    },
+    "OPS-23": {
+      "applicability": "ACTUAL_FRONTEND",
+      "status": "BLOCKED"
+    },
+    "OPS-24": {
+      "applicability": "CORE",
+      "status": "PARTIAL"
+    },
+    "OPS-25": {
+      "applicability": "CORE",
+      "status": "PARTIAL"
+    },
+    "OPS-26": {
+      "applicability": "CORE",
+      "status": "PARTIAL"
+    },
+    "OPS-27": {
+      "applicability": "CORE",
+      "status": "PARTIAL"
+    },
+    "OPS-28": {
+      "applicability": "GOVERNANCE",
+      "status": "NOT_RUN"
+    },
+    "OPS-29": {
+      "applicability": "GOVERNANCE",
+      "status": "NOT_RUN"
+    }
+  },
+  "reused_regression": {
+    "collected": 446,
+    "errors": 0,
+    "executed": 446,
+    "exit": 0,
+    "explicit_recovery_separate": 0,
+    "failed": 0,
+    "junit_seconds": 599.91,
+    "passed": 446,
+    "skipped": 0,
+    "warnings": 1,
+    "xfailed": 0,
+    "xpassed": 0,
+    "results": "WP-15-A1-test_results.xml"
+  },
+  "new_verification": {
+    "full_suite_rerun": false,
+    "transport": {
+      "rejections": 5,
+      "returned_statuses": [
+        400,
+        422,
+        400,
+        413,
+        413
+      ],
+      "media_type": "application/json",
+      "sql_statements_observed": 0,
+      "cookies_set": 0,
+      "subsequent_live": 200,
+      "exit_code": 0,
+      "measured_seconds": 0.136
+    },
+    "specialist_execution": false,
+    "integrated_boundary_execution": false
+  },
+  "sha256_lf": {
+    "B1-01-search-dashboard-evidence.md": "db178572cde4217cc7bf12d0f56664564294fc4cebe5dac748cd904ec3b4e201",
+    "B1-02-transport-evidence.md": "115fcd097baf42fd941ff22ed09260f79befb9f8bfb8c603f5909a5b6e00e0c2",
+    "B1-03-failure-evidence.md": "1a7a13200d3dd7673183302ca100ddb0889c8ccc01aa029afe1d813ab98bfc2a",
+    "B2-independent-review-handoff.md": "aeeaab828604fa35c749e35765820dc7a005e71ec822bad67004b8e1032dddc5",
+    "B3-ml-boundary-readiness.md": "3f79e1127698a2651bef2a40da59a0c29bf23177f6c13b0825e6dd05c565bda7",
+    "B4-external-dependencies.md": "fcd9dba32e4c483efe829472580e383aa7efa8974deaa8d4d0060a1e1a8569c2",
+    "B5-release-disposition.md": "6806b605b792736382b0d95cf5de953ac2afc66f5411f8865c983d19d7c2b7b3",
+    "track_b_execution_status.csv": "859aada7e56be545e1ed48104bc1f06a02e4413724732810845377af326e5cf1",
+    "remaining_obligations.md": "d0129c966c690f8e52cfe2e06d2d0f74d9711362905a3f63f545399bb98ecd64"
+  }
+}
