@@ -22,6 +22,7 @@ BACKUP_PREFIX = {
     "0006_reviews": "wp09-pre-",
     "0007_disputes": "wp10-pre-",
     "0008_output": "wp12-pre-",
+    "0009_case_actions": "wp14-pre-",
 }
 
 

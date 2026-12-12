@@ -14,7 +14,7 @@ class AuditEvent(Base):
         CheckConstraint("outcome IN ('success', 'denied', 'failed')", name="ck_audit_outcome"),
         Index("ix_audit_resource_time", "resource_type", "resource_id", "created_at"),
         Index("ix_audit_time_id", "created_at", "id"),
-        # Runtime may append audit records but cannot read them back.
+        # Runtime appends directly and reads only via the restricted page function.
         {"schema": "public", "implicit_returning": False},
     )
 
