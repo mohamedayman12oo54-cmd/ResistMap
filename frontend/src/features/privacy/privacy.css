@@ -1,0 +1,48 @@
+.pv section{scroll-margin-top:110px}
+.pv-sec{margin-top:clamp(64px,7vw,104px)}
+.pv .pf-hero-art{right:0;width:min(52vw,860px);top:clamp(84px,6vw,100px)}
+.pv-card{background:rgba(255,249,243,.9);border:1px solid #fff;border-radius:22px;box-shadow:0 8px 24px rgba(70,20,30,.07);transition:translate .2s,border-color .2s}
+.pv-card:hover{translate:0 -3px;border-color:#e8c3c6}
+.pv-approach{display:grid;grid-template-columns:43fr 57fr;gap:32px;align-items:center}
+.pv-key{width:100%;height:auto;-webkit-mask-image:radial-gradient(ellipse at center,#000 58%,transparent 74%);mask-image:radial-gradient(ellipse at center,#000 58%,transparent 74%);scale:1.15}
+.pv-approach ul{display:grid;grid-template-columns:1fr 1fr;gap:20px;list-style:none}
+.pv-approach li{display:flex;gap:18px;padding:24px}
+.pv-approach .pf-tile{width:56px;height:56px;border-radius:14px}
+.pv-approach h3{font-size:clamp(18px,1.4vw,21px);margin-bottom:6px}.pv-approach p{font-size:14.5px;line-height:1.6}
+.pv-scope{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.pv-scope article{display:grid;grid-template-columns:44fr 56fr;align-items:center;padding:28px;border-radius:28px;border:1px solid #fff;box-shadow:0 8px 24px rgba(70,20,30,.07)}
+.pv-scope .rs-public{background:linear-gradient(135deg,#e4ece6,#f8f5ef)}.pv-scope .rs-protected{background:linear-gradient(135deg,#fbe8e1,#f5dfda)}
+.pv-scope img{width:100%;height:auto;-webkit-mask-image:radial-gradient(ellipse at center,#000 55%,transparent 72%);mask-image:radial-gradient(ellipse at center,#000 55%,transparent 72%);scale:1.15}
+.pv-scope div{padding-left:28px;margin-left:12px;border-left:1px solid rgba(9,56,45,.18)}
+.pv-scope svg{color:var(--burgundy);margin-bottom:10px}
+.pv-scope h3{font-size:clamp(20px,1.8vw,27px);margin-bottom:10px}.pv-scope p{font-size:15.5px;line-height:1.65}
+.pv-bounds{position:relative;overflow:hidden;display:grid;grid-template-columns:1.7fr repeat(4,1fr);padding:56px 28px 56px 110px;border-radius:32px;color:var(--sage);background:linear-gradient(135deg,#064638,#09382d 55%,#062c24);box-shadow:0 18px 40px rgba(6,44,36,.24)}
+.pv-bounds>img{position:absolute;top:0;height:100%;object-fit:cover;pointer-events:none}
+.pv-bounds>.l{left:0;width:150px;-webkit-mask-image:linear-gradient(90deg,#000 45%,transparent);mask-image:linear-gradient(90deg,#000 45%,transparent)}
+.pv-bounds>.r{right:0;width:90px;opacity:.5;-webkit-mask-image:linear-gradient(270deg,#000 20%,transparent);mask-image:linear-gradient(270deg,#000 20%,transparent)}
+.pv-bounds header,.pv-bounds article{position:relative;padding:0 22px}
+.pv-bounds article{border-left:1px solid rgba(255,255,255,.18)}
+.pv-bounds .pf-eyebrow{color:var(--rose)}
+.pv-bounds h2{color:#fff;font-size:clamp(30px,2.9vw,44px);margin:14px 0}
+.pv-bounds header>p:last-child{font-size:15px;line-height:1.7}
+.pv-bounds article svg{color:var(--rose)}
+.pv-bounds h3{color:#fff;font-size:19px;margin:16px 0 8px}.pv-bounds article p{font-size:14px;line-height:1.65}
+.pv-faqs{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;align-items:start}
+.pv-faqs .faq{margin:0 0 12px;box-shadow:0 4px 14px rgba(70,20,30,.05)}
+.pv-faqs .faq button{min-height:60px;padding:12px 22px;font-size:15.5px}
+.pv-faqs .answer p{padding-inline:22px;font-size:15px;line-height:1.7}
+.pv-faqs .open .answer p{padding-bottom:18px}
+.pv .pf-notice{margin-top:0}
+@media(max-width:1180px){
+  .pv-approach{grid-template-columns:1fr}.pv-key{max-width:620px;margin:0 auto}
+  .pv-scope{grid-template-columns:1fr}
+  .pv-bounds{grid-template-columns:1fr 1fr;gap:32px 0;padding:40px 20px}.pv-bounds header{grid-column:1/-1}.pv-bounds article{border:0}.pv-bounds>img{opacity:.2}
+}
+@media(max-width:820px){.pv .pf-hero-art{width:calc(100% + 48px);top:auto}.pv-faqs{grid-template-columns:1fr}}
+@media(max-width:600px){
+  .pv-approach ul,.pv-bounds{grid-template-columns:1fr}
+  .pv-scope article{grid-template-columns:1fr;padding:22px}.pv-scope img{max-width:280px;margin:0 auto}
+  .pv-scope div{padding:18px 0 0;margin:0;border-left:0;border-top:1px solid rgba(9,56,45,.18)}
+}
+@media(min-width:821px){.pv .pf-hero{min-height:clamp(480px,37vw,560px);padding-bottom:32px}.pv .pf-hero-art{top:clamp(90px,7vw,120px)}.pv .pv-sec:first-of-type{margin-top:40px}}
+.pv #our-approach{margin-top:clamp(32px,3vw,48px)}
