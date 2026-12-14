@@ -1,0 +1,17 @@
+.rm-help{min-height:100dvh;display:grid;place-items:center;background:linear-gradient(130deg,#fff6f1,#e8f4f3);padding:24px 14px}
+.rm-help section,dialog.rm-draft{box-sizing:border-box;width:min(100%,560px);padding:clamp(24px,5vw,46px);border-radius:24px;border:1px solid #dbe8e7;background:white;color:#17394a;font:16px/1.55 system-ui;box-shadow:0 18px 55px #0e465012}
+dialog.rm-draft{width:min(92vw,540px);max-height:92dvh;margin:auto;overflow:auto}
+.rm-draft::backdrop{background:#06273799}
+.rm-help h1{font-size:clamp(26px,5vw,34px);letter-spacing:-.04em;font-weight:750;line-height:1.15;margin:22px 0 14px}
+.rm-help h2,.rm-draft h2{font-weight:700;font-size:21px;margin:24px 0 6px}
+.rm-draft h2{margin-top:0}
+.rm-help p,.rm-draft p{color:#496174;margin:10px 0 18px}
+.rm-help a,.rm-draft a,.rm-help button,.rm-draft button{display:inline-flex;align-items:center;gap:8px;color:#00695f;font-weight:650;cursor:pointer}
+.rm-help button,.rm-draft button,.rm-draft a{padding:12px 16px;border-radius:12px;background:#00695f;color:white}
+.rm-help button:hover,.rm-draft button:hover,.rm-draft a:hover{background:#00463e}
+.rm-help input,.rm-draft textarea{box-sizing:border-box;display:block;width:100%;font:inherit;padding:12px 14px;margin:6px 0 18px;border:1px solid #9eb7bd;border-radius:12px}
+.rm-draft textarea{min-height:170px;resize:vertical}
+.rm-draft div{display:flex;gap:8px;flex-wrap:wrap}
+.rm-draft div button:last-child{color:#174351;background:#edf5f4}
+.rm-help hr{margin:24px 0;border-color:#dce9ec}
+.rm-help .rm-key{margin-top:28px;color:#007365}

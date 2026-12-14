@@ -1,0 +1,73 @@
+/* UI-07. Base rules = tablet/mobile (stacked). Desktop (>=1024px) places every
+   element at its 1672 x 941 reference coordinates, scaled by --s. */
+.ev{--s:1px;min-height:100svh;background:linear-gradient(135deg,#fff9f3,#f5dfda 55%,#efd0c9);color:#24332f;font-family:var(--sans)}
+.ev *{box-sizing:border-box;margin:0;padding:0}
+.ev-stage{max-width:660px;margin:0 auto;padding:20px 16px 32px}
+.ev .fit{display:inline}
+.ev-brand{display:block;width:200px}.ev .logo{display:block;width:100%;height:auto;max-width:none}
+.ev-accent{display:block;width:70px;height:4px;background:#850c30;margin:10px 0!important}
+.ev-desc{font-size:15px;font-weight:500;color:#2b1a1c}
+.ev-head{font:700 clamp(30px,7vw,48px)/1.12 var(--serif);letter-spacing:-.035em;color:#062c24;margin-top:14px!important}
+.ev-head .accent{color:#700a24}
+.ev-text{margin-top:12px!important;border-left:4px solid #850c30;padding-left:14px!important;font-size:16px;line-height:1.55;color:#17362e}
+.ev-text br{display:none}
+.ev-card{margin-top:20px!important;padding:16px 18px 22px!important;border-radius:24px;background:rgba(255,246,241,.95);border:1px solid #fff;box-shadow:0 24px 64px rgba(70,20,30,.12);text-align:center}
+.ev-surface,.ev-rule{display:none}
+.ev-art{display:block;width:220px;height:auto;margin:0 auto!important}
+.ev h1{font:700 clamp(28px,8vw,44px)/1.15 var(--serif);letter-spacing:-.035em;color:#700a24}
+.ev-sub{margin-top:8px!important;font-size:16px;line-height:1.5;color:#34423e}
+.ev-mail{display:inline-flex;align-items:center;gap:12px;max-width:100%;margin-top:14px!important;padding:12px 20px!important;border-radius:99px;background:#f5dfda;color:#09382d;font-size:16px;font-weight:600;overflow-wrap:anywhere}
+.ev-mail svg{flex:none;width:22px;height:22px;color:#700a24}
+.ev-code{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;max-width:440px;height:56px;margin:18px auto 0!important}
+.ev-code span{display:grid;place-items:center;border:1.5px solid #dccbc6;border-radius:14px;background:rgba(255,255,255,.45);font-size:24px;font-weight:600;color:#09382d;transition:border-color .18s,box-shadow .18s}
+.ev-code span.on{border-color:#850c30;box-shadow:0 0 0 4px rgba(165,16,58,.15)}
+.ev-code[data-invalid=true] span{border-color:#a32135}
+.ev-code input{position:absolute;inset:0;width:100%;height:100%;border:0;outline:0;background:transparent;color:transparent;caret-color:transparent;font-size:16px;cursor:text}
+.ev-code input::selection{background:transparent}
+.ev-code input:disabled{cursor:not-allowed}
+.ev-error{display:flex;align-items:center;justify-content:center;gap:7px;min-height:30px;padding:6px 0!important;font-size:13px;line-height:1.3;color:#a32135}
+.ev-error svg{flex:none;width:16px;height:16px}
+.ev-submit{width:100%;height:56px;border:0;border-radius:99px;cursor:pointer;background:linear-gradient(180deg,#a5103a,#850c30 52%,#600a22);color:#fff;font:600 18px var(--sans);box-shadow:0 12px 24px rgba(133,12,48,.2);transition:filter .18s}
+.ev-submit:hover:not(:disabled){filter:brightness(1.12)}
+.ev-submit svg{width:1.2em;height:1.2em;vertical-align:-.2em;margin-left:10px!important;transition:translate .18s}
+.ev-submit:hover:not(:disabled) svg{translate:4px 0}
+.ev button:disabled{opacity:.55;cursor:not-allowed}
+.ev-resend{margin-top:16px!important;font-size:15px;line-height:1.6;color:#34423e}
+.ev-resend button{border:0;background:none;cursor:pointer;font-family:inherit;font-size:inherit;font-weight:600;color:#850c30}
+.ev-resend button:hover:not(:disabled),.ev-change:hover,.ev-back:hover{text-decoration:underline}
+.ev-change,.ev-back{display:inline-block;color:#850c30;font-size:15px;font-weight:600;text-decoration:none}
+.ev-change{margin-top:10px!important}
+.ev-note{display:flex;align-items:center;gap:10px;margin-top:18px!important;padding:12px 16px!important;border-radius:22px;background:#f5dcd9;font-size:14px;line-height:1.45;text-align:left}
+.ev-note svg{flex:none;width:22px;height:22px;color:#850c30}
+.ev-back{display:block;margin-top:18px!important}
+.ev-back svg{width:1.2em;height:1.2em;vertical-align:-.2em}
+.ev :is(a,button):focus-visible{outline:3px solid #a5103a;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.ev *{transition:none!important}}
+
+@media(min-width:1024px){
+.ev{--s:min(100vw / 1672,100vh / 941);--s:min(100vw / 1672,100dvh / 941);position:fixed;inset:0;min-height:0;overflow:hidden;display:grid;place-items:center;background:#fbeae5 url('../../assets/auth/verify-bg.webp') center/calc(2672*var(--s)) calc(1541*var(--s)) no-repeat}
+.ev-stage{position:relative;width:calc(1672*var(--s));height:calc(941*var(--s));max-width:none;margin:0;padding:0}
+.ev-card,.ev form{display:contents}
+.ev .p{position:absolute;left:calc(var(--x)*var(--s));top:calc(var(--y)*var(--s));width:calc(var(--w)*var(--s));height:calc(var(--h)*var(--s));margin:0!important}
+.ev .fit{display:inline-block;white-space:nowrap;transform-origin:left center}
+.ev-surface{display:block;border-radius:calc(32*var(--s));background:rgba(255,244,239,.9);border:1px solid #fff;box-shadow:0 24px 64px rgba(70,20,30,.12)}
+.ev-desc{font-size:calc(20.5*var(--s));line-height:calc(28*var(--s))}
+.ev-head{font-size:calc(72*var(--s));line-height:calc(75*var(--s))}
+.ev .ev-text{border:0;padding-left:calc(31*var(--s))!important;font-size:calc(22*var(--s));line-height:calc(30*var(--s))}
+.ev-text br{display:inline}
+.ev-text::before{content:"";position:absolute;left:0;top:0;width:calc(7*var(--s));height:calc(70*var(--s));border-radius:9px;background:#850c30}
+.ev h1{font-size:calc(63*var(--s));line-height:calc(68*var(--s))}
+.ev-sub{font-size:calc(23*var(--s));line-height:calc(30*var(--s))}
+.ev .ev-missing{white-space:normal;font-size:calc(22*var(--s))}
+.ev .ev-mail{justify-content:flex-start;gap:calc(40*var(--s));padding:0 0 0 calc(40*var(--s))!important;font-size:calc(22*var(--s))}
+.ev-mail svg{width:calc(34*var(--s));height:calc(34*var(--s))}
+.ev-code{max-width:none;gap:calc(15.8*var(--s))}
+.ev-code span{border-radius:calc(18*var(--s));font-size:calc(32*var(--s))}
+.ev .ev-error{min-height:0;height:calc(22*var(--s));padding:0!important;font-size:max(11px,calc(15*var(--s)));line-height:1;white-space:nowrap}
+.ev .ev-submit{display:flex;align-items:center;justify-content:center;font-size:calc(29*var(--s))}
+.ev-resend,.ev .ev-change,.ev .ev-back{font-size:calc(21*var(--s));line-height:calc(29*var(--s))}
+.ev-resend button{line-height:inherit}
+.ev .ev-note{gap:calc(16*var(--s));padding:0 0 0 calc(28*var(--s))!important;border-radius:99px;font-size:calc(17.5*var(--s))}
+.ev-note svg{width:calc(33*var(--s));height:calc(33*var(--s))}
+.ev .ev-rule{display:block;background:#e3d2cc}
+}
