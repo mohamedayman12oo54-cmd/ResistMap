@@ -1,0 +1,3 @@
+export default function AboutSection() {
+  return <section id="about" className="about wrap"><p className="eyebrow">UNDERSTANDING THE CHALLENGE</p><h2>Connecting evidence for better AMR research.</h2><p>Antimicrobial resistance research involves complex information from laboratory observations, genomic records, and scientific sources. Understanding how these records relate requires careful investigation, reliable provenance, and transparent interpretation.</p><p>ResistMap is designed to support this process through an evidence-focused research environment that preserves original information, highlights uncertainty, and supports accountable human review.</p></section>
+}
