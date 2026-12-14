@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ResistMap | حالة الاتصال</title>
+<style>
+body{font:18px/1.7 system-ui;background:#eef6f6;color:#103344;margin:12vh auto;padding:1rem;max-width:30rem}
+main{background:white;padding:2rem;border-radius:1rem}button{background:#006960;color:white;border:0;border-radius:.5rem;padding:.5rem 1rem;font:inherit;cursor:pointer}
+</style>
+<main><b>ResistMap</b><h1>الاتصال بالخادم</h1>
+<p role="status"></p><button>إعادة الفحص</button>
+<p><small>الفحص يختبر استجابة الخادم فقط. لا يفحص قاعدة البيانات أو تسجيل الدخول.</small></p><p><a href="/#/account-help">مساعدة الحساب</a> · <a href="/#/login">تسجيل الدخول</a></p></main>
+<script>
+const button=document.querySelector('button'), result=document.querySelector('[role=status]')
+async function check(){
+ button.disabled=true
+ result.textContent='جارٍ الفحص…'
+ try{
+  const response=await fetch('/api/v1/health/live',{cache:'no-store',signal:AbortSignal.timeout(5000)})
+  if(!response.ok || (await response.json()).status!=='ok') throw Error()
+  result.textContent='الخادم يستجيب'
+ }catch{result.textContent='تعذّر تأكيد الاتصال بالخادم'}
+ finally{button.disabled=false}
+}
+button.onclick=check
+check()
+</script>
+</html>
