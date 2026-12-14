@@ -141,7 +141,7 @@ class Cluster:
     def native(self, name, *args):
         exe = self.bin / f"{name}.exe"
         reject_reparse(exe)
-        return execute([exe, *args])
+        return execute([exe, *args], timeout=900 if name == "initdb" else 75)
 
     def disk_identifier(self):
         report = self.native("pg_controldata", "-D", self.data)
@@ -369,7 +369,7 @@ class Cluster:
                     f"DATABASE_URL=postgresql+psycopg://{names[1]}:{keys['passwords'][names[1]]}"
                     f"@{HOST}:{DB_PORT}/{database}\nDB_SYSTEM_IDENTIFIER={identifier}\n"
                     f"CSRF_HMAC_KEY={keys['csrf'][profile]}\n"
-                    'ALLOWED_ORIGINS=["http://127.0.0.1:8000"]\n', encoding="ascii",
+                    'ALLOWED_ORIGINS=["http://127.0.0.1:8000","http://127.0.0.1:5173"]\n', encoding="ascii",
                 )
         print("Verified separate development and disposable test identities")
 
