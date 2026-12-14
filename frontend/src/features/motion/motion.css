@@ -1,0 +1,6 @@
+.fx-progress{display:none}
+@supports (animation-timeline:scroll()){
+  .fx-progress{display:block;position:fixed;top:0;left:0;right:0;height:3px;z-index:20;background:linear-gradient(90deg,#600a22,#a5103a);transform-origin:left;animation:fx-grow linear;animation-timeline:scroll(root)}
+}
+@keyframes fx-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.fx-progress{display:none}}
