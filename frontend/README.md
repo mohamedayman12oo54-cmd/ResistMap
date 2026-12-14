@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 # Restricted academic demonstration
 
 The approved frontend source and build are still required. The backend currently serves API routes only. Use the [0.5.0 contract](../backend/contracts/BE-06_OpenAPI_Baseline.json) and [working API examples](../backend/README.md). Limit access to the approved local audience and synthetic data.
@@ -35,3 +36,37 @@ Use relative paths under `/api/v1`, same-origin cookies and JSON bodies. The bro
 ```
 
 Reload notes and comparison to show attribution. On 409, 412 or a lost write response, refresh the case, ETag and affected lists before deciding whether to resubmit. On 401 clear local session state. POST `/auth/logout` without a body and clear the token after 204.
+=======
+# React + TypeScript + Vite
+
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+
+Currently, two official plugins are available:
+
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+
+## React Compiler
+
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+
+## Expanding the Oxlint configuration
+
+If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+
+```json
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc"],
+  "options": {
+    "typeAware": true
+  },
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }]
+  }
+}
+```
+
+See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+>>>>>>> Stashed changes
