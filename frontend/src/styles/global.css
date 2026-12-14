@@ -1,0 +1,7 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 15px/1.55 var(--sans);color:var(--text);background:linear-gradient(#fbf1ea,var(--ivory) 30%,#fbefe9);overflow-x:hidden}
+h1,h2,h3{font-family:var(--serif);color:var(--green);line-height:1.15}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}ul{list-style:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--burgundy-bright);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
