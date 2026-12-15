@@ -1,0 +1,43 @@
+﻿operation_id,method,path,priority,work_package,contract,frontend_evidence,live_core
+live,GET,/api/v1/health/live,P0,WP-01,backend/tests/contract/test_baseline.py,No live Core response,Unverified
+ready,GET,/api/v1/health/ready,P0,WP-01,backend/tests/contract/test_baseline.py,No live Core response,Unverified
+login,POST,/api/v1/auth/login,P0,WP-02,backend/tests/contract/test_baseline.py,Core client fixture only,Unverified
+me,GET,/api/v1/auth/me,P0,WP-02,backend/tests/contract/test_baseline.py,Core client fixture only,Unverified
+logout,POST,/api/v1/auth/logout,P0,WP-02,backend/tests/contract/test_baseline.py,Core client fixture only,Unverified
+capabilities,GET,/api/v1/capabilities,P0,WP-02,backend/tests/contract/test_baseline.py,Core client fixture only,Unverified
+sources,GET,/api/v1/sources,P0,WP-04,backend/tests/contract/test_baseline.py,No Core frontend verification,Unverified
+releases,GET,/api/v1/releases,P0,WP-04,backend/tests/contract/test_baseline.py,No Core frontend verification,Unverified
+records,GET,/api/v1/records,P0,WP-04,backend/tests/contract/test_baseline.py,No Core frontend verification,Unverified
+recordDetail,GET,/api/v1/records/{record_id},P0,WP-04,backend/tests/contract/test_baseline.py,No Core frontend verification,Unverified
+astObservations,GET,/api/v1/ast-observations,P0,WP-04,backend/tests/contract/test_baseline.py,No Core frontend verification,Unverified
+cases,GET,/api/v1/cases,P0,WP-05,backend/tests/contract/test_baseline.py,No Core frontend verification,Unverified
+createCase,POST,/api/v1/cases,P0,WP-05,backend/tests/contract/test_baseline.py,No Core frontend verification,Unverified
+caseDetail,GET,/api/v1/cases/{case_id},P0,WP-05,backend/tests/contract/test_baseline.py,No Core frontend verification,Unverified
+attach,POST,/api/v1/cases/{case_id}/evidence,P0,WP-05,backend/tests/contract/test_baseline.py,No Core frontend verification,Unverified
+caseEvidence,GET,/api/v1/cases/{case_id}/evidence,P0,WP-05,backend/tests/contract/test_baseline.py,No Core frontend verification,Unverified
+genomes,GET,/api/v1/genomes,P0,WP-06,backend/tests/contract/test_baseline.py,No Core frontend verification,Unverified
+investigate,POST,/api/v1/identity-investigations,P0,WP-06,backend/tests/contract/test_baseline.py,No Core frontend verification,Unverified
+investigation,GET,/api/v1/identity-investigations/{investigation_id},P0,WP-06,backend/tests/contract/test_baseline.py,No Core frontend verification,Unverified
+updateCase,PATCH,/api/v1/cases/{case_id},P0,WP-07,backend/tests/contract/test_baseline.py,No Core frontend verification,Unverified
+eligibility,GET,/api/v1/cases/{case_id}/eligibility,P0,WP-07,backend/tests/contract/test_baseline.py,No Core frontend verification,Unverified
+comparison,GET,/api/v1/cases/{case_id}/comparison,P0,WP-08,backend/tests/contract/test_baseline.py,No Core frontend verification,Unverified
+notes,GET,/api/v1/cases/{case_id}/notes,P0,WP-08,backend/tests/contract/test_baseline.py,No Core frontend verification,Unverified
+createNote,POST,/api/v1/cases/{case_id}/notes,P0,WP-08,backend/tests/contract/test_baseline.py,No Core frontend verification,Unverified
+disputes,GET,/api/v1/cases/{case_id}/disputes,P0,WP-09,backend/tests/contract/test_baseline.py,No Core frontend verification,Unverified
+createDispute,POST,/api/v1/cases/{case_id}/disputes,P0,WP-09,backend/tests/contract/test_baseline.py,No Core frontend verification,Unverified
+reports,GET,/api/v1/cases/{case_id}/reports,P0,WP-10,backend/tests/contract/test_baseline.py,No Core frontend verification,Unverified
+createReport,POST,/api/v1/cases/{case_id}/reports,P0,WP-10,backend/tests/contract/test_baseline.py,No Core frontend verification,Unverified
+report,GET,/api/v1/cases/{case_id}/reports/{report_id},P0,WP-10,backend/tests/contract/test_baseline.py,No Core frontend verification,Unverified
+assessDisclosure,POST,/api/v1/cases/{case_id}/reports/{report_id}/disclosure-assessments,P0,WP-10,backend/tests/contract/test_baseline.py,No Core frontend verification,Unverified
+analyticsOverview,GET,/api/v1/analytics/overview,P0,WP-11,backend/tests/contract/test_baseline.py,No Core frontend verification,Unverified
+identifierSearch,GET,/api/v1/identifiers,P0,WP-13,backend/tests/contract/test_baseline.py,No Core frontend verification,Unverified
+members,GET,/api/v1/cases/{case_id}/members,P0,WP-12,backend/tests/contract/test_baseline.py,No Core frontend verification,Unverified
+setMember,PUT,/api/v1/cases/{case_id}/members/{user_id},P0,WP-12,backend/tests/contract/test_baseline.py,No Core frontend verification,Unverified
+revokeMember,DELETE,/api/v1/cases/{case_id}/members/{user_id},P0,WP-12,backend/tests/contract/test_baseline.py,No Core frontend verification,Unverified
+detach,DELETE,/api/v1/cases/{case_id}/evidence/{attachment_id},P0,WP-12,backend/tests/contract/test_baseline.py,No Core frontend verification,Unverified
+astDistribution,GET,/api/v1/analytics/ast-distribution,P0,WP-13,backend/tests/contract/test_baseline.py,No Core frontend verification,Unverified
+qualityDistribution,GET,/api/v1/analytics/quality-distribution,P0,WP-13,backend/tests/contract/test_baseline.py,No Core frontend verification,Unverified
+audit,GET,/api/v1/audit-events,P0,WP-14,backend/tests/contract/test_baseline.py,No Core frontend verification,Unverified
+models,GET,/api/v1/models,P1,WP-16,backend/tests/contract/test_baseline.py,Disabled boundary only,Unverified
+predictions,GET,/api/v1/cases/{case_id}/predictions,P1,WP-16,backend/tests/contract/test_baseline.py,Disabled boundary only,Unverified
+infer,POST,/api/v1/cases/{case_id}/predictions,P1,WP-16,backend/tests/contract/test_baseline.py,Disabled boundary only,Unverified

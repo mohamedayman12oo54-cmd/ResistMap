@@ -1,0 +1,23 @@
+{
+  "generated_utc": "2026-12-15T02:14:59.421417+00:00",
+  "head": "bc2fef852c18eacadcb0406162774ca9efab8832",
+  "branch": "main",
+  "working_tree": "modified",
+  "release": "NO-GO",
+  "operations": 42,
+  "backend_selected_tests": 37,
+  "route_renders": 51,
+  "core_live": false,
+  "scientific_execution": false,
+  "sha256": {
+    "backend-qa.txt": "04f7f8d8825b4970fd68e6eac803bd1a23db10485b4373a4c00ed6cc35300ae7",
+    "FINAL_ENGINEERING_HANDOFF.md": "a5bb7a4d04d4f58d5ae1f27c6f9aa98f7d677037a1b754a42616d728f99d1fb9",
+    "IMPLEMENTATION_TRACEABILITY_MATRIX.csv": "1a708d0e3cebb00cd37f857c8189689e1c4fee1530c592180d89ce558a19976b",
+    "lint2.txt": "51e7f9c7952d1cc88d6cb0b80573f1237a9def92d0347e63c2ab56f947c9857d",
+    "LOCAL_EXECUTION_GUIDE.md": "98ef07f95f54dc7e5ff5bf898fc1c0daa0a11ae582748372b3eca0668882e0f0",
+    "RELEASE_GATES.csv": "60ae1c11729cac33aad061e45b37cac420311463e0198da3afee5f1d8e78c4ad",
+    "test-contract.txt": "0a17f9e49355a5d938319eb31c073f232034639318c1cc3a06306eddf1088304",
+    "test-pages.txt": "8d02fb545122b7c675e6da0e3f8bd7db00edb196ab6e0a90e31c3ee3efa2b8dd",
+    "WORK_PACKAGES.csv": "169dc1b67e46df080e88f6901699da11239013f5274bd4f85503570150f1d3dc"
+  }
+}

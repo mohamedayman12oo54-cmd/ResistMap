@@ -1,0 +1,2 @@
+> resistmap-ui01@0.0.0 lint
+> oxlint

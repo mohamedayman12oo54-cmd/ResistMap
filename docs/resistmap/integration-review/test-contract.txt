@@ -1,0 +1,5 @@
+> resistmap-ui01@0.0.0 test:contract
+> node test-auth.mjs
+
+PASS core landing and capabilities fixture
+PASS login, session, logout, identity mismatch, expired, malformed, unavailable

@@ -4,6 +4,7 @@ from app.core.models import Base
 from app.modules.access import models as access_models
 from app.modules.evidence import models as evidence_models
 from app.modules.identity import models as identity_models
+from app.modules.ml import models as ml_models
 from app.modules.operations import models as operations_models
 from app.modules.output import models as output_models
 from app.modules.research import models as research_models
