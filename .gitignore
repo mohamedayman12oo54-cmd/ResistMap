@@ -237,3 +237,10 @@ __marimo__/
 /backend/model-artifacts/
 /data/raw/
 /data/private/
+
+backend/accounts-local/
+*.zip
+.venv/
+.venv-ml/
+node_modules/
+*.env
