@@ -1,0 +1,75 @@
+/* AI Research Lab landing page. Selectors are prefixed with .rw to sit above the shared workspace rules. */
+.rw .hero-band.lab-hero{min-height:clamp(150px,10.4vw,200px);padding:0 0 0 4px;gap:6px}
+.rw .lab-hero:after{content:none}
+.rw .lab-hero>img{position:absolute;right:0;top:0;height:100%;width:58%;object-fit:cover;object-position:right center;z-index:-1;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 24% 94%,transparent),linear-gradient(transparent,#000 8% 86%,transparent);mask-composite:intersect}
+.rw .lab-hero h1{font-size:clamp(34px,3vw,56px);max-width:none}
+.rw .hero-band.lab-hero p{border:0;padding:0;margin:0;max-width:56%}
+
+.rw .ailab{display:grid;gap:12px}
+.rw .ailab .sheet{padding:12px 20px;border-radius:20px}
+.rw .ailab h2{font-size:clamp(20px,1.55vw,27px);margin:0;gap:10px}
+.rw .ail-top{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:14px}
+.rw .ail-config{display:flex;flex-direction:column;gap:9px}
+.rw .ail-config header{display:flex;gap:12px;align-items:flex-start}
+.rw .ail-config header>svg{width:36px;height:36px}
+.rw .ail-config header p{margin:2px 0 0;font-size:.88em}
+.rw .ail-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
+.rw .ail-field{display:flex;gap:14px;align-items:center;font-weight:700;font-size:.88em;min-width:0}
+.rw .ail-field>svg{width:28px;height:28px}
+.rw .ail-field>span{flex:1;min-width:0;display:grid;gap:4px}
+.rw .ail-select{position:relative;display:block}
+.rw .ail-select select{appearance:none;width:100%;height:36px;padding:4px 38px 4px 13px;border-radius:12px;border:1px solid #e5aaae;font-weight:400;cursor:pointer;text-overflow:ellipsis}
+.rw .ail-select svg{position:absolute;right:11px;top:50%;translate:0 -50%;pointer-events:none}
+.rw .ail-checks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #efc4c4;border-radius:14px;padding:8px 0;font-size:.86em;font-weight:600;line-height:1.3}
+.rw .ail-checks li{display:flex;align-items:center;justify-content:center;gap:10px;padding:2px 8px}
+.rw .ail-checks li+li{border-left:1px solid #dfb6b6}
+.rw .ail-checks li span:not(.ail-sr){max-width:11ch}
+.rw .ail-checks svg{width:28px;height:28px;color:#5f4b4d}
+.rw .ail-checks li[data-done=true]{color:var(--red)}
+.rw .ail-checks li[data-done=true] svg{color:var(--red)}
+.rw .ail-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.rw .ail-run{display:flex;align-items:center;justify-content:center;gap:12px;align-self:center;width:min(100%,430px);padding:9px;border:0;border-radius:40px;color:#fff;font-weight:700;background:linear-gradient(180deg,#b81634,#810017)}
+.rw .ail-run:disabled{opacity:.42}
+.rw .ail-run svg{color:#fff;fill:#fff}
+
+.rw .ail-ready{display:flex;flex-direction:column;gap:6px}
+.rw .ail-ready>img{width:100%;height:clamp(64px,5.8vw,98px);object-fit:contain;border-radius:12px;mask-image:linear-gradient(90deg,transparent,#000 12% 88%,transparent)}
+.rw .ail-ready li{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px;padding:4px 6px;border-bottom:1px solid #f5dcda;font-size:.87em}
+.rw .ail-ready li :is(b,span){display:flex;align-items:center;gap:10px}
+.rw .ail-ready li :is(b,span):before{content:'';width:11px;height:11px;border-radius:50%;background:#8f8a8a;flex:none}
+.rw .ail-ready li span:before{background:#bdb6b6}
+.rw .ail-ready li[data-tone=warn] :is(b,span):before{background:#e87500}
+.rw .ail-ready li[data-tone=warn] span{color:#a84f00;font-weight:600}
+.rw .ail-ready>p{display:flex;align-items:center;gap:12px;margin:auto 0 0;padding:8px 12px;border:1px solid #eeb5b8;border-radius:12px;background:#fde9e8;font-size:.82em;line-height:1.35}
+.rw .ail-ready>p svg{width:26px;height:26px}
+
+.rw .ail-tabs{display:flex;flex-wrap:wrap;margin:8px 0 0;border-bottom:1px solid #f0d3d1;padding-bottom:6px}
+.rw .ail-tabs button{display:flex;align-items:center;justify-content:center;gap:9px;flex:1 1 auto;max-width:210px;padding:6px 14px;border:0;background:none;color:var(--ink);font-weight:600;font-size:.92em;border-radius:30px}
+.rw .ail-tabs button{position:relative}
+.rw .ail-tabs button+button:before{content:'';position:absolute;left:0;top:22%;height:56%;border-left:1px solid #e4c4c2}
+.rw .ail-tabs button svg{color:var(--ink)}
+.rw .ail-tabs button:hover{background:#f9e1df}
+.rw .ail-tabs button[aria-pressed=true]{color:#fff;background:linear-gradient(180deg,#b81634,#810017);box-shadow:0 4px 10px #86031e2b}
+.rw .ail-tabs button[aria-pressed=true] svg{color:#fff}
+.rw .ail-empty{display:flex;align-items:center;justify-content:center;gap:30px;padding-top:6px}
+.rw .ail-empty img{width:min(330px,35%);height:clamp(80px,6.6vw,112px);object-fit:contain;mask-image:linear-gradient(90deg,transparent,#000 10% 90%,transparent)}
+.rw .ail-empty h3{margin:0 0 6px;font-size:clamp(19px,1.5vw,26px)}
+.rw .ail-empty p{margin:0 0 6px;font-size:.9em;max-width:70ch}
+
+@media(max-width:1200px){
+ .rw .ail-top{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:700px){
+ .rw .ail-fields{grid-template-columns:minmax(0,1fr)}
+ .rw .ail-checks{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 0}
+ .rw .ail-checks li,.rw .ail-checks li+li{justify-content:flex-start;border:0}
+ .rw .ail-empty{flex-direction:column;text-align:center;gap:8px}
+ .rw .ail-empty img{width:min(300px,100%)}
+ .rw .hero-band.lab-hero p{max-width:100%}
+ .rw .lab-hero>img{width:80%;opacity:.2}
+}
+/* Keeps the whole page on one screen on a 16:9 desktop. */
+@media(min-width:1201px){
+ .rw main:has(.ailab){gap:8px}
+ .rw main:has(.ailab) footer.sheet{padding-block:7px}
+}

@@ -3,12 +3,9 @@ import { ArrowLeft, ArrowRight, CircleAlert, Dna, Eye, EyeOff, FlaskConical, Inf
 import { Link, useNavigate, useSearchParams } from 'react-router'
 import BrandLogo from '../../public-site/components/BrandLogo'
 import sceneMobile from '../../../assets/auth/auth-scene-mobile.webp'
-import { AuthError, authMessages, getSession, signIn } from '../api/authApi'
+import { AuthError, authMessages, getSession, signIn, landing } from '../api/authApi'
 import { at, Fit, useFit } from '../fit'
 import '../sign-in.css'
-
-/** Where a verified session goes next: the research workspace dashboard. */
-const WORKSPACE_PATH = '/dashboard'
 
 export default function SignInPage() {
   const navigate = useNavigate()
@@ -28,7 +25,7 @@ export default function SignInPage() {
   useEffect(() => {
     document.title = 'Sign In | ResistMap'
     let live = true
-    getSession().then((s) => { if (live && s) navigate(WORKSPACE_PATH, { replace: true }) })
+    getSession().then((s) => { if (live && s) navigate(landing(s), { replace: true }) })
     return () => { live = false }
   }, [navigate])
 
@@ -44,8 +41,8 @@ export default function SignInPage() {
     setNotice(null)
     setBusy(true)
     try {
-      await signIn(username.trim(), password)
-      navigate(WORKSPACE_PATH, { replace: true })
+      const s=await signIn(username.trim(), password)
+      navigate(landing(s), { replace: true })
     } catch (err) {
       setNotice(authMessages[err instanceof AuthError ? err.kind : 'unavailable'])
       setBusy(false)
@@ -112,7 +109,7 @@ export default function SignInPage() {
           </form>
 
           <div className="si-or p" style={at(48, 604, 614, 30)} role="separator" aria-label="or"><span>or</span></div>
-          <Link className="si-request p" style={at(48, 661, 614, 69)} to="/request-access"><UserPlus aria-hidden strokeWidth={1.8} /><Fit w={285}>Request Research Access</Fit></Link>
+          <Link className="si-request p" style={at(48, 661, 614, 69)} to="/request-access"><UserPlus aria-hidden strokeWidth={1.8} /><span>Request Research Access</span></Link>
           <p className="si-new p" style={at(0, 760, 709)}>
             <Fit w={474}>New to ResistMap? <Link to="/request-access">Request Access</Link> to join our</Fit>{' '}<br />
             <Fit w={215}>research community.</Fit>

@@ -3,7 +3,8 @@ import { ArrowLeft, ArrowRight, AtSign, ChevronDown, CircleAlert, FileText, Flas
 import { Link } from 'react-router'
 import BrandLogo from '../public-site/components/BrandLogo'
 import { at, Fit, useFit } from '../auth/fit'
-import { RequestDraft } from '../auth/pages/ForgotPasswordPage'
+import {useRequest} from './useRequest'
+import {useNavigate} from 'react-router-dom'
 import './request-access.css'
 
 const BACKGROUNDS = ['Microbiologist', 'Bioinformatics Researcher', 'AMR Researcher', 'Academic Researcher', 'Laboratory Researcher', 'Research Student', 'Independent Researcher', 'Other']
@@ -20,6 +21,8 @@ function check(el: Control) {
   if (!el.required) return ''
   if (el instanceof HTMLInputElement && el.type === 'checkbox') return el.checked ? '' : ERRORS[el.name]
   if (!el.value.trim()) return ERRORS[el.name]
+  if(el.name==='username'&&!/^[a-z0-9][a-z0-9._-]{2,49}$/i.test(el.value.trim()))
+    return el.value.includes('@')?'Choose a username, not an email address.':'Use 3–50 characters. Start with a letter or number.'
   return el.type === 'email' && !el.validity.valid ? 'Please enter a valid email address.' : ''
 }
 
@@ -35,9 +38,10 @@ function countryNames() {
 
 export default function RequestAccessPage() {
   const [errors, setErrors] = useState<Record<string, string>>({})
-  const [draft, setDraft] = useState('')
+  const {details,setDetails}=useRequest()
+  const go=useNavigate()
   const [notice, setNotice] = useState('')
-  const [background, setBackground] = useState('')
+  const [background, setBackground] = useState(details?.background??'')
   const form = useRef<HTMLFormElement>(null)
   const page = useRef<HTMLElement>(null)
   const countries = useMemo(() => countryNames(), [])
@@ -47,6 +51,7 @@ export default function RequestAccessPage() {
 
   const validate = (el: Control) => setErrors((p) => ({ ...p, [el.name]: check(el) }))
   const bind = (name: string) => ({
+    ...(name==='background'?{}:name==='acknowledged'?{defaultChecked:!!details}:{defaultValue:details?.[name]}),
     id: name, name, required: name !== 'institution',
     'aria-invalid': !!errors[name], 'aria-describedby': errors[name] ? `${name}-err` : undefined,
     onBlur: (e: { currentTarget: Control }) => validate(e.currentTarget),
@@ -78,17 +83,13 @@ export default function RequestAccessPage() {
       return
     }
     setNotice('')
-    const details = controls.map(el => {
-      if (el.name === 'acknowledged') return 'Research use only: acknowledged'
-      const label = el.name.replace(/([A-Z])/g, ' $1').toLowerCase()
-      return label[0].toUpperCase() + label.slice(1) + ': ' + (el.value.trim() || 'Not provided')
-    })
-    setDraft(['Subject: ResistMap access request', '', 'Please review my request for access.', ...details].join('\n'))
+    setDetails(Object.fromEntries(controls.map(el=>[el.name,el.value.trim()])))
+    go('/set-password')
   }
 
   return (
     <main className="ra" ref={page}>
-      {draft && <RequestDraft text={draft} close={() => setDraft('')}/>}
+
       <div className="ra-stage">
         <Link className="ra-brand p" style={at(66, 24, 296, 66)} to="/" aria-label="ResistMap home"><BrandLogo /></Link>
         <div className="ra-intro">
@@ -119,7 +120,7 @@ export default function RequestAccessPage() {
           {field({ name: 'email', label: 'Professional Email', w: 175, x: 750, y: 234, box: [749, 267, 424, 47], icon: <Mail />,
             control: <input {...bind('email')} type="email" autoComplete="email" placeholder="Enter your professional email" /> })}
           {field({ name: 'username', label: 'Username', w: 109, x: 1199, y: 234, box: [1198, 266, 410, 47], icon: <AtSign />,
-            control: <input {...bind('username')} autoComplete="username" autoCapitalize="none" spellCheck={false} placeholder="Choose a username" /> })}
+            control: <input {...bind('username')} autoComplete="username" autoCapitalize="none" spellCheck={false} placeholder="e.g. mostafa_92" /> })}
           {field({ name: 'institution', label: 'Institution / Organization', w: 302, x: 750, y: 328, box: [749, 358, 425, 47], icon: <Landmark />,
             control: <input {...bind('institution')} autoComplete="organization" placeholder="Enter your institution or organization" /> })}
           {field({ name: 'country', label: 'Country', w: 86, x: 1199, y: 328, box: [1198, 358, 410, 47], icon: <MapPin className="red" />,
@@ -147,16 +148,16 @@ export default function RequestAccessPage() {
 
           <p className={`ra-note wide p${notice ? ' is-alert' : ''}`} style={at(750, 698, 858, 46)} role="status">
             {notice ? <CircleAlert aria-hidden /> : <Info aria-hidden />}
-            {notice || <Fit w={299}>Prepare a draft for your administrator.</Fit>}
+            {notice || <Fit w={299}>Your request will be reviewed.</Fit>}
           </p>
           <button className="ra-submit wide p" style={at(750, 766, 858, 59)} type="submit">
-            <Fit w={301}>Prepare Access Request <ArrowRight aria-hidden /></Fit>
+            <span>Continue to password</span><ArrowRight aria-hidden />
           </button>
         </form>
 
         <footer>
           <i className="ra-rule p" style={at(750, 843, 858, 1)} aria-hidden />
-          <Link className="ra-home p" style={at(752, 860)} to="/"><Fit w={149}><ArrowLeft aria-hidden /> Back to Home</Fit></Link>
+          <Link className="ra-home p" style={at(752, 860)} to="/"><ArrowLeft aria-hidden /><span>Back to Home</span></Link>
           <p className="p" style={at(1307, 860)}><Fit w={285}>Already have an account? <Link to="/sign-in">Sign In</Link></Fit></p>
         </footer>
       </div>

@@ -92,3 +92,16 @@
 .pa-account .p{font-size:calc(22*var(--s));line-height:calc(30*var(--s));color:#17362e;white-space:nowrap}
 .pa .pa-account a.p{margin:0!important;font-weight:600;color:#850c30}
 }
+
+.pa .pa-account button{cursor:pointer;color:#850c30;font-weight:700;white-space:nowrap}
+.pa .pa-home.p,.pa .pa-refresh.p{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:.55em;padding:0}
+.pa .pa-home.p svg,.pa .pa-refresh.p svg{position:static;flex:none;height:1.25em;width:1.25em;margin:0!important}
+.pa .pa-account button.p{font-weight:700;color:#850c30}
+
+.ap .ap-cta.p,.ap .ap-home.p,.rs .rs-home.p,.rs .rs-signin.p{display:flex;align-items:center;justify-content:center;gap:.6em;padding:0!important}
+.ap .ap-home.p{justify-content:flex-start}
+.ap .ap-cta.p svg,.rs .rs-home.p svg{position:static;flex:none;margin:0!important;width:1.25em;height:1.25em}
+.ap .decision-message{display:block;max-height:2.1em;overflow:auto;white-space:normal;overflow-wrap:anywhere;max-width:min(60vw,32em)}
+.rtour .steps a[data-done=true] i{background:#023b2c;color:white;border:2px solid white;box-shadow:0 0 0 1px #d8afa9}
+.rtour .steps a[data-done=true] svg{color:white}
+.rtour .steps a[data-done=true]{font-weight:700}

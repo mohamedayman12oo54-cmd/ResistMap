@@ -48,9 +48,11 @@
 .ra-note svg{flex:none;width:22px;height:22px;color:#850c30}
 .ra-note.is-alert{color:#a32135;font-weight:500}
 .ra-err{font-size:12px;line-height:1.3;color:#a32135;margin-top:3px!important}
-.ra-submit{width:100%;height:58px;border:0;border-radius:99px;cursor:pointer;background:linear-gradient(180deg,#a5103a,#850c30 52%,#600a22);color:#fff;font:600 18px var(--sans);box-shadow:0 12px 24px rgba(133,12,48,.2);transition:filter .18s,box-shadow .18s}
+.ra .ra-submit,.ra .ra-home{display:inline-flex;flex-direction:row;align-items:center;justify-content:center;gap:.5em;white-space:nowrap}
+.ra .ra-submit svg,.ra .ra-home svg{flex:none;display:block}
+.ra-submit{width:100%;height:58px;border:0;border-radius:99px;cursor:pointer;background:linear-gradient(180deg,#a5103a,#850c30 52%,#600a22);color:#fff;font:600 clamp(14px,4.4vw,18px) var(--sans);box-shadow:0 12px 24px rgba(133,12,48,.2);transition:filter .18s,box-shadow .18s}
 .ra-submit:hover{filter:brightness(1.1);box-shadow:0 14px 28px rgba(133,12,48,.3)}
-.ra-submit svg{width:1.2em;height:1.2em;vertical-align:-.2em;margin-left:8px!important;transition:translate .18s}
+.ra-submit svg{width:1.2em;height:1.2em;transition:translate .18s}
 .ra-submit:hover svg{translate:4px 0}
 .ra footer{display:flex;flex-direction:column;align-items:center;gap:14px;padding-block:18px 24px;border-radius:0 0 24px 24px;font-size:15px}
 .ra-rule{display:none}
@@ -93,7 +95,7 @@
 .ra-note{gap:calc(13*var(--s));min-height:0;padding:0 calc(23*var(--s))!important;font-size:calc(17*var(--s))}
 .ra-note svg{width:calc(26*var(--s));height:calc(26*var(--s))}
 .ra .ra-err{font-size:max(10px,calc(13*var(--s)));line-height:1.15;white-space:nowrap}
-.ra .ra-submit{display:flex;align-items:center;justify-content:center;font-size:calc(24*var(--s))}
+.ra .ra-submit{font-size:calc(24*var(--s))}
 .ra .ra-rule{display:block;background:#e3d2cc}
 .ra footer a,.ra footer p{font-size:calc(19*var(--s));line-height:calc(29*var(--s))}
 .ra footer p a{font-size:inherit}
