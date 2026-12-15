@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { ArrowLeft, ArrowRight, Check, CircleCheck, Info, Lock } from 'lucide-react'
-import { Link, useLocation } from 'react-router'
+import { Link } from 'react-router'
 import BrandLogo from '../public-site/components/BrandLogo'
 import shieldArt from '../../assets/auth/approved-shield.webp'
 import { at, Fit, useFit } from '../auth/fit'
@@ -12,14 +12,10 @@ type StepState = 'done' | 'next'
 const STEPS: { Icon: typeof Check; state: StepState; cx: number; lines: [string, string]; widths: [number, number]; line?: [number, number] }[] = [
   { Icon: Check, state: 'done', cx: 924, lines: ['Request', 'received'], widths: [89, 92], line: [962, 181] },
   { Icon: Check, state: 'done', cx: 1182, lines: ['Access', 'approved'], widths: [76, 102], line: [1222, 186] },
-  { Icon: Lock, state: 'next', cx: 1450, lines: ['Account', 'activation'], widths: [89, 109] },
+  { Icon: Lock, state: 'next', cx: 1450, lines: ['Guided', 'tour'], widths: [89, 109] },
 ]
 
-export default function AccessApprovedPage() {
-  // The approved state is shown only when the sign-in step reported it (router state),
-  // Opening the URL directly must not claim an approval exists.
-  const state = useLocation().state as { approved?: boolean } | null
-  const confirmed = state?.approved === true
+export default function AccessApprovedPage({confirmed,comment}:{confirmed:boolean;comment?:string}) {
   const page = useRef<HTMLElement>(null)
   useFit(page)
   useEffect(() => { document.title = `${confirmed ? 'Access Approved' : 'Request Status'} | ResistMap` }, [confirmed])
@@ -36,8 +32,8 @@ export default function AccessApprovedPage() {
           </p>
           <p className="ap-text p" data-lines="3" style={at(65, 358)}>
             <Fit w={436}>Your access request has been approved.</Fit>{' '}<br />
-            <Fit w={326}>Set your password to activate</Fit>{' '}<br />
-            <Fit w={154}>your account.</Fit>
+            <Fit w={326}>Take a guided tour of</Fit>{' '}<br />
+            <Fit w={154}>your workspace.</Fit>
           </p>
         </> : <>
           <p className="ap-head p" style={at(68, 165)}>
@@ -57,7 +53,7 @@ export default function AccessApprovedPage() {
             <h1 className="p" style={at(840, 260)} id="ap-title"><Fit w={691}>Access request approved</Fit></h1>
             <p className="ap-sub">
               <span className="p" style={at(876, 339.5)}><Fit w={618}>Your research access request has been approved.</Fit></span>{' '}<br />
-              <span className="p" style={at(923, 370.5)}><Fit w={526}>Complete your account setup to continue.</Fit></span>
+              <span className="p" style={at(923, 370.5)}><Fit w={526}>Continue to your workspace introduction.</Fit></span>
             </p>
             <p className="ap-status p" style={at(1023, 419, 303, 58)}><CircleCheck aria-hidden strokeWidth={1.8} /><Fit w={121}>Approved</Fit></p>
 
@@ -75,11 +71,11 @@ export default function AccessApprovedPage() {
 
             <p className="ap-note p" style={at(787, 640, 798, 58)}>
               <Info aria-hidden strokeWidth={1.8} />
-              <span className="ap-note-text"><Fit w={612}>Research access remains subject to your assigned permissions.</Fit></span>
+              <span className="ap-note-text">{comment?<span className='decision-message' tabIndex={0}>{comment}</span>:<Fit w={612}>Research access remains subject to your assigned permissions.</Fit>}</span>
             </p>
 
-            {/* Carries router state so the Set Password page (UI-11) knows the approval step was reached. */}
-            <Link className="ap-cta p" style={at(785, 726, 803, 65)} to="/set-password" state={{ approved: true }}><Fit w={243}>Set Your Password</Fit><ArrowRight aria-hidden strokeWidth={1.6} /></Link>
+
+            <Link className="ap-cta p" style={at(785, 726, 803, 65)} to="/onboarding/1"><span>Start Guided Tour</span><ArrowRight aria-hidden strokeWidth={1.6} /></Link>
           </> : <>
             <h1 className="p" style={at(928, 221.5)} id="ap-title"><Fit w={510}>No request to show</Fit></h1>
             <p className="ap-sub p" style={at(885, 316, 596)}>

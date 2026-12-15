@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { ArrowRight, Check, Clock, Info, Mail } from 'lucide-react'
-import { Link, useLocation } from 'react-router'
+import { Link } from 'react-router'
 import BrandLogo from '../public-site/components/BrandLogo'
 import documentArt from '../../assets/auth/submitted-document.webp'
 import { at, Fit, useFit } from '../auth/fit'
@@ -12,11 +12,7 @@ const STEPS = [
   { Icon: Mail, cx: 1417, lines: ['Decision', 'notification'], widths: [90, 119] },
 ]
 
-export default function RequestSubmittedPage() {
-  // Success is shown only when the verification step confirmed it (router state),
-  // Opening the URL directly must not claim a request exists.
-  const state = useLocation().state as { verified?: boolean } | null
-  const confirmed = state?.verified === true
+export default function RequestSubmittedPage({confirmed}:{confirmed:boolean;comment?:string}) {
   const page = useRef<HTMLElement>(null)
   useFit(page)
   useEffect(() => { document.title = `${confirmed ? 'Request Submitted' : 'Request Status'} | ResistMap` }, [confirmed])
@@ -47,7 +43,7 @@ export default function RequestSubmittedPage() {
           {confirmed ? <>
             <h1 className="p" style={at(903, 237)} id="rs-title"><Fit w={566}>Request submitted</Fit></h1>
             <p className="rs-sub">
-              <span className="p" style={at(862, 313)}><Fit w={647}>Your email has been verified and your research access</Fit></span>{' '}
+              <span className="p" style={at(862, 313)}><Fit w={647}>Thank you for applying. Your research access</Fit></span>{' '}
               <span className="p" style={at(1034, 342)}><Fit w={297}>request has been received.</Fit></span>
             </p>
             <p className="rs-status p" style={at(1018, 390, 336, 58)}><Clock aria-hidden strokeWidth={1.8} /><Fit w={180}>Pending Review</Fit></p>
@@ -74,8 +70,8 @@ export default function RequestSubmittedPage() {
             <Link className="rs-restart p" style={at(1018, 420, 336)} to="/request-access">Go to Request Access</Link>
           </>}
 
-          <Link className="rs-home p" style={at(784, 731, 805, 67)} to="/"><Fit w={244}>Back to Home <ArrowRight aria-hidden /></Fit></Link>
-          <Link className="rs-signin p" style={at(783, 814, 807, 67)} to="/sign-in"><Fit w={90}>Sign In</Fit></Link>
+          <Link className="rs-home p" style={at(784, 731, 805, 67)} to="/"><Fit w={185}>Back to Home</Fit><ArrowRight aria-hidden /></Link>
+          <Link className="rs-signin p" style={at(783, 814, 807, 67)} to="/request-access/pending"><span>Track Request</span></Link>
         </section>
       </div>
     </main>
