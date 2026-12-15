@@ -17,6 +17,9 @@ class Settings(BaseSettings):
     app_env: str = "local_demo"
     data_mode: str = "synthetic_only"
     ml_enabled: bool = False
+    synthetic_model_python: str | None = None
+    # Interpreter of the separate ML environment (ml_runner/requirements-ml.txt). Required to enable ML.
+    ml_python: str = ""
     external_disclosure_enabled: bool = False
     api_bind_host: str = HOST
     api_port: int = Field(8000, ge=1024, le=65535)
@@ -81,7 +84,7 @@ class Settings(BaseSettings):
         if (
             self.app_env != "local_demo"
             or self.data_mode != "synthetic_only"
-            or self.ml_enabled
+            or (self.ml_enabled and not self.ml_python)
             or self.external_disclosure_enabled
             or self.api_bind_host != HOST
             or self.api_workers != 1

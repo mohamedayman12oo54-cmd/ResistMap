@@ -1,0 +1,10 @@
+{
+  "model_key": "ceftazidime-other-ast-logreg",
+  "version": "1.0.0",
+  "estimator": "Logistic Regression",
+  "target_antibiotic": "ceftazidime",
+  "file": "other_ast_models.joblib",
+  "sha256": "8f82e3f98cf7dda8047b4da0838ece5c05733258b51b7843f7d9c33276c817c3",
+  "trained_with": "scikit-learn 1.9.0",
+  "evaluation": "Leave-one-study-fold-out, pooled n=5371: accuracy 0.912, balanced accuracy 0.590, macro F1 0.576, recall S 0.97 / I 0.08 / R 0.72 (ml/results/metrics.csv)."
+}

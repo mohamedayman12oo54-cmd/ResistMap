@@ -8,6 +8,7 @@ from uuid import UUID
 from pydantic import BaseModel, ConfigDict, ValidationError
 
 from app.core.errors import ApiProblem, ErrorCode
+from app.modules.ml.failures import DEADLINE_SECONDS, MAX_OUTPUT, Failure, failure_problem  # noqa: F401
 from app.modules.ml.features import Contract, InputSnapshot
 from app.modules.ml.schemas import Prediction
 
@@ -27,15 +28,6 @@ class Persistence(Protocol):
     def record(self, *, requested_by: UUID, snapshot: InputSnapshot, result: Prediction) -> None: ...
 
 
-class Failure(StrEnum):
-    UNAVAILABLE = "unavailable"
-    BUSY = "busy"
-    TIMEOUT = "timeout"
-    CRASH = "crash"
-    OVERSIZE = "oversize"
-    INVALID = "invalid"
-
-
 class Receipt(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
     probe: Literal["ok"]
@@ -45,10 +37,6 @@ class Diagnostic(Protocol):
     """The fixed test operation accepts no user data or invocation parameters."""
 
     def run(self) -> bytes | Failure: ...
-
-
-MAX_OUTPUT = 32 * 1024
-DEADLINE_SECONDS = 15
 
 
 def _unique_object(pairs):
@@ -80,11 +68,6 @@ def check_component(adapter: Diagnostic | None) -> Receipt | Failure:
     except OSError:
         return Failure.UNAVAILABLE
     return output if isinstance(output, Failure) else validate_receipt(output)
-
-
-def failure_problem(reason: Failure) -> ApiProblem:
-    code = ErrorCode.MODEL_TIMEOUT if reason is Failure.TIMEOUT else ErrorCode.MODEL_UNAVAILABLE
-    return ApiProblem(503, code, "Execution unavailable")
 
 
 def validate_result(payload: bytes, *, case_id: UUID, snapshot: InputSnapshot) -> Prediction | Failure:
