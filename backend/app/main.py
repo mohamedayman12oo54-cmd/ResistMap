@@ -17,6 +17,9 @@ from app.modules.analytics.router import router as analytics_router
 from app.modules.evidence.router import router as evidence_router
 from app.modules.identity.router import router as identity_router
 from app.modules.ml.router import router as disabled_ml_router
+from app.modules.ml.synthetic import router as synthetic_test_router
+from app.modules.ml.evaluation import router as evaluation_router
+from app.modules.ml.runtime import MlRuntime
 from app.modules.operations.rejection_audit import REJECTION_ACTIONS
 from app.modules.operations.router import router
 from app.modules.output.router import router as output_router
@@ -39,9 +42,13 @@ def create_app(settings: Settings | None = None):
             app.state.access = Access(app.state.database)
             app.state.rate_limiter = RateLimiter(settings.rate_limit_max_keys)
             app.state.rejection_audit_limiter = RateLimiter(len(REJECTION_ACTIONS))
+            app.state.ml = MlRuntime(settings)
             app.state.read_comparison_predictions = disabled_comparison_predictions
             yield
         finally:
+            runtime = getattr(app.state, 'ml', None)
+            if runtime is not None:
+                runtime.close()
             app.state.database.engine.dispose()
 
     app = FastAPI(
@@ -58,6 +65,9 @@ def create_app(settings: Settings | None = None):
     app.include_router(output_router, prefix="/api/v1")
     app.include_router(analytics_router, prefix="/api/v1")
     app.include_router(disabled_ml_router, prefix="/api/v1")
+    if settings.synthetic_model_python:
+        app.include_router(synthetic_test_router, prefix="/api/v1")
+        app.include_router(evaluation_router, prefix="/api/v1")
 
     generate = app.openapi
 

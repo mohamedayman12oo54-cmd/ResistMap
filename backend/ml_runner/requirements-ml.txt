@@ -1,0 +1,6 @@
+# Separate interpreter for the ML runner. The API environment never imports these.
+# The joblib was trained with scikit-learn 1.9.0; keep the same minor line.
+scikit-learn==1.9.0
+joblib>=1.5
+pandas>=2.2
+numpy>=2.0

@@ -7,6 +7,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from app.core.database import DatabaseTargetError, REVISION
 from app.core.logging import logger
 from app.modules.evidence.models import EVIDENCE_TABLES
+from app.modules.ml.models import ML_TABLES
 from app.modules.identity.models import IDENTITY_TABLES
 from app.modules.operations.queries import AUDIT_PAGE
 from app.modules.operations.schemas import Audit, AuditPage, Capabilities
@@ -24,7 +25,7 @@ CORE_COLUMNS = {
 }
 CORE_COLUMNS.update({
     entity.__tablename__: {column.name for column in entity.__table__.columns}
-    for entity in (*EVIDENCE_TABLES, *RESEARCH_TABLES, *IDENTITY_TABLES, *REVIEW_TABLES, *OUTPUT_TABLES)
+    for entity in (*EVIDENCE_TABLES, *RESEARCH_TABLES, *IDENTITY_TABLES, *REVIEW_TABLES, *OUTPUT_TABLES, *ML_TABLES)
 })
 CATALOG_COLUMNS = text(
     "SELECT cols.table_name, cols.column_name FROM information_schema.columns cols "
@@ -41,6 +42,7 @@ AUDIT_RESOURCES = {
     "login": "session",
     "logout": "session",
     "infer_disabled": "capability",
+    "prediction_create": "prediction",
     "account_provision": "account",
     "account_reset": "account",
     "account_deactivate": "account",
@@ -58,10 +60,10 @@ AUDIT_RESOURCES = {
 }
 
 
-def capability_state():
+def capability_state(ml="disabled"):
     return Capabilities(
         data_mode="synthetic_only", genomic="unavailable", surveillance="out_of_scope",
-        ml="disabled", external_disclosure="disabled", contract_version="0.5.0",
+        ml=ml, external_disclosure="disabled", contract_version="0.5.0",
     )
 
 

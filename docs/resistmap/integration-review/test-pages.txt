@@ -1,0 +1,14 @@
+> resistmap-ui01@0.0.0 test:pages
+> node test-accounts.mjs
+
+Registration and pending UI passed
+Admin review UI passed
+Home, tour, dashboard, five lab tabs, filters and empty state passed
+Case creation and storage passed
+Stale workspace write rejected without retry
+Expired workspace session cleared
+Sign-in form and reopening saved case passed
+Classification and saved note passed
+Saved classification history passed
+51 workspace routes rendered including empty and unavailable states
+Persistence, password, rejection and profile passed. Folders: 6

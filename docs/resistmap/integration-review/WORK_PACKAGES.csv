@@ -1,0 +1,18 @@
+﻿id,work,plan_exists,existing_evidence,review
+WP-00,Repository and execution preflight,True,,No new acceptance
+WP-01,Runtime scaffold and migration foundation,True,WP-01-verification.md,No new acceptance
+WP-02,"Access, authorization and capability guards",True,WP-02-verification.md,No new acceptance
+WP-03,Evidence foundation and offline import,True,WP-03-verification.md,No new acceptance
+WP-04,Permitted evidence explorer,True,WP-04-verification.md,No new acceptance
+WP-05,Research case and evidence attachments,True,WP-05-verification.md,No new acceptance
+WP-06,Genome and identity investigation,True,WP-06-verification.md,No new acceptance
+WP-07,Case lifecycle and eligibility,True,WP-07-verification.md,No new acceptance
+WP-08,Comparison and attributed reviews,True,WP-08-verification.md,No new acceptance
+WP-09,Dispute trail,True,WP-09-verification.md,No new acceptance
+WP-10,Report drafts and disclosure assessment,True,WP-10-verification.md,No new acceptance
+WP-11,Authorized dashboard overview,True,WP-11-verification.md,No new acceptance
+WP-12,Case membership lifecycle and detach,True,WP-12-verification.md,No new acceptance
+WP-13,Identifier search and remaining analytics,True,WP-13-verification.md,No new acceptance
+WP-14,Restricted audit retrieval,True,WP-14-verification.md,No new acceptance
+WP-15,Release verification and evidence pack,True,WP-15-A1-acceptance.md | WP-15-A1-integration-reconciliation.md | WP-15-Track-B-verification.md | WP-15-verification.md,No new acceptance
+WP-16,Conditional genuine ML extension,True,,No new acceptance

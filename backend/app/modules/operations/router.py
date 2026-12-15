@@ -25,8 +25,8 @@ def ready(request: Request):
 
 
 @router.get("/capabilities", operation_id="capabilities", **operation_metadata("/capabilities", model=Capabilities))
-def capabilities(_principal: CurrentPrincipal):
-    return capability_state()
+def capabilities(request: Request, _principal: CurrentPrincipal):
+    return capability_state(request.app.state.ml.capability())
 
 
 @router.get("/audit-events", operation_id="audit", **operation_metadata("/audit-events", model=AuditPage))
