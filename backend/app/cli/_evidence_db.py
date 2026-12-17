@@ -10,10 +10,11 @@ from app.core.database import verify_target
 
 
 @contextmanager
-def engine_for(profile, identity):
+def engine_for(profile, identity, *, cluster=None):
     if identity not in {"migration", "import"}:
         raise ValueError("Unsupported evidence identity")
-    cluster = Cluster()
+    if cluster is None:
+        cluster = Cluster()
     system_identifier = cluster.verify_live(announce=False)
     database = DATABASES[profile]
     role = f"rm_{profile}_{identity}"

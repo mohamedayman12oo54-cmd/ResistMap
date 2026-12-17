@@ -288,14 +288,23 @@ class Cluster:
                     raise
                 sleep(0.25)
 
-    def start(self):
+    def start(self, *, recover_stale=False):
         self.local_identity()
-        if (self.data / "postmaster.pid").exists():
-            self.verify_live()
-            return
-        self.check_free_port()
         control = self.bin / "pg_ctl.exe"
         reject_reparse(control)
+        if (self.data / "postmaster.pid").exists():
+            if not recover_stale or listeners():
+                self.verify_live()
+                return
+            status = subprocess.run(
+                [control, "-D", self.data, "status"],
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=10,
+            )
+            # Let PostgreSQL handle its stale lock after confirming no server is running.
+            if status.returncode != 3:
+                self.verify_live()
+                return
+        self.check_free_port()
         # A started Windows child may retain the parent's output handles. The
         # dedicated log receives PostgreSQL output; do not capture it in a pipe.
         result = subprocess.run(

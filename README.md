@@ -26,7 +26,11 @@ It audits the public BV-BRC / Arcadia data (broken IDs, duplicates, conflicting 
 > Research code only. No clinical claims. Do not use it for diagnosis or treatment decisions.
 
 > [!NOTE]
-> Source code and data are **not in this repository yet**. The scores below are as reported by the project and cannot be reproduced from this repository alone.
+> The Windows demo uses the included synthetic evidence fixtures. The scores below summarize the project's reported study-held-out evaluation.
+
+## Run the demo
+
+Follow the [Windows demo setup](frontend/RESTORED-DASHBOARD.md) to run the research dashboard, PostgreSQL, and the AI Research Lab locally.
 
 ## Results
 

@@ -16,6 +16,7 @@ warnings.filterwarnings("ignore")
 HERE = Path(__file__).resolve().parent
 MAX_INPUT = 16 * 1024
 CLASSES = ("S", "I", "R")
+RESULTS = HERE.parents[1] / "ml" / "results"
 
 
 def fail(code):
@@ -23,10 +24,17 @@ def fail(code):
     sys.exit(2)
 
 
+def artifact_path(meta):
+    override = os.environ.get("ML_MODEL_PATH")
+    if override:
+        return Path(override)
+    local_copy = HERE / "models" / meta["file"]
+    return local_copy if local_copy.is_file() else RESULTS / meta["file"]
+
+
 def load():
     meta = json.loads((HERE / "models" / "MODEL.json").read_text(encoding="utf-8"))
-    path = Path(os.environ.get("ML_MODEL_PATH") or HERE / "models" / meta["file"])
-    blob = path.read_bytes()
+    blob = artifact_path(meta).read_bytes()
     if hashlib.sha256(blob).hexdigest() != meta["sha256"]:
         fail("model_digest_mismatch")
     import joblib
@@ -90,8 +98,7 @@ def main():
             if len(raw) > MAX_INPUT or not raw.endswith(b"\n"):
                 fail("input_too_large")
             current = json.loads((HERE / "models" / "MODEL.json").read_text(encoding="utf-8"))
-            path = Path(os.environ.get("ML_MODEL_PATH") or HERE / "models" / meta["file"])
-            if current != meta or hashlib.sha256(path.read_bytes()).hexdigest() != meta["sha256"]:
+            if current != meta or hashlib.sha256(artifact_path(meta).read_bytes()).hexdigest() != meta["sha256"]:
                 fail("model_changed")
             print(json.dumps(infer(meta, bundle, raw)), flush=True)
     else:

@@ -1,10 +1,34 @@
 # Restored dashboard
 
-From `E:\Ai2\ResistMap`, run `Start-Project.cmd` in Windows PowerShell. The launcher uses the existing separate model environment and starts the original FastAPI application with an authenticated synthetic test extension on port 8002. The full dashboard runs at http://127.0.0.1:5176/#/dashboard. The AI lab runs at http://127.0.0.1:5176/#/ai-lab.
+## Run the local Windows demo
 
-Run `Start-Project.cmd --ai-only` to start or check only the AI test API and its database dependency. It reuses the existing server when it is ready and does not launch another frontend.
+Use Windows x64, CPython 3.13, Node.js 24.15 or later in the Node 24 line, and PostgreSQL 18 binaries. The launcher looks for PostgreSQL under Program Files and also supports the binaries bundled under `runtime/pgsql/bin` in a portable copy. Keep port 5434 free for the demo database.
 
-The default model environment is the locally tested interpreter under `%USERPROFILE%\Documents\Codex\2026-12-14\uhd\work\model-smoke-venv`. To use another prepared environment, pass its absolute Python executable path as the first argument to `Start-Project.cmd`. The dependency list is in `backend/ml_runner/requirements-synthetic.txt`.
+From the repository root, prepare the Python environments and build the Core frontend once.
+
+```powershell
+py.exe -3.13 -m venv backend\.venv
+& .\backend\.venv\Scripts\python.exe -I -m pip --isolated install --only-binary=:all: --require-hashes -r backend\requirements.lock
+py.exe -3.13 -m venv backend\.venv-ml
+& .\backend\.venv-ml\Scripts\python.exe -I -m pip --isolated install -r backend\ml_runner\requirements-ml.txt
+Push-Location frontend
+npm.cmd ci
+npm.cmd run build:core
+Pop-Location
+.\START.cmd
+```
+
+Open [the demo sign-in page](http://127.0.0.1:8000/#/login) and sign in as `demo-researcher`. On the first run the launcher creates a dedicated local database, applies the migrations, and imports the pinned synthetic releases. It prints the location of the generated password file. Later runs reuse the same database and account.
+
+The launcher uses the model file already checked into `ml/results` and verifies its SHA-256 before loading it. If you already have a compatible model environment, pass its executable with `--model-python`. Use `--no-browser` to keep startup in the terminal.
+
+```powershell
+.\START.cmd --model-python 'C:\path\to\model-env\Scripts\python.exe'
+```
+
+From a second PowerShell window, run `.\CHECK.cmd` to verify sign-in, seeded evidence, model inference, and the historical evaluation report. To try a saved prediction in the browser, create a Research Case and open **AI Research Lab → New Prediction → Load synthetic example → Run Prediction**. The result appears under **Results** and **History** for that case.
+
+Run `.\STOP.cmd` or press Ctrl+C in the start window to stop the demo. The launcher keeps its PostgreSQL cluster under `%LOCALAPPDATA%\ResistMapDemo\ResistMap\postgresql18`. The app and database listen on loopback only.
 
 The restored PostgreSQL dashboard uses the original pink header, navigation rail, illustrations, fixed layout and reduced-motion-aware animations. It reads authorized sources, releases, records, genomes, identifier searches, analytics and research cases through the existing API. Case creation, editing, comments and archiving use session credentials, CSRF and current case versions. The original account workspace remains available through the separate default Vite mode.
 
