@@ -47,10 +47,28 @@ def main():
                 assert abs(sum(result["scores"].values()) - 1) < 1e-6
                 assert result["predicted_class"] == max(result["scores"], key=result["scores"].get)
                 print("OK synthetic inference", scenario)
+            # The researcher path used by AI Research Lab -> New Prediction.
+            model = models[0]
+            case = api.post("/api/v1/cases", headers=csrf, json={
+                "title": "CHECK.cmd prediction test", "question": "Automated AI Lab check",
+                "purpose": "engineering_demo"}).raise_for_status()
+            case_id, etag = case.json()["id"], case.headers["etag"]
+            features = {column: "R" for column in model["feature_columns"][:3]}
+            made = api.post(f"/api/v1/cases/{case_id}/predictions", json={
+                "model_version_id": model["id"], "input_origin": "user_asserted", "features": features,
+            }, headers={**csrf, "If-Match": etag}).raise_for_status()
+            prediction = made.json()
+            assert prediction["predicted_class"] in ("S", "I", "R")
+            assert abs(sum(prediction["scores"].values()) - 1) < 1e-4
+            saved = api.get(f"/api/v1/cases/{case_id}/predictions").raise_for_status().json()["items"]
+            assert [p["id"] for p in saved] == [prediction["id"]]
+            api.patch(f"/api/v1/cases/{case_id}", json={"status": "archived"},
+                      headers={**csrf, "If-Match": made.headers["etag"]}).raise_for_status()
+            print("OK case prediction saved", prediction["predicted_class"])
         finally:
             api.post("/api/v1/auth/logout", headers=csrf).raise_for_status()
         assert api.get("/api/v1/auth/me").status_code == 401
-    print("PASS - frontend, database, login, model, evaluation and logout")
+    print("PASS - frontend, database, login, model, case prediction, evaluation and logout")
 
 
 if __name__ == "__main__":
