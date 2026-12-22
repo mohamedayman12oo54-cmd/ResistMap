@@ -66,11 +66,14 @@ def infer(meta, bundle, raw):
         fail("bad_values")
     if all(v is None for v in features.values()):
         fail("no_features")
-    import pandas as pd
-    row = {c: (features.get(c) or bundle["missing_value"]) for c in columns}
+    import numpy as np
     model = bundle["models"][meta["estimator"]]
-    frame = pd.DataFrame([row], columns=columns)
-    proba = model.predict_proba(frame)[0]
+    # The pipeline was fitted on a DataFrame. An unnamed row is read by position, so the
+    # fitted column order must match exactly. This avoids requiring pandas in the runtime.
+    if list(getattr(model[0], "feature_names_in_", columns)) != columns:
+        fail("feature_order_mismatch")
+    row = np.array([[features.get(c) or bundle["missing_value"] for c in columns]], dtype=object)
+    proba = model.predict_proba(row)[0]
     labels = list(model.classes_ if hasattr(model, "classes_") else model[-1].classes_)
     scores = {label: 0.0 for label in CLASSES}
     for label, probability in zip(labels, proba):
@@ -89,7 +92,8 @@ def main():
         return
     if "--worker" in sys.argv:
         # Import before announcing readiness. The inference deadline excludes cold imports.
-        import pandas
+        import numpy
+        import sklearn  # noqa: F401
         print(json.dumps(describe(meta, bundle)), flush=True)
         while True:
             raw = sys.stdin.buffer.readline(MAX_INPUT + 2)

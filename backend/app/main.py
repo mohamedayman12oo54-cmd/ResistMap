@@ -67,6 +67,8 @@ def create_app(settings: Settings | None = None):
     app.include_router(disabled_ml_router, prefix="/api/v1")
     if settings.synthetic_model_python:
         app.include_router(synthetic_test_router, prefix="/api/v1")
+    if settings.ml_enabled or settings.synthetic_model_python:
+        # The AI Lab Performance page reads this whenever case predictions are enabled.
         app.include_router(evaluation_router, prefix="/api/v1")
 
     generate = app.openapi
